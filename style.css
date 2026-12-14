@@ -48,3 +48,55 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 @media(max-width:985px){.clinic{font-size:11px;padding-left:7px;gap:3px}.clinic img{width:41px}.clinic strong{font-size:10px}.brand{gap:6px;font-size:22px}.brand svg{width:30px}}
 @media(max-width:510px){.brand svg{display:none}.clinic img{width:34px}.clinic{font-size:10px}.clinic strong{font-size:9px}.brand{font-size:19px}.right{gap:5px}#route{padding:0 9px}}
 @media(max-width:365px){#route svg{display:none}.brand{font-size:16px}.clinic img{width:29px}}
+#cardio{gap:6px;padding:0 13px;color:#ffced1;background:#421d2c;border-color:#ff98a97a;min-height:32px;font-size:13px}
+#cardio svg{color:#ff8092}#cardio:hover{background:#68273a}
+#hl{color:#eaf4fa;line-height:1.44;font:14px/1.45 Arial}
+#hl>.caps{padding:5px 0 11px;color:#ffacb3}
+#hl button{width:auto;min-height:35px;justify-content:center;padding:8px 13px;font-size:13px;gap:4px}
+#hl .segments{display:flex;gap:4px;margin:6px 0 12px}
+#hl>.segments{max-width:510px;margin-right:42px}
+#hl .segments button{flex:1;text-align:center;padding:6px 4px;margin:0;background:#1c3243}
+#hl button[aria-pressed=true],#hl button.primary{background:#80f3db;color:#0b202a}
+#hl button:focus-visible,#hl summary:focus-visible{outline:2px solid white}
+.hgrid{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.specimen{background:radial-gradient(ellipse at 50% 37%,#243444,#071523 72%);padding:12px 15px;border:1px solid #304656;border-radius:18px}
+#hl .plate{max-width:274px;margin:auto}
+.plate svg{width:100%;display:block}
+.beat{transform-origin:center;animation:beat ease-in-out infinite}
+@keyframes beat{0%,42%,100%{transform:scale(.983)}16%{transform:scale(1.01)}}
+@media(prefers-reduced-motion:reduce){.beat{animation:none}}
+#hl .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:7px 0 12px}
+#hl .chips button{font-size:12px;margin:0;padding:4px 9px;min-height:29px}
+#hl p{font-size:14px;line-height:1.48;color:#ccdae4}
+#hl .definition{font-size:13px;margin-bottom:0}
+#hl b{color:#94f5de}
+#hl .htext{padding-top:9px}
+#hl .htext button:not(.segments button),#hl .hcase button{width:100%}
+#hl h2{font-size:27px;line-height:1.1;margin:9px 0}
+#hl small{display:block;color:#acc0d1;margin-top:10px;font-size:12px}
+.bars{margin:16px 0}
+.bars div{display:flex;align-items:center;font-size:12px;margin:8px 0;color:#cddce6}
+.bars i{margin-left:auto;background:#263f51;height:9px;border-radius:8px;width:65%}
+.bars b{display:block;height:100%;background:#ff9f91;border-radius:8px}
+.bars div+div b{background:#7ff4df}
+.hcase{max-width:620px;margin:24px auto}
+#hl .hcase button{justify-content:flex-start;padding:12px}
+#hl .hcase button.primary{justify-content:center}
+#hl .good{border-color:#80f3db;background:#134a43;color:white;opacity:1}
+#hl .bad{border-color:#ff928c;background:#572434;color:white;opacity:1}
+#hl details{border-bottom:1px solid #365164;padding:11px 0}
+#hl summary{cursor:pointer}#hl progress{width:100%;height:7px;accent-color:#80f3db}
+.feedback{margin:15px 0}
+.lesion #labels,.lesion #extra,.lesion #zoom,.lesion .next{display:none}
+.lesion #cardio{background:#8b3041;color:white}
+@media(max-width:790px){#cardio{font-size:11px;min-height:26px}#zoom{display:none}#hl>.segments{margin-right:0;clear:both}.hgrid{grid-template-columns:1fr;gap:8px}#hl .plate{max-width:200px}#hl .segments button{font-size:11px}#hl>.caps{max-width:80%}}
+@media(max-height:660px) and (min-width:791px){#top{top:80px}}
+#compareFlight,.lesion #caption .row>button{display:none}
+.lesion #compareFlight{display:flex;gap:5px}
+#compareFlight [aria-pressed=true]{background:#91f8e1;color:#0a2029}
+#hl small{text-transform:none;letter-spacing:0;font-weight:400}
+.beat [data-part]{cursor:pointer}
+@media(max-width:480px){#caption #compareFlight button{padding:0 7px;font-size:11px}}
+@media(max-height:540px){.lesion #caption{display:block}.lesion #caption h1{font-size:17px;margin-bottom:4px}}
+
+

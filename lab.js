@@ -136,6 +136,7 @@ let j=journeys[n]
 show('<div class="caps">'+j.system+'</div><h2>'+j.name+'</h2><button onclick="indexView()">← All routes</button><p>'+j.intro+'</p><button class="selected" onclick="choose('+n+',0,true)">▶ Start this route · '+j.rows.length+' stops</button>'+j.rows.map(([title],i)=>'<button class="'+(selected===n&&current===i?'selected':'')+'" onclick="choose('+n+','+i+')"><b>'+fmt(i+1)+'</b> '+title+'</button>').join(''))}
 let scores={},level=2
 function installRoute(n){
+heart.leave()
 scores[selected]=answers;selected=n;active=journeys[n];stops=active.rows;answers=scores[n]||{};at=clock=0;started=false;current=-1
 $('scrub').max=stops.length*100
 $('dots').innerHTML=stops.map((s,i)=>'<i style="left:'+i/stops.length*100+'%"></i>').join('')

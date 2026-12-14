@@ -51,15 +51,16 @@ if(!el.hidden)boxes.push({left:x-half,top:y-17,right:x+half,bottom:y+44})
 el.style.left=x+'px';el.style.top=y+'px'}
 }
 function run(on){
-paused=!on;if(on){started=true;if(at>=stops.length)at=0}
+paused=!on;if(on){if(heart.flight&&at>=2.31)heart.rewind();started=true;if(at>=stops.length)at=0}
 $('play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(on?'M6 4H9V20H6ZM15 4H18V20H15Z':'M6 4L20 12 6 20Z')+'"/></svg>'+(on?'Pause':at>=stops.length?'Replay':started?'Resume':'Dive')
-last=performance.now();schedule()}
+if(!on&&heart.flight&&at>=2.31)heart.finish();last=performance.now();schedule()}
 function schedule(){if(!request){request=true;requestAnimationFrame(tick)}}
 function tick(t){request=false;let dt=Math.max(0,Math.min(.12,(t-last)/1000));last=t
 if(!paused){clock+=dt*speedSteps[speed];at+=dt*speedSteps[speed]/13
+if(heart.flight&&at>=2.31){at=2.31;run(false);heart.finish()}
 if(at>=stops.length){at=stops.length;run(false)}}
 draw();if(!paused)schedule()}
-function go(n){at=(n+stops.length)%stops.length;rig.reset();if(paused)run(false);draw()}
+function go(n){if(heart.flight)heart.leave();at=(n+stops.length)%stops.length;rig.reset();if(paused)run(false);draw()}
 function jump(n){panel.close();resume=false;go(n);run(false)}
 function mode(b){pilot=b;$('pilot').setAttribute('aria-pressed',b);$('chase').setAttribute('aria-pressed',!b);rig.reset();draw()}
 $('pilot').onclick=()=>mode(true);$('chase').onclick=()=>mode(false);$('world').ondblclick=()=>{rig.reset();draw()}
@@ -67,7 +68,7 @@ $('world').addEventListener('pointermove',e=>{if(e.buttons&&paused)schedule()})
 $('play').onclick=()=>run(paused);$('next').onclick=()=>selected&&station()===stops.length-1?indexView():go(station()+1);$('prev').onclick=()=>go(station()-1)
 $('speed').onclick=()=>{speed=(speed+1)%speedSteps.length;$('speed').textContent=speedSteps[speed]+'×'}
 $('tags').onclick=()=>{level=(level+2)%3;labels=level>0;refreshLabels(station());draw()}
-$('scrub').oninput=e=>{at=+e.target.value/100;rig.reset();run(false);draw()}
+$('scrub').oninput=e=>{if(heart.flight)heart.leave();at=+e.target.value/100;rig.reset();run(false);draw()}
 $('expand').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
 if(!document.fullscreenEnabled)$('expand').hidden=true
 function show(html){
@@ -90,7 +91,7 @@ function nextQuiz(){go(station()+1);quiz()}
 function answer(n){answers[station()]=n;current=-1;draw();quiz()}
 $('quiz').onclick=quiz
 $('about').onclick=()=>show('<div class="caps">Vessel · Anatomy lab</div><h2>About the model</h2><p>Explore independent paths through adult anatomy. Routes opens the atlas. Select the body map for labelled organ shortcuts. The route name opens the current list of stops. Each new route repositions the probe. The camera can represent air, food or fluid, depending on the pathway. It cannot cross an intact organ barrier. In 3D, drag to look around and double-click or select a view to face forward. Without graphics acceleration, still views advance by station. Space plays or pauses. Arrow keys move one station.</p><h3>Reading the visuals</h3><p>The body map is an anterior schematic. R and L refer to the patient. The pinpoint indicates an approximate region. The structure key names related landmarks, including those beyond the visible wall. Tissue colours, textures and openings are symbolic. In the circulation overview blue marks lower oxygen content. Real venous blood is dark red. The submarine, lights and transparent viewing conditions are fictional.</p><h3>Scale and timing</h3><p>Vessels and heart chambers share an exaggerated, curved visual corridor. Branches, flow paths, wall thickness, cell density and relative dimensions are simplified. The tracked red cell is magnified for comparison. In real capillaries red cells can deform and pass in single file. A submarine cannot physically travel this route.</p><p>The animation compresses multiple cardiac cycles. Valves are shown partially open on approach, with stylised movement for passage. Flow speeds, pressures and oxygen changes are qualitative. The colour transitions are illustrative. Microscopic cutaways reveal structures outside the lumen.</p><h3>Educational use</h3><p>This is an introductory study aid, not a clinical simulation or a substitute for a dissection atlas. The model has not undergone independent clinical review.</p><h3>References</h3>'+refs(sources.map((s,i)=>i))+'<p>Rendered with Three.js · MIT licence.</p>')
-onkeydown=e=>{if(panel.open||e.target.matches('input'))return
+onkeydown=e=>{if(panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
 if(e.code==='Space'){e.preventDefault();run(paused)}
 if(e.code==='ArrowRight')$('next').click()
 if(e.code==='ArrowLeft')go(station()-1)}
@@ -111,3 +112,4 @@ if(location.hash==='#study')studyMode()
 else{rig=dive($('world'));draw();$('boot').remove()
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();run(false);studyMode()})}}
 catch(e){console.warn('3D unavailable. Switching to still views.',e);studyMode()}
+if(location.hash==='#heart')heart.open()

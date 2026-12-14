@@ -44,14 +44,18 @@ float diff=max(0.,dot(N,L));float rim=pow(1.-max(0.,dot(N,v)),3.);
 float spec=pow(max(0.,dot(N,normalize(L+v))),26.)*.3+pow(max(0.,dot(N,normalize(L+v))),120.)*.52;
 float rich=C.r;vec3 base=mix(vec3(.53,.114,.18),vec3(.77,.18,.113),rich);
 base=mix(base,vec3(.65,.19,.22),C.g);
-base=mix(base,hue,alt);float crease=smoothstep(.5,.86,tex.r);base*=.5+crease*.64+fine.r*.18;
+base=mix(base,hue,alt);
+if(alt>0.5){
+base=mix(base,vec3(.96,.65,.36),smoothstep(.02,.34,C.g));
+base=mix(base,mix(vec3(.53,.016,.082),vec3(.98,.095,.16),fine.r),smoothstep(.008,.12,C.b));
+}float crease=smoothstep(.5,.86,tex.r);base*=.5+crease*.64+fine.r*.18;
 float light=1./(1.+.013*dot(lamp,lamp));
 vec3 col=base*(.46+1.9*light*diff)+vec3(1.,.63,.51)*(spec*light+.09*rim);
 float far=smoothstep(13.,48.,-P.z);
 col=mix(col,mix(vec3(.19,.022,.071),vec3(.43,.047,.058),rich),far);
 col+=vec3(.26,.045,.01)*exp(-abs(P.z+20.)*.13);
 if(alt>0.)col=mix(base*(.46+1.76*light*diff)+vec3(1.,.93,.78)*(spec*light+.07*rim),dusk,far)+hue*.24*exp(-abs(P.z+20.)*.13);
-float win=C.b* smoothstep(.13,.77,N.y*-.45+N.x*.95);
+float win=(1.-alt)*C.b* smoothstep(.13,.77,N.y*-.45+N.x*.95);
 gl_FragColor=vec4(col,1.-win*.83);
 }`})
 let tube=new T.Mesh(geo,lining);tube.frustumCulled=false;tube.renderOrder=1;scene.add(tube)
@@ -64,6 +68,11 @@ for(let i=0;i<=B;i++){
 let A=TAU*i/B,rr=pulseRadius*(1+.032*sin(A*5+s*.5)+.023*cos(A*9-s*.25)+.021*sin(s*1.22+sin(A*4))+.008*sin(s*3+cos(A*5))+h*.054*cos(17*A+s*.54))
 if(selected)rr+=r*mix(sculpt(a,A,s),sculpt(b,A,s),k)
 let n=j*(B+1)+i
+if(selected){h=ex=0
+if(heart.flight&&heart.stage&&s>61&&s<87){
+h=heart.shape(s,A,1);ex=heart.stage===2?heart.shape(s,A,2):0
+rr=mix(rr,pulseRadius,S((h+ex)*3)*.95)*(1-h-ex)
+}}
 pos.setXYZ(n,pt.x+rr*cos(A),pt.y+rr*sin(A),pt.z);uv.setXY(n,i/B,s/23);opts.setXYZ(n,red,h,ex)
 }}
 pos.needsUpdate=uv.needsUpdate=opts.needsUpdate=true}
@@ -86,6 +95,7 @@ function blood(){
 for(let [i,[offset,angle,fraction,size,spin,rx]] of corpuscles.entries()){
 let d=((offset+frameTime*(.68+spin*.74)-travel)%56+56)%56-2,s=travel+d,{a,b,k,r,red}=terrain(s),ex=mix(exchange(a),exchange(b),k)
 let A=angle+.15*sin(s*.36+rx)+.13*sin(frameTime*.46+rx),f=fraction*r
+if(heart.flight)f*=1-heart.loss(s,A)
 let near=S((d-1)/3),fade=S((d-.65)/1.8)*S((52-d)/7)
 let rad=size*(.50+.42*near)*(1+.19*ex)
 let p=edge(s,A,f);
@@ -315,7 +325,7 @@ let w=(v.offset+time*.36)%1,r=v.dir?4.7-3.6*w:1.1+3.6*w
 v.dot.position.set(r*cos(v.angle),r*sin(v.angle),v.z);v.dot.scale.setScalar(.083*sin(w*Math.PI))}
 walls();if(!selected)animateValves();cells.visible=marker.visible=!selected||active.medium==='Blood';if(cells.visible)blood();flecks()
 let d=cam.aspect<.9?6.8:6.35,frame=V(cam.aspect<.9?.19:.37,.155+.035*sin(time*.96),.5).unproject(cam).normalize()
-marker.position.copy(frame.multiplyScalar(d));marker.scale.setScalar(Math.min(.79,cam.aspect*.93));marker.rotation.set(1.34+.14*sin(time*.74),time*.22,.49+.15*sin(time*.58))
+if(heart.flight)marker.visible=false;marker.position.copy(frame.multiplyScalar(d));marker.scale.setScalar(Math.min(.79,cam.aspect*.93));marker.rotation.set(1.34+.14*sin(time*.74),time*.22,.49+.15*sin(time*.58))
 marker.material.color.copy(poor).lerp(rich,terrain(travel+7).red)
 anchor.copy(marker.position).project(cam)
 let projection=V(-.38,.28,.5).unproject(cam).normalize(),direction=loc(travel+9)
@@ -326,7 +336,7 @@ focus.project(cam)
 renderer.render(scene,cam)
 let flow=loc(travel+6).add(V(1.25,1.48,0)).project(cam),path=loc(travel+18).project(cam)
 flow.layer=1;path.layer=2
-return [anchor,focus,cells.visible,flow,path]}
+return [anchor,focus,marker.visible,flow,path]}
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,lookX,lookY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{if(drag){lookX=Math.max(-1.12,Math.min(1.12,drag[2]+(e.clientX-drag[0])*.004));lookY=Math.max(-.92,Math.min(.92,drag[3]+(e.clientY-drag[1])*.004))}}
 canvas.onlostpointercapture=()=>drag=null
