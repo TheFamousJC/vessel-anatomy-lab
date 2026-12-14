@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vessel • Anatomy Lab | 3Sci Labs ClinicMedia</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<canvas id="world" aria-label="Submarine travelling with blood through the circulation"></canvas><div id="shade"></div>
+<header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><g transform="rotate(-36 21 21)" stroke="#7ff4df" stroke-width="3.4"><rect x="2" y="10" width="38" height="22" rx="11"/><path d="M0 21h14l5-6 5 12 5-6h13"/></g></svg>Vessel<a class="clinic" href="https://www.3sci.com" target="_blank" rel="noopener noreferrer" aria-label="3Sci Labs ClinicMedia (opens in a new tab)"><img src="3sci-labs.png" alt=""><b>3Sci Labs<br><strong>ClinicMedia</strong></b></a></div>
+<div id="mode"><button id="chase" aria-pressed="true">Chase</button><button id="pilot" aria-pressed="false">Pilot</button></div>
+<div class="right"><button id="about" aria-label="Model notes and sources" title="Model notes and sources">ⓘ</button><button id="route"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Routes</button></div></header>
+<div id="top"><button id="pick" title="Choose an organ"></button><span class="tag" id="oxygen"></span><span class="tag" id="zoom"></span></div>
+<aside id="map" tabindex="0" role="button" title="Open labelled body map" onkeydown="if(event.key==='Enter')bodyAtlas()"><div class="caps">Body map ↗</div><svg viewBox="0 0 180 306" aria-label="Frontal schematic of the heart, lungs and thigh circuit">
+<defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#a5d7dc" stop-opacity=".18"/><stop offset="1" stop-color="#7cc0df" stop-opacity=".04"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<g stroke="#9bc5d5" stroke-opacity=".36" fill="url(#t)" stroke-width="1">
+<path d="M90 5C74 5 68 17 71 33Q65 31 72 44L78 53V64C65 73 42 67 36 88L27 135 11 187Q7 206 17 205L30 186 47 144 56 112Q66 148 57 171Q48 194 55 227L64 281 62 306H83L82 282 88 220 92 220 98 282 97 306H118L116 281 125 227Q132 194 123 171Q114 148 124 112L133 144 150 186 163 205Q173 206 169 187L153 135 144 88C138 67 115 73 102 64V53L108 44Q115 31 109 33C112 17 106 5 90 5Z"/>
+<path d="M90 57V90M80 62L90 70 100 62M88 146V186M60 174Q90 205 120 174" fill="none"/>
+<path d="M83 81C77 74 56 96 61 127Q65 135 81 125Q88 120 83 81M97 81C103 74 124 96 119 127Q112 133 99 124Q91 120 97 81" fill="#69caca" fill-opacity=".24"/>
+<path d="M93 131Q66 104 89 103Q113 89 106 120Z" fill="#ef766c" fill-opacity=".7"/></g>
+<g id="originalRoute" fill="none" stroke-linecap="round" stroke-width="2.6">
+<path stroke="#80c9ef" d="M68 252L72 202 84 179 84 110 88 116 91 121 94 97 74 96 69 106"/>
+<path stroke="#ff8773" d="M69 106L79 111 99 106 100 115 100 124 96 115 96 93Q111 73 107 100L95 143 94 179 79 202 77 249 68 252"/>
+</g><g id="organs"></g><path id="trace" fill="none" stroke-width="2.4" stroke-linecap="round"/><g id="pin"><circle r="14" fill="#69ffe2" opacity=".75" filter="url(#gl)"/><circle r="7" fill="#0a1c29" stroke="#7ff4df" stroke-width="2"/><circle r="3" fill="white"/></g>
+<g font-size="10" fill="#b8cdd5"><text x="16" y="76">R</text><text x="156" y="76">L</text></g></svg>
+<div id="area"></div></aside>
+<div id="extra"></div><div id="labels"><div class="callout" id="flowTag"></div><div class="callout" id="pathTag"></div><div id="wallTag" class="callout"></div><div id="cellTag" class="callout"></div></div>
+<section id="caption"><div class="caps" id="chapter"></div><h1 id="title"></h1><p id="desc"></p>
+<div class="row"><button id="notes">Study notes <span>↗</span></button><button id="quiz">Quiz me</button><button id="tags" aria-pressed="true" title="Toggle anatomical labels">Labels · Full</button></div></section>
+<footer><div id="rail"><div id="fill"></div><div id="dots"></div><input id="scrub" type="range" min="0" max="1800" step="1" value="0" aria-label="Route timeline"></div>
+<div class="row"><button id="play"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z"/></svg> Dive</button><button id="prev" aria-label="Previous station" title="Previous"><svg viewBox="0 0 24 24"><path d="M5 5V19M19 5L9 12 19 19Z"/></svg></button><button id="next" aria-label="Next station" title="Next"><svg viewBox="0 0 24 24"><path d="M19 5V19M5 5L15 12 5 19Z"/></svg></button><button id="speed" title="Playback speed">1×</button><div class="next"><small>UP NEXT</small><span id="up"></span></div>
+<button id="expand" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button></div></footer>
+<dialog id="panel"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<div id="boot">Preparing the submersible…</div>
+<script src="three.js"></script><script src="course.js"></script><script src="atlas.js"></script><script src="lab.js"></script><script src="dive.js"></script><script src="diagrams.js"></script><script src="stills.js"></script><script src="atlas-stills.js"></script><script src="app.js"></script></body></html>
