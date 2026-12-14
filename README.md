@@ -13,3 +13,9 @@ Open index.html with its assets alongside it or open the standalone HTML. Append
 ## Heart Lab
 
 [Open the coronary lesson](https://thefamousjc.github.io/vessel-anatomy-lab/#heart). Select a layer in the cross-section, compare resting and higher oxygen demand, or fly through three schematic LAD views. The six-question teaching case stores the latest answers locally in this browser. Review lets you practise missed questions. See Sources for reading and model limitations.
+
+## The beating heart
+
+[Open the cardiac cycle](https://thefamousjc.github.io/vessel-anatomy-lab/#beat) or [launch the submarine](https://thefamousjc.github.io/vessel-anatomy-lab/#sub). Drag the heart to turn it. Switch between the external model, four-valve section and conduction diagram. Pause and drag the time bar to compare the ECG with left heart pressures. Sound is opt-in and synthesised. Model notes contain references and limitations. Progress is stored in this browser.
+
+![Cardiac cycle](beat.jpg)

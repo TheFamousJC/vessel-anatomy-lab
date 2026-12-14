@@ -103,6 +103,79 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 
 
 </style>
+<style>#academy{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(ellipse at 70% 45%,#163443 0%,#0a1b29 36%,#05101a 80%);font:15px/1.45 Arial;color:#eff6fc}
+#innerAcademy{width:min(1240px,92vw);margin:auto;padding:24px 0 36px}
+.aNav,.aNav>div,.medLink,.aRow,#aTools,#aViews,#pressures,#phaseList{display:flex;align-items:center;gap:9px}
+.aNav{justify-content:space-between}
+.medLink{color:white;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.6px;gap:5px}
+.medLink img{width:58px;margin-right:6px}.medLink b,#heroText h1 span,#aChoices em{color:var(--mint)}
+#aGrid{display:grid;grid-template-columns:46% 54%;align-items:center}
+#heroText{padding:30px 0 30px 5%}
+#heroText h1{font-size:clamp(58px,7.3vw,108px);letter-spacing:-.069em;line-height:.95;margin:22px 0}
+#heroText p{max-width:410px;font-size:18px;color:#b8cedf;margin:0 0 27px}
+#academy #launchBeat,#academy #aPlay{background:var(--mint);color:#081924;border:0}
+#academy #launchBeat{font-size:16px;min-height:52px;padding:0 25px}
+#academy #aContinue{background:none;color:#b8d7e5;border:none;font-weight:400;padding:0;margin-top:7px}
+#aStage{height:clamp(435px,63vh,695px);position:relative}
+#aStage:before{content:'';position:absolute;width:75%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #83c7d019;border-radius:50%;box-shadow:0 0 0 34px #83c7d006,0 0 0 68px #83c7d003;pointer-events:none}
+#heartCanvas,#cutBox{position:relative;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#heartCanvas:active{cursor:grabbing}
+#cutBox{cursor:auto;touch-action:auto}
+#cut{width:100%;height:100%}
+#aChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:13px 0}
+#academy #aChoices button{display:block;position:relative;text-align:left;padding:23px 40px 23px 24px;border-radius:18px;background:#102435bb;font-size:18px;border-color:#a5d8fb30}
+#academy #aChoices button:hover{background:#1e4050;border-color:#73d3c7}
+#aChoices span{display:block;color:#a9c1d5;font-size:13px;font-weight:400;margin-top:8px}
+#aChoices em{position:absolute;top:21px;right:20px;font-style:normal}
+#academy[data-screen=home] :is(#aHome,#aRead,#aViews),#academy[data-screen=beat] :is(#heroText,#aChoices){display:none}
+#academy[data-screen=beat]{background:radial-gradient(ellipse at 23% 42%,#173546,#081622 57%)}
+#academy[data-screen=beat] #aGrid{grid-template-columns:49% 51%;margin-top:24px}
+#academy[data-screen=beat] #aStage{height:clamp(390px,58vh,620px)}
+#aRead{border:1px solid #d1ebff23;border-radius:23px;padding:23px 26px;background:#102334}
+#aRead h2{margin:12px 0 5px;font-size:27px}
+#aRead p{font-size:14px;color:#d1e3ef;margin:0;min-height:65px;line-height:1.45}
+#aRead select{min-width:0;flex:1;background:#0a1824;border-radius:10px;color:white;border:1px solid #3f5a6a;height:39px;padding:0 8px;font-size:14px}
+#academy button[aria-pressed=true]{background:#204748;color:#91f7dc;border-color:#82f4dd99}
+#aRead button,#aTools button,#aViews button{font-size:13px;min-height:36px;padding:0 14px}
+#aViews,#aTools,#cutCaption{justify-content:center;text-align:center;position:relative;z-index:1}
+#aTools,#cutCaption{color:#b7cedd;font-size:13px;min-height:37px}
+#aTools button{padding:0 12px}
+.aRow{margin:12px 0 0}
+#aTime{margin-left:auto;font:13px monospace;white-space:nowrap}
+#aGraph{position:relative;margin:6px 0;background:#081722;border-radius:10px}
+#ecg{width:100%;height:clamp(118px,18vh,185px);display:block}
+#aGraph #aScrub{display:block;width:100%;cursor:pointer;accent-color:#83f1da;margin:0}
+#pressures{justify-content:space-between;gap:2px;font-size:13px;font-variant-numeric:tabular-nums}
+#phaseList{flex-wrap:wrap;gap:4px;margin:16px 0 12px}
+#phaseList button{font-size:11px;min-height:28px;padding:0 8px;border-radius:7px}
+#aDetail{font-size:13px;color:#cee0ee;min-height:40px}
+#academy small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:400;color:#9db5c8;margin-top:12px}
+#backAcademy{padding:0;width:35px;height:35px;min-height:0;font-size:22px;color:var(--mint)}
+@media(max-width:970px){#innerAcademy{width:95vw}#aRead{padding:16px}#aRead button{padding:0 9px}#phaseList button{font-size:10px}#aRead p{min-height:82px}#academy #aChoices button{font-size:16px;padding:18px 28px 18px 13px}#aChoices em{right:9px;top:15px}}
+@media(max-width:790px){#innerAcademy{padding-top:12px;width:93vw}
+#aGrid,#academy[data-screen=beat] #aGrid,#aChoices{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#academy[data-screen=home] #aModel{order:-1}#aStage{height:clamp(205px,33vh,330px)}#aStage:before{max-width:260px}
+#heroText{padding:0 10px 10px;text-align:center}#heroText h1{font-size:clamp(39px,9vw,64px);margin:12px 0}#heroText h1 br{display:none}#heroText h1 br+span{display:inline}
+#heroText p{font-size:15px;margin:0 auto 14px}#academy #launchBeat{min-height:44px;font-size:14px}
+.medLink{font-size:16px;gap:3px}.medLink img{width:36px;margin-right:2px}.aNav button{font-size:12px;min-height:34px;padding:0 9px}.aNav>div{gap:3px}
+#academy[data-screen=beat] #aGrid{margin-top:14px}#academy[data-screen=beat] #aStage{height:clamp(240px,34vh,325px)}
+#aRead{padding:13px}#aRead h2{font-size:22px}#aRead p{min-height:75px;font-size:13px}
+#ecg{height:112px}#aRead .aRow{gap:5px}#aRead button{font-size:12px;padding:0 9px}#phaseList button{font-size:11px}
+#backAcademy{width:25px;height:25px;font-size:17px}#aChoices span{margin-top:4px}}
+@media(max-width:370px){#academy .medLink img,#backAcademy+.clinic img{display:none}#aViews button{padding:0 9px}#aRead button{padding:0 6px}}
+#aPins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#academy #aPins button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1px solid #fff;background:#092331ce;box-shadow:0 2px 10px #31021c77;font-size:12px;min-height:0;width:26px;height:26px;padding:0}
+#academy #aPins button[aria-pressed=true]{background:var(--mint);color:#092331}
+#pinText{max-width:440px;text-align:center;margin:11px auto 0;font-size:13px;min-height:42px;color:#bfd1e0;padding:0 10px}
+#pinText b{color:var(--mint)}
+@media(max-width:520px){#aTools span{font-size:11px}#aTools button{padding:0 9px}#academy #aPins button{width:21px;height:21px;font-size:11px}#pinText{font-size:12px}}
+#signals{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+#signals button{font-size:12px;padding:0 9px;min-height:30px}
+#academy #aRead p{min-height:72px}
+@media(max-width:520px){#academy #aRead p{min-height:84px}#signals button{font-size:11px;padding:0 6px}}
+
+
+</style>
 <body>
 <canvas id="world" aria-label="Submarine travelling with blood through the circulation"></canvas><div id="shade"></div>
 <header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><g transform="rotate(-36 21 21)" stroke="#7ff4df" stroke-width="3.4"><rect x="2" y="10" width="38" height="22" rx="11"/><path d="M0 21h14l5-6 5 12 5-6h13"/></g></svg>Vessel<a class="clinic" href="https://www.3sci.com" target="_blank" rel="noopener noreferrer" aria-label="3Sci Medical (opens in a new tab)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAACnCAYAAADKZUOYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAASQJJREFUeNrsXQdgFMX3fluuX3ovlJAQQq+hg4AgYAFpiqDYG4r9/1NBUUDFhmIXxYYiSgcFpPfeQ08gIYSQ3q/flv+bvUtIQgJJLj374fMue7ezs3s7337vzcwbShRFkCFDhoyaAC1fAhkyZMgEI0OGDJlgZMiQIUMmGBkyZMgEI0OGDJlgZMiQIUMmGBkyZMgEI0OGjEYAVr4EMmoTV65cgRkzZjSJcyWDWBmGgcmTJ48bMmTIcPyb37hx4/rFixf/M378eBg3blzTuAiyyVZbdvTo0SblISxYsOBHu90uFsJms4lIsPNfe+21JvF7yze9bLVqx48fbzLsggrlLrEcHDp0aFBT+L3lGIwMGTWEgQMHDijvs+jo6H5ykFeGDBlVRhKivM/S0tKSZIKRIUNGlbF48eK/k5OTL5befvjw4VNLlixZ3RSuQaPqRcrNzYW4uLg6DZjb7XbJOI6TtimVStBqteDm5qYjhtCjqVmWVeLHDNkNzW4wGCwmhNFoNOTn5xvwlbdYLMDzPNA0LZWjUCik9xRF1ep5BQcHQ0hIiMwYlURKSkrm8OHDR8ydO/fDPn369Cexlz179mx//vnnX58yZUq+TDANDDt27IAxY8bUaR18fX292yA6derUoR0iAuHh4RGCpOKL5qZWqzVIEopS6lFEAiGMZEUzIkHl5OXlpeLTL/HChQvnzyDOIi5dunSZJ4xTy5g+fTq8//77MmNUAfjTXRo1atQEHx8fD0Iw2dnZErGQh45MMA0Mtf1kdyoUtlevXt3vuOOOoQMHDhzUoUOHTt7e3v6VrTqWoyCmR/j7+wdERkZGFf8Cko718uXLl1BeH9yC2Llz5+74+Pha8eOJapLhGrKysvJKq12ZYGSUix49enScOHHi/fh0urd169bta/p46B6p8DjtiE2aNOlRs9lccODAgd1///330jVr1vybmpqaJf8qMmSCaeAK6d577x0xderU526//fbh+Leiruqi0WjcBg8efCcxdF9Sli9f/tf333//44kTJ87Jv5SM+gJZ+1YQqFSG7du3b/vKlSs3DB069O66JJfSQP8+6Omnn3750KFDR//888+FnTp1aiP/YjJkgmkAaNu2bavVq1cvQTdkU+/evQfV57qiG6V54IEHHkeiOTJ//vz3fX19PeRfsIoNo4bjTnURL5RdpHqGF1544fE5c+Z85O7u7tOQ6q1SqfQvvvji9NGjR4999dVXXyGqq77XGcmRHj58+JARI0YMb9++fQdUZb4kEJqRkZF2/Pjxo0jya/fu3VvtE5m0Wq2yR48eXfsiOnfu3DEkJKQZ/t6epD4FBQWm9PT0tAsXLpzbv3//ATz+gbS0tErFurC84MDAwKDi2xITE69yHJfWJBpRY5r3gDdhtVwTb29vt+XLl/8mNhJ89dVXH2k0miq7dG+99VaNzkUaNmxY/2PHju2/xWnw+PsubtGiRWB1/MYtW7YMev/999+6ePHimYpex8zMzJTff/99ASrZLhU9zocffvhe6XIef/zxV1955RV5smNTJJh27dq1OnXq1GGxkWH37t2bSaOqbwQzZcqU8TzPWyt6HgkJCReioqLCqyzZWZZ68803X8zOzk6t6rUk9f3hhx++0Ol0mlsdb+7cuXOaMsHIMZhiiI6O7rwN0aFDhx6N7dz69+8/dMeOHdu7devWrr7UCV2SqB9//PE3mqaVlVAekfggWe7p6amv7PHQXfHbtGnTPx988MF8Ly+vABfiM8onn3zyheDgYL8KeAhiRbbJMZjGTy5d1q1bt8HPzy+wsZ4juhdtNm7cuPnuu+++6+DBgyfquj7vvvvu20qlssSQ1oKCguw///xzESqdk+7u7m533XXX3bfddtsdxb/Tpk2bLu+9995bzz///BuVcYnw3DdERkZ2LuvzjIyMawcOHNh78uTJE8nJyddQpQjoKnu3bds2qmfPnr3wtYRbZLPZTIIgyMuiyjGYW6NTp06t09PTr4pNBJmZmddQybStSxcpICDAx2Aw5JSqV2r37t1vGLT42muvTS3+vc2bN68ZMWLEwIrWH4lKe+LEiTJjPImJibHTpk173N/f3+tmbtWAAQOi//jjj4VIKlL2KKvVagwPD292q2OjWppd+piPPfbYK3IMpokQDN7o3hcvXjwtNjFcuXIlDhVNUF0RzMCBA/uUrtOnn35a7oSnhQsXfrF169YNgwcPrnQelZ9++unLsq7B8uXLF+Hv71WZsoYMGdInNjY2huwvE8ytrUm7SAzDUPhU+gVvlJoe6k+ezmmIFJTi6bkI0gXKISiKovEJq3Fzc/PwRZB5SMTImJaarFCzZs0ili1btoS4H2az2Vbb116n03mW3nbp0qWE8r7/zDPPvIyXS6jscZDIemKDfr709iVLliycPHnyk5UNh2zbtm0/mXOGbtyv2qYyY1GOwVQNM2fO/N/QoUNH1UTZSCZXtm/fvo3Y0aNHj1++fDkpJycnDyX2TfdDotEEBQUFREVFtenTp08vJIDB6DZEK5VKXQ3EnW77/PPPP8TG+0ptX3viapTehr/FoO+++25hWd+vCrk41dd0fCkxqu3MmTNHn3jiialVjbWmpqZmjxkz5n7ycJApRI7BlIm+fft2rUz3aEWxZ8+eLQ899NB4Hx8f9+r6jZBswt58882Xzp07d7wm3KVx48aNrG0XKTIyslVhPKMYhE8++WSWh4eHtpquWyskpht+47vuumtwbbUvOQbTBAkG1QCDN/q+6mykp0+fPnKrhuoq1Go1izfnfefPnz9RnXVPTk6OJ/lKapNg8OlP7dq1a2NZ9UFX6dz06dNfrmiMqDy8/PLLz5YuOyYm5nBtpp9o6gTTJCXes88++2iXLl36VFd5ZN5P7969+61YsaJGh+RbLBbu559/XoquTe+5c+e+jQqgWmInwcHBYbNmzZpey8pZfOmll14xmUw5pT9r1apV1Pvvv//ZKcTixYsXDhkypG9VjtEfUXrbunXr/r2VmypDdpGqrGDIBMDq6pLGxpE3efLkOkuhN3z48AHXrl1LqI5zsdls5g4dOrSuLQVTrFemN+nRqoDrubkyCpFMJjxx4sSh0uWMHz/+7tr8jWQF08SAT81n/fz8XE4wSwaE3XPPPXfiE3ZVXZ3Lxo0bdw9GoMsU42pZCoVCPXPmzOm1fQ7btm07gOqv94IFCz4nY0vK+16/fv2GLl++fP2mTZvWovqMulW5KpVK6enpecMkVSTkVFlW1B6aFMGQwOszzzzzgqvlkFGcEyZMGLN169a9dX1OFy5cuDwSQQaMuVrWmDFjHmjfvn1EbZ8DNvos0pOFrl93MscnLy8vs7zvDhs27J7du3fvve+++0bfgmBYtVp9wwRPO8nILkMmmJrAlClTJpHkTK6WM23atKdRPeyqL+d1+fLla+g+jDUajbmulMOyrOrZZ599qq7O49SpUxeefvrpl0jahBkzZryC5FmmMtPr9d5//vnnUnQRyx3NS8b2oAtrLb1dHrsiE0yNAF0A5sknn3za1XL++uuvhfiU/aO+nd/Ro0fPvPrqq9NcLQeVwWQvLy99XZ4LqrHUDz744POuXbt2nzx58ljS81P6OwzDKL/99tvvkWzU5ahMLjs7O6P09latWrWUm71MMNWOAQMG3DBhrbJIT09Peumll/6vvp7jggUL/ti8efNaV8rw8/MLHjFixLD6cD6oQjhUKqvImkKLFi36vgyyaIsu0+CbuI9ny7gP+svNXiaYasfEiRMfcLWMd9555620tLTc+nyer7/++htkAKErZYwfP35CfTondHVsqD6fi42NPV36s169evUsb78dZKGsUrjzzjvvIZMf5aYvE0y1Ad1u1ciRI+9ypQy8uU/88ssvi+v7uR4/fvzcqlWr/nalDDI9oSr5ViqC0rloNRoNS9zXW+2HLo+wCVF6O5JFuZMVN2zYsIkMJSi+LSAgoNnUqVOfkJu+TDDVhujo6K6hoaFhrpTxKcJqtfIN4Xy/+uqrr8GxJG2V4OPjE0jy1NZE3QoXpmzdunULVISvnTx58vi0adMqFFgWBIEvg3gs5X3/6tWr6WRCZ+ntM2bMeLdz584urbwwevTo24cOHdpLphCZYMgkOpfmnqBblLR06dJVDeV89+7de+T06dPHXCljwIAB/Wqibl5eXm4rV65cjMQS8+67736CRNMB3boZwcHBvrfat3///jfUKQFxs30++OCDD1HFFBTfptfrvdasWbOqbdu2VXroPPjgg2PxflhDEpPLFCITDJnYOMCV/dHlWJaXl2dqKOeLKkFcu3btGlfKQAUTXRN1KygosLRp06YdukZFk0H9/f1D/vrrrz/QLSs3NvLoo49O6NatW+npHSKS6b5buLaJM2fOfL309hYtWrTdvn37zvvuu6/Cs+nDwsJC0U3+5vfff19BZrdbLBazTCFNnGBIQK99+/YdXSljxYoVKxvaeW9FuLI/kkBURWIjlQUStf1/iDIU0/AdO3ZsHTFixCCVSsUUVzwvvfTS099///0vUCrtwpEjR/YcP3789K2OOW/evO8WL178Q+ntJB7z999/r9myZcu6SZMmjQ0JCQkoHSMik0CHDRs28Mcff/wSj3X8kUcemVrsY0qmkJuj0eeDwadOC7yRgl1wj64cPHjwWEM775iYmDO5ubkZqAr8qrJ/UFBQCCoLn+Tk5PTqrJebmxuZcLh50aJFC6ZMmVJiXFLnzp17b9iwYXtcXNzZxMTEBCQ4BSG6wMDA5mUUJU5HELVWkeMiMTyL5MEgkTxe+rPbb7/9TmJk+gd6XPHpCJI6AsnFp3nz5i19fX3LHJzJIGQKaeIEExEREe6KUsOn5GG88RqcFM7MzMy7dOlSXPfu3atEMFqt1h0bdkB1E0yhQpg6deqLoaGhwUOGDLmn9Hdat27djtjNykG359XNmzfvqehxScKqyZMnP4Eu04UZM2bMKitjIJKfd6dOnbwr6olmZ2fnyBTSxF2kVghX9j+KaKjnHh8ff8kVLkAF41/ddSrMImc0Gq333HPP+AULFszHPyucP4EkCn/hhReemDNnzudVOf6sWbM+GThwYN///vuPTL2vUk8bWWNq6NCht6FLd/hW31UqlarS25DclE1l5ZJGr2CaIVzZ//z58+ca6rknJSVddWV/smxHddepsJuagAygI7l2f/jhh6XTEOim3EFWG8BGWYKQLBYLmW+VuHbt2lVffPHFVykpKfGu1OHAgQMnRo4cOYasf4Wq5gFUUXeg0o10d3dXsmzJJkFyxyAZkukL8SRG9McffyxGl3lnRY+1f//+mOXLl68rRmbUyZMnz/fs2VMmmMaAoKCgQBcb6bWGeu7oJmW6sr+Hh0e15wEOCQmR8ssUJxCz2bz/zJkz+61Wq3+XLl06hYeHR/j6+nqjW8MjmaQRtwYb5anU1FTDgw8+SGZKV4uSwuMewTKPbNy4kUlISAhHtyyCPJB8fHy8aAS6xoZriAsXLsThgyYWv2vu27cvidlARbPi4TkQQioxQHPw4MFwxx13yATTGPD222/PmT9//vdV3f/48eOnGuq55+fnG1wsQlnddQoMDAR0b8r7mMR7tjiNzO4mClQy0qhrEERWxTqteEyG9KZJNmrUKJAhE0xZLs4NN05TAVEAruxfustWhozKQl52oRFDo9G45EsgQVnkqyhDJhgZZcLT09PDlf3J+nDyVZQhE4yMMhESEhLsyv5ZCPkqypAJRkaZCAsLq/IYIFEU+dTU1DT5KsqQCUbGDdBoNIrIyMgqpyRA9yg7JSVFzsAvQyYYGTeCjOlAF6llVfe/evVqIllLW76SMmSCkXEDhg0bNoim6SpPxjt9+nSMvAKiDJlgZJSJsWPHjnNl//0I+SrKkAlGxg3o0qVL2169eg2s6v4kwEsWN5OvpAyZYGTcgBdffHEawzCKqu5P8rGcOXMmVr6SMmSCkVECHTt2bD1p0qRHXClj3bp1/9rtdl6+mjJkgpFRAp999tk8pVKpcaEI4a+//vpbvpIyZIKRUdo1emLo0KH3uFLG4cOH96GdlK+mDJlgZBRh0KBBvT766KMvXC3nm2+++aqpZFuTIROMjAqgY8eOUUuXLl2hUqlcWhI1Pj7+7LJly1bLV1SGTDAyJPTu3bvzfwg/P78QV8t67733ZpM0lvJVlSETjAyYOHHi6I0bN24NDg5u4WpZhw8f3rVo0aKl8lWVIRNME4e3t7f+66+//njJkiWr3d3dfVwtj+M427Rp016o6BpDMmRUFKx8CRoOFAoFNXny5Alvv/32O61atWpXXeXOnTv3nYMHD8o9RzJkgmmKCAwM9BkzZsyopxGdO3fuVZ1l79ixY93s2bM/kq+yDJlgmo5SoSMiIlr0RtyJGDJkyFB0iwKr+zgJCQnnJk2a9DC6SNXqGqWsOAi2zHyg2Ft44OSoggiu5BYXaQooUk4NdK2TEqk62Lc0BBsH7p1bglf/KJlgZJQPT09Pt/Dw8DBnMm1yD7JahBciODg4iKxC2RbRDoFvI1iW1dRUXTIyMpLvRaSkpFRvWkxs6LGzlkHeqXig2VuseoItkKJp4Gm6ki2XAp5lgeZ5UJqMXrxCYRJY1lqhfaUXseSGG6mA1AwogZfYTyxiwJK0QTm+VvapieQoVLWwDGc2Q9gzI8GzXxQ0tIUeZIKpRaAg6blhwway5g/nvFtJvpZaD7QjuVy9CxETE1MjExoZvZowJ9Dq8udbChYb+GKDaf7xo7Dkp5PAc8JNGyP5iDR0QaEAmuPAKyGxvdelhKgsP9+4jKjIczxZDVIUbsJ7DqVEUTQwNBvAMIrWLKNogxbBMGwzmmb88DMPNDV+jcUfR6A4uw1LLOApyBR4ezLH2+N53h6Lr7E8zyUKosBLyokqSVKcXYTWbb0hP9cKGekmoF39hfEYCWolBCTlQ3Bzd5lgZJTTqK4ncKqz6x4fH39u3LhxY0+cOHG+Lq+FiK4Ri0SkaxsKNvd4bJRC2U9np2hAhSKpAiSV9kHHTz7Eq1QpV/r1XmoI8E+h8LoSKyrA6S45NAQFSCAeClbVR6XUDlUpNf0UCnUUEosnycdFCKd8JUI5KiA6S8NyBeQUTuAsHGeNt9rMh6w20zab3bITSeeKiARHypJoyd8LeMYMViMSGuu67OCsHHBcw0sAJhNMLberujz49u3b1z/88MOPJiUlpdeLi4GkIFjtQHE8WtkEIzI0iEgE7leveYceOvK2LjWt89XePT9I69R+C6EPxmor4yKLqBoYVqnQDtGq3R5Qq/TDlAp1CBKNg0wK3SSpvQoV/GkcezJAFJBKrVaq2umUbu3wofGInbMaLDbjHrO5YCm+rrXz9iwga96R80I3jqoGP4luoNM3ZIJpCqwmitynn376/owZM2bb7fYG8xgU0O1hzWYIPXRgcuDJU3ONvj67zo0ZNcYQGJDH2GySointBqHr46VR6x/UaT0f16j0na+nxXEoEQGqevpiKQpzkA6NCgiVkR5thJvWewQqmpS8/Jy/KGB/EHjxvENNVVPgRJQJRkY9w8mTJw+++uqrr23dunVPQ6kzxSqAo2nwSkho1mzfofluaRlj0zp1eOnygH5fkFgLg6qnMHRFVI8g8kSxuOnU7s+46byfVyt1zYn7IzpdsYq0TLGsRkyVeClzL7HIJaMkd0ujcgtS+epfNmdbnxGs4h9Klf1TjrfG0hTWR7w10TBYbxpVG6oiR9yogd9/MsE0TsUiJiYmXvzmm2++QPvBbDbb67vfKBaKDJaFvNwUaHfu8r3BJ05/L1qsXuejw++60qP1eopLA8p6XYGQ2AZptJ7aFg94eQS+g427DemVIg1euGnAF42nQBAoR5QGWzFNoxphkCYYZ7e5KPWgg0C+xzvUEUiulygFbSlKLMU8ovM/R9yHptQaD13gkxqVx8R8Q9YXGTmXPqFYaz4JAN+M78wWM1gsVgjyCwcW1VehVhJlgpFRX5CSknLpiSeeeAhVy8EGE5lCI+pElZ9PRW7YNDs43fAWT7HZUZ8/NrDLxOiDwBd2vDkiGqyCgrSrplYHt+TOo6wB96pUaiBB1vIUCyETnqck5aNUiaD34sHDywrunlbQ662g1tpAqeDQxeIl8iA0IfCoJOwsWK0KMBpUUJCngrwcFeTnsmAxUVLQnkFCopmSSkMsokwKVAqtm7e7+i2VihnXsZ/yldYdPf4jXFXegg3z5n0K3338Kfzvyb/A2yMI62yHhswwMsE0QgQHB0esXr1647p161bPmzfv8/qcQKpwjBynUIJ7appHxLbtP+lzuXGcWpveft5DI5o/PuR4WfvFniyYdHwbP19hb+5HK0Hq3SkLPIdEINKg1YvgH2SF4Gb54OOXB3qdARWCGb9hIzJFUiiEnMTCXiNn1zPlHKsjKSNKgcdRg9msg5xsd0hJ9oDUq1okHVbqImfY0oFqR88TUUdu6pC2cQetG0QLO6/PHT4z0Jsqc9yOh7vHdUEkXh8/KMoEI6M+Qa/Xe9x///0PT5gw4YHff//9p3ffffe9y5cvX6uPdeUUCvCKvRTSetfuZQqrrU+BxZrr8+bIUWWRC8cJzN4NGZ/GHbe/pFarUT0I2OhvbH0cR0sxEd9AO7SKzISQ0AzQ6fKQTMxIOjwI6KrYbBWhP0n/OF9tWKYRVGw2hATT0KyZEqw2d0hP94X4WB+4dkUDNouA6qok0ThiKaLk8pw7ZHs1Nelq9OAxfg97+aou36i0hKJ9Cq3w74YIeTZ1IwdN08qHH3742SOIZ5999uH6Vj9KqwDfi5fCIrds28jYbH2UrMq+hD8z6UBwwQ3unclg91r/R8qauGPCSxqtBlWFQ3VAMa+IKBbi1gSG2GHQiCQYducJaBN5CtRsEthM+UgAdmlQX1UbrOTe8ALYrRxYTSaghVQICToHA4ccgztGx0HrDiYkFwbsNhqKDxh2kIUAGjzfvHTlwHW/pe+8mmDofcvAVHGTCUZGfYWPj0/Qt99+++uKFSt+DwgI8KwX5KJSgnnbqebNN29fjw/89gw+vdNatXxpo4cFXQlLie/m59iC1i1K25hxhb1Lo1U64i3FuIXwjM3CgJuXCAPuuAq3jzwOoSHnQLBlgtVsg7IzUYhVtOKKQ5TIxo7k5am/BH37E6K5CKFhVonoCOEV31PASiuVNPA2dfNNS7I3xp/NH15RfmmIIkYmmFpuU3VdgbFjxz64a9eund26dWtXl/VgVPgkj0n0O/PUd2toXogiA8mMfgE/nerS7tuc/CugoBQlyGX9H2kbCrIU0So1I/UQFcUnRGechWehXdc8GDHqJLRqcQZ4SzbYzFypoK9YA3bdDeJsAliNBvB2vwiDhx2DvkOSQalGRWWli+orKSBpvA4FLKV1374yb1X82YKRjVZBy22+Vt2VevEMioyM7LRly5Ztw4YN619nlWBptSUl5y9brrELzeITXaE4Hd+//8ucRostkCvmFnGe//2ZvtaYo+ysUDIO16ZY+7bZGFDjLoNHJkCv3sdAIaZKxALOuIdk5D0Zxl+TBtePR4iGt+RCZMRpGDn6DAQ2t6K6YpHsqKJ6S3EZmlwGjWbbitxlV+IMAxqjiyQHeWsRBw8ePNy7d+/uVqtVcHNzY5VKJZlJ7eGPCA0NbRYRERGOFklmVXt4ePjWZF3wuAFr1qxZN27cuNEbNmzYUesXQ4QvKYYeIhGvzWa/0rP7Uzl+fgWWjERJ6Dnn77Cbl6YvyUtX9FBrmRviJnYkF/9gKwwcegE89NeQWPh640aQeljNdtBrrsCwEflw6EA7OHfCC1iFoxu88CJQNCoZUaPbujxn+cTn9QMUKjq2cH+5F0lGpZCTk1OAJHPsVt8LCgrybd++fVT//v373X777UOjo6N7q1QqfXXXR6PRuC9fvnzV8OHDh+7Zs+doLV6KZ9CelFwljoO8wKD5aR0678/PTIKFK14gkQp0IWg4sdP6aUo8NUKrZ4tPFJUIyGZloEWEAQbefgqUNImz1M/fnEzipJks6NvvGGi07eDY/qCisTaFJEO6se02lf+u1calOZlGomQKyDk2BoKRXaR6iJSUlEx0Yfa8++67Hw0YMGBY586dO77++usvnD59+kh1H0ur1XoiyawMDw8PqaXT64I2T6IJEregmITL3aPf51gFCDwHRlOu9KXzR00Tzx6yv0gCuiSQWjzmQsilZUQ+DB6KLhGkg10a3VtfTQSSVsZmNkDXrjEQ3e8qkg4juUvFYzKsgoaMZLGzKaXV15I642xQnGTEBuomyQTTAHDhwoXLH3/88Vfdu3fvhS7NXfv27dtaneUHBAQ0//PPP/9Qq9U1rWhVaD8QXpOeymYbaO/oMdPcqnkebbM7G5QAAb4tm4d5j/qGQ3UjFrUwRwOzIrmEtDDAbbcfB0rIlnKvlBiVVkWjnDEbupgVxm+gGowEm20mM3TqdAq69k6WYkelYzI8b4We7e6bMqjng5MMphyABj8TSSaYBgWbzSasXLlyPbpOQx9++OEJV65ciauusnv27Dnovffem1nDp/AaWrT0Dp/qKn/3Y61euvMvyu4YSSvwZNIiDZPufO+rAJ8wb57nnONHHO2UxFy8fK0w6PYTwECWI0lVFXt/JDJBNwWFAygZMsnQ0cht6IpZeAGsJJUEGYWLbVxJO4yhRKdrUzUj5Gm3mKFbtxiI6pghKTEyl6q4kiF1GDv0rfnB/pGBZEBgCZ5qgIQjE0wDBLkJFy1atBxJofeSJUt+rq5yX3nllTfRJetRQ9WORHuz8A+SB8atU4uP3Ds053iLTWqDFqsR+nW9b0zXqHtGkffFyYVMOmSVAiqX06BRpV1XLpV0WSg0BS1KZkZCu2SwwN7MAlifkgurruXAyuTsEvZPSg5sz8iHM/kmyLVzQOZoK8mER6qK7hIqGd5mhN59T0JASIE0IO86iaDLyNvBQxfkp1Jo38/KvYINlC05G7SBQQ7yNmCkpaVlT5o06fGYmJgTc+fOne/qA4OiKPaLL76Y36tXr4E1kDdmNpquiCRBPEOzzOrCOUA8ukPenoHqUWGvzSUjZaWgLnU9Z67NTkP/AXHg75cIVlPVqqagHR3JV002OF9ggavoohnxWCSLAk1RklopSg7lbNA5HMBViwin89G/wy/4K1mIdFNDuE4l/W13jsmpDMi8TYUyB/oPOg3/rOgBvJ3MdRKKjsuDHbzdQx+x283foYo7Il0toWEGYWQF0wjw4YcffvXkk09OIrFBV8vq2rVrvylTptxfzVXsizah1LYfsWXaJIIhjU7gINA3/GFv95ZtOM7unHzoeLITV6J5WDa0b3ce7GbuenykeKykjL8L3xPXRoVuUJrFDv+iIlmDdt5oBgtRM4zDRWKpwu8Lxcyxr/QdliTpFeGq1QZb0vNgOaqb8wVmIL3pRA1VtC7Xx8qI4Ot9FbpFJxTFYwrPl0fSUys9aH+f8HdJN7YgNlgBIxNMY8HChQv/fuaZZx6rjrJmzJjxlkajUVZj9aaXutfy0JYVuUsCWapFqcZG9RpxIYTicQeexqc9Dz17nwVKMDonDpZ0eeAmf7O048m/L9MAK65lQ4LZCozTRSLfdaR4cL6WZ4LDCAOQ8gjZZCMJ/peei4SVCwUcL5EU3KQuZdWTs/LQvsMFCAjORZePLhardrhSCkZ3p0aj61noKspBXhl1igULFvzx0UcfuRyoDQsLazdhwoRR1VQtEtMZUWrbJrRrxWNKWrX7KIbSRIhC8V4jCqz4dI9slwR+vslgtztiLmKxhiqWarhFfxMyQMVhxsa/5loO7MspAJF2BHVJ2kxedBpU0pz7FSqbiyYLLE3KgiSjVSobyqmbWEZMhriCLJWPKuaCI7mVWKxXiawXJSoondrzBTIrXJAJRkZ9wPTp0+fs2rVro6vlPPfcc89T1bMIz1RwLM9SHMtLBAIZBjQqj6dBZErO2UG3Qa2xQseOsSDY7ZXqFiaNnSiLFejKxJstkosEEjnw0lwmV413vioYEQoEHlahOiIBYyUJ5FS0nsgkdnSVWjRPhOBmmVIvWfGAL3lVMG73qlXqYJEXG+RsAZlgGhlIcPSpp5561mQy5btSTnR0dP9u3bp1cLE6QWhjS20jI+l2FlcvKpU2kqW1A4o3LNJ9S2IvYRHJ4OWV7khoV8HeGuICWbDRr8ZGn2JzKAtCLA5yqV7j8TikR8mO9k9qNlxBRVOWu1SeSQmpwAwdOl4sOu/iJEOJSp1G7TYW5BiMjPqCCxcuJMyfP/9jV8pA9cJMnDhxvItVuRfNo9Q2Mho5reg4+E+j0o8GgVUU75YmQU+a4SAq6hKIZMBdJbqhyczsjam5kGSxOFwikat2Yilt5LhWfP03JRvybJzknlWUZMig3WbNroKXjyMWU1LoUKBi9eMZtmF2+MoE00gxb968r8jysK6UMXLkyHsIBwhClXusyyKootUNpLVzFQwoFbo7RZF29KI4jWSk8/XPhgD/NCBpaSs6q5ksh3081win8o3S4DiiMHisf80bL8VlstCV25KeW2wm963rTKLcKlUBtGx1FeyEYAp7lJxTJGhK01OpUDdriFntZIJppMjOzs5fuHDhAlfKaNu2bcfg4OBwq9Vald1boJWVse3w9bdkZCwdIPKK7tdTRDqe2nY7BS1aXAWWNRebiHNzI65RgZ2DXVm5UjLumlYtZblLpHfqTIEBzheYinqwKmScAGEtrwDD2kuGaaToL6NRKTV9ZQUjo17hl19++c1ms5mqfHPQtKIvwnbr5LVlYRA45xwVA0lTV7RkLUm6lJli62I1gVthguxCkqEZG4SGJksNr6KuBrmZD2cXoIog9eWL4i61aYRoREqAvVl5wPGkThWrO4kx+XpngrtHLr6ni66FNH0AFY2CVfcnY2JkgpFRbxAXF3dl9+7dO1wpo3///n2q2Js0pIxtpGs6pSj+gndfWpKtu8CVjDuQDHU6vQG8vbOAJ4sFFPedyjEGG6mR4+B4XgG6KoI0cI8X68ZoJLdEsxnijWZJVVWk/sQdUqpM4OeXAXaOuqHDiaFUXRmGkQlGRv3C2rVrV7uyf8eOHTvrdLrK7kbyXZY1pykJrShzCwntZKbYO5LbsHT8xdMzBzRqkzPJVAXUC97JlwwmyLRZHYpArFvjUMnE5BscbmBFepOkVw78/TMcC72VisOghmnFMoxbQ7v/5LlIjRzbt2/fLQioEWi6Sr91ixYtwvz8/MiNXVCJ3ZqhhZWxvSjoTFQRSS2Zn8WHEel/PX7pWCDN0zMbFY4dG5jilnOIKWfE+ILB6FARQt0/N0md4o1GMNvdQUVDxQbK4Ze8yHlTXMmRu1KYhvFjWCagkr+DTDAyatxNupSUlHQZiSKiKvv7+Pj4BgUFBVbyxm6Npilje8Z1giFzjASVqUD0p6iS6/6Q4fnubrlkngCJ1IBzJdcSjVcsTi74Pzs2ziSTmfR5IcnUj96WbBsHGTYbNNcooHDOVXnnIDoJRqdDF4+xIbGqik32lNxG1mYVye9wUSYYGfUGFovFfv78+bNVJRitVssiwZABc3GVJJiykFOKYPRWC3iAWDIlJCEYrdYgbaSdi55RZakWJwgF5dt5yLFbpabK15PeXJJTJtNqheZaFhxjdMo/B4lk8HzVKjMwrBXVnVqKURURjB19ywLBt6HdfzLBNA0VEzt8+PAq7atQKCAwMDCgkru1Kme7sXiL4myilrOLaimRklC8qQl4XIvDrxArMAYH2crI2cEkDZipP3ngOCSYHNIDJ2ordB4k3kLUCzEbGWhY3HsSyMhmQY7ByKh/SExMvFLlWAI2XnSTfCq5W2h5ba7kExtY9IKY0h6NKJLh9za4HgS9dcTDKvDoJnHA1KOuXA5JxSx1g1X0PEQp/kIuk3iDqiNpHEApE4yMeocMhCv7e3h4uFdyF6+K3W/Xx70URiQoKeub4FjMnjz1SeY48dYE4+g54qUZ2PUFvKRaKkcwRMWQcy++LjU43aeGmLNBJpgmgLy8PKMr+6ObpK7kLrpbbSdNhaYpO3lkYztUFecK8tB3jO0r7Lu+VbukQCVJIgHdkvqTuZZMISA9SEX977egSEIgpIuejGKG0t6hIA1MtMoEI6PeQZDkgEuobL+vqpztnsUe1qBQ0iaWBbNNQOIpxgqEYIwmPCRFJhHSZTfGEu8pcGMpae6Rkeek9Jf14rojQ3iRpDHAO8fC3OQcSOyIEsFqpaWVExixFK/iZ0oNnS8TjIx6B7Va7arvXlltXt6QU9/iMQWlmjYo1FSewIu+NANFLhIhmLxckqOSr9AtSrLNubEMeKFl28xINHU/DoZ0SisoGgJVrGNEYQUuIYVEZDSowGoh+XGuMwwhINKjpHNjMmWCqUtJyvMym5QBb29vT5caiyjaKjldoLwfIrQEwagom86NTs3kuHCadowGKcxtnZ6hBiiMw4i3Zj+y7HeYVgVnDTnAUHU/pJ4kAw9R6SBAWk+brxhFUxxkZStQwbCgUYpQOEKGXBOGAZtKQ6XKBFOH8Pf397rtttvaVXF36jIiMTHxamMjmGCEK/vn5+cbPDw8KrNLebECMsKXxHMsJGipUNDg6cvGx/P2fqxz9K1IOVRMapoGLFYRVApH1v+bNdDCjzp76GFdmugI9tYxLBwH7Xx1oGCRILiKprvg4FqqBh+UtDOoW4xgFEI6zwsywdQl+vfv33PHjh3/VXX/X3755bvHHntsamMjmHCEK/vn5ORkV5JgDOVxHTiy3CWAU/b7hSpieN50vceEDK6jBUhL10F2Lu7gz19fAfFmKoYXIEqvglC1GpIsBsk9qUv3iEXF19fLHVUY50xUflPfyJGxwcbD5St6x5/C9XG+UrCX4S7ZbJypod17jWqyY25ubp4rblJkZGSbxkYuxLVp27ZtVVUdkOVb0xGV3C27nO1k+kCb6y4tsk1L5TGSu6X4zGGKEiAvT4ONTYl3KBkXcuvJgiSgqmQEuN3PB8ycvc5mUhMzcjbo6O4OEXqFo7u9Ipn4KF4i1KQkd+IOlVhZQepRAttRu5UDmWDqEFlZWdlms7nKDNO6des27u7u2sZ0TQIDA32ROKOquj9eTzE5Obmy0jzpJp9FFxEMJ4J/iOKkzgNyyPvrJEMy7ivh1Fk3fHrbocL5bXk7DPZzhzCtHsz4vrYTThHjkGAYVE/jggPAMWCugqk+kUgvJighO8cNFRzvXDLFSbgMWfHRvLv618KTCaayBJNlMBjyXIjhBLdr165RqZhevXr10Ol0VQ7y5uXl5aYgKrlb/M082eLqiueFLIWGPyTwjkFmhaZUMHDmnA+6Z7w0H4nYrVJPkt4kNTbOR5qHSh03nJQEqvZSNBAVVWC3w10BQdAG1QvJInWrOtPSK54zb4OjJzzxHNSSfClM1UCuC6sUCowm0wE56XfdE0xuGsIVj2LgwIH9G9M1ufvuu+9yZX9UL1fRQ8qu5G6xN/mM5InxdxAMKiQjcWfM/xambChMmalgKUhN84aYsyq8SyuuYsiswK6eKhgf0gzybbYaWUmgPCuwW6GDuzdMDvXDetgqpl4oh3uUki5CzBk/UCtZRzbfoqVbAFiVbZ8h35wqZ7SrY+DTlk9ISLjkShkjR468s7FcDzc3N82dd97p0gJq586dO4vXtbLanKQUKG/0sDfawOtxGBGMxoJ/lBrBLAiFMQeK5OrFm1MDO/b5gc3qmCVNUbfObSsFi7FxP9jMF273D4E8m9WZ+LvmjMRZDEguQWo9/F9ES1BRNolwKpyPl7bC/iM6yM72RmKlpfMvJBgyPogH01KTwQYUJRNMnYLkjj158uQJV8ro06dP/5YtWwY3husxatSoEUFBQc1dKePIkSOHSKC3kiBd/Tcj+qLVBmiahpxsQyKrtm2Rhr2IjhxwFDCgUaObdDYYYs6x2LjsFUo9SYzMZaJ5C7wSHgJD/EMhDxs/X4NLl+RzVgjWuMOstm0gQInb+MITuXk9Hetf80gsdti2OxjU0owMMobHQTDkeqi0Qg4S/Fqeb5hLOzYqgiE364EDBw66UoZKpdKPHz/+3sZwPZ5//vlprpaxe/fu/SRlQyVBHt+HbvI5yR0R5PjNKDAW2MAu5C9glc75N/gEpykFfsZgI3OHfzcFgcVqcTRIqmKuktSrBBZ4s3Uo3N8sAky8ABYp8CtUm5EYT57dBl08A+CjDlHQXE3IpWK9XlB4HpQVtu91Q1c0CFRKBs+bxfMvVDHoKmosS7MzDZkU3tvyyo51DKVSCYcPHz5qsVhcmtz32GOPPaFQKBr0tUFXb1Dv3r0Hu1IGWVfp7NmzMUi6Vdl9y00+8yxUMaJzHeqsjNyNOg/upNQ+ReIesZJp1TTEnG4B+w6TWIzN4VJUkGRI0JcRzPBsSz94u20n8FW7QR5nAxtRMy7845A/C7AcEdXGlJZt4MN24RDA4t+OylcwXiRKsZekaxys2xwGGqUG/2aAoRRSsyTqRa0VOaM592uLiStKCyoTTB0TTFZWVgq6SUdcKadt27Zd77777hEN9TqwLEu9j6gG9bID3SMjW7VVBXej3Wxy3pMUha2JQncIVUx2ppETGcNHCrLuqhSDYYGhVVLcgaXcYemacEhNt0ouBSUtqVoxk3ql7GYY7K2A7zp1gIdatAEdo4F8VB7SeBmBr+Ba1DxYUQEV2El8hYZB/s3hi05d4InmXqAUTNJAP8cxhVvXy7kgmx3rtWxtAGRlBoNCgU4hrQTpkpBF6HgKdF625ekpOafJ5E1RaJj3YqMimMIg2D8IV8uaOXPm26ShNsTr8Nxzzz3etWtXlxfqWolwYfdrTpIpDx1RvYySekakcAUNiUmXlik9so+SRN+0RDDY4FDFKJUiXLvWHJasCsBGaQKohKtUqBZEJBNP2gxPt/CGH7t2gmkRHaCdh79EZAaOk4iDDJAzcQ7iMXOOv8l20vXMCRQEazzR3YqErzt3hdltQqGNBhWL3VrhlQ8K601JKswKO/arYNfeNqDXsFJTZCiVdN7kWmjdwZpTcG12QZ5dikiJDTME0zhnU2O7WD1r1qwPGIap8iziLl269H7yySenfPfdd781pHOPjIxsOWfOnI9cLSc7Ozttw4YNW1wsZhlamd3ktEoBBaevvGE4l7yGUrIcaxch4fIFLtn43+s9AudsyclFgqGUwCLJcLwV9FoFbNvdDiLC8uCe28n6bSqpm7tSbgP5rt0CfiiSJgbrYWKQB1yx8HDBYIF4kwlSLRZUNnZpoiKDhesYFvzQPWyh1UKkTgPhWAcV6+gKByQhRzC6Eg/AojccxMbb4belHUHBekqpGMi5EkIlbqGC1UEGt/6buNNXzgV79gGetzRM/6ixEsy5c+cu7du3b/uAAQOGu1IOehkf//fff5sTEhKuNYTzVqvV7KJFi35xc3PzdrWs1atXLyPLz7pYDFGSJJue3w2NjaHBkpzT4+K8f+4Tmc5/imADJauF/3b/tDVq4sjfFHT3h61UATY6NT7Vzeii2ECj8ITf/u4IAb6HoGdn0nWtuE4cVMU5RhIQZPVHbNjNlRQ098VyKC9HcBWgaJKhI0+C6FjdQOriQmKxUcWS5lWy0Uv7CZCWYYavf4mCgrzmoNOKkkpj0R0kBAOCGrTeBZcXb5o9J1T1AFCeVIkpA7KLVE+wYMGCH1wtw8vLy/+XX375qaG4St9+++38Xr16DXK1HJT8/Pfff/9DNVSJDNBbUm57UyvBuu3obP21q248rcAGxoKxwAwrd73xms7blISOghSHISRDblWWFYG3hcCXCzvC6Vgy+M4GReNjxEoaOKcmkBgN53B1gDM7jEc3jHe8F1HxAH5OAsZFqT0reSyqaEIRD9l5Jvjq5xZw6VJb0GkYKbZCiEWKN4kq8PBwgwMJHz8XFxebq1ZpShYlx2DqD1atWrXu8uXLF1wt57bbbhsxf/78j+r7+b733nszHn300eeqo6wtW7asP3z48Klqqtr3UE76BgHdEJXIhXdJOj6dIXl4ycAyJJlzF05l7ol770kPD3fUFGrH051SSGSgUQE++cPh0287wBlCMlQhyVQmJlNOnMb5r/R7V8qV6kUIkExmzDPClz+FwrHjncFDp3T0clFEvRCVpgKtyhvShfWf/7vt+/VFAqm4yQRTf2AymaxffvnlvGoKmv7f7Nmz/1dfz3XWrFlvzJgx473qKu+DDz6YW50eKwmLlfehnWEhKP/aK23SzvW0MdfH22zd/+vGhILF77ppfaXGR1QMCcgKZHEyNQ3ZmW1g7led4EgMqgtpNdqKjfStVSuqjx1S0o3wyfct4eChbuCh10g9U2RQHTkvomBUjBeI+ou7fl//4ps2C+9UkoWCiZJmY8kEU8+wcOHC3xMTE2Oro6y33377o7lz575drwJoLAvffPPNxzNnzqw2QtiwYcOKHTt27K/mqn7o9GfKBEezyk7XYn7wy0/TCc5sdPeOngDr9r83J0fc9ZdG4eMkGZWURIY0Tp2WgYJcJJkvo2HDDhZsdqNzFQJHN3ClXabqNLheB1G0wJk4K8z+PApOnERycdM61qGmqCLXiHTDqz0KElbvnzbZ29uzhNoTnFJGby1g68+KTzLBSCgoKLC8++671UYKb7zxxuwlS5b85O3tra/rc2vRokXg+vXrV0+dOvX/qqtMu91uxnOcXgPVjUH7pbwPiauk4Cydb0uOmad13pIjho+A24fcIS7e9PyTNtXZ7WrWS+rGJb0t0nLy6F5o1NiM7WHw1Y/9YMFib8jMMTgCsUVqpnA4vlC0AH1Z76v1s0KCAx4sNiOs287CrE+7Q1IiukV6tTMNA0llrpDUC0vpQechZqw+9Nx4vQdz9eEpj5aISNuQhMKy4kNbZcYHczQjE0x9w6JFi5bu3bt3S3WVN3HixMewvN133HFHnc26xjrcux8xbNiw0dVZ7meffTY3JiYmtoaqPRut3KTVVnw4txTYp6epo58CqXkKMOvdOWA0Ggwrdr8w0a6K3aciJCPFKxRSTw9xl8gsBr0qENZu6A8zP42C/cd5sHNkIDd3vReIqiV3yNlLBKIZ4pNMMO+HQCS/AWCzRKLiYiVSlCYwOuMuCiQXjZuYveXs/+47f/HwsTmz54Kn5/XMGnZaAT7GTM+w7ITBZ/3apjGCnA+m3oH8qM8999w0m81WbekGo6KiumzcuHEHumBfhoeHh9bWuXTp0qXtqlWr/kQVtSooKKhldZZ95syZI7Nnz67JYDbp6r+pmjQhrdytjvryLggbmms1Qps2beDBBx+kMjLT0lfve+l+MxOzU6Pwwqe+RorHSL8v6aWhRfByd4PExG4w5/N+8NlCf4hNsABJxemYFiXWDNFQxcsljd8C6VlG+GONFt6c2wN27ukH7toAUCrBGXMB5wBCJBfaA5Q6c9q2c/+778SZHTv69u1DjRgxgqjuouuhshnpAZd3v3jet81Bo0JrpUSZYOolTp48ef6dd955o5qLZR5//PFpR48ePfHFF1982L59+9Y1Vf/o6OiOP//883cHDx48cu+99z5Q3eVbrVbjI4888pjJZLLV8E9Bur43l/chaaYm0a56io3+q9c1fXcpePPRhyK6pHRmVkbq6v2vPZjF71ipVXthA9UVKRlpFUR8kJBuXw3bHLZsHwBvfNALvvrNR4p/WK0mKdDqmFxYDWRTYn8OicwMV1NN8Nc/Gnj9g47w65JBYDG2BU83DRSu1ugYVkOUiwaIuyeqUy5sPPXq+NMX9m9jGJaZP/8LsfCBKMXXKAbuTD75frbKI/mSZ6tYhTSwTw7y1lt89NFHX61fv355dZfr4eHh88ILL7x+7NixE1j+yscee+yBFi1aBLlaLkkZ8dRTTz24devWdUgsRx999NFnlEpljaTzfPnll587cuTIqVr4GUjreQYtq/wviKDWa33MX+1ak/znno4hwSHw2eefS62uIL8g+599M5+7lLfoM61WIyhRBZDu68LxtKIzYbiXuxZEeySs23gbTJ/bF977OhQ27qQgGUlAErKizaFsqkIyUne4HQQklewcIxxEl+yrX33gf+91g4V/DIbM9M7g7eYFKgU4E045aIHUU0HrQavygnzq0OZ/jrw4IT7xDJkzx7755hs8PkSk79mcK77M0Q2a00rdPHxvUOeFrMiBPJK3noPcfPiUfnLfvn1RERERHaq7fNL4R44cOYaYwWDIPXXq1LH9+/cfQIVzPDY2Ni4VQZKSWywWK8dx0t3CMAzZT+nu7u6GLk9A69atI3r06NG9T58+fbt16+ZSqsuK4uuvv/64lqdDxDtJZlm5JEOyFXB8SMzTC9ajbzH64SlTju0/sJ9b8N33lM3KW7Ye+uHj9DYXznZv/uxMrc2vudmWA7xodfTOSL81D2RspJebFjg+HA4dCYUDh3PBzzcN2kSkQ/vIHAhvYYFAXx7c9OiKKFFbMJRzLht1w31DVIXNLoLRLEJmNg2Xk1VwLs4Xzsb6wdVrgcDZfUCr1iCxOEYAi8WWhSLkR1NKULHoEmnAejHnt6/3nVr0tdVizyFfRreImzNnTtH3PVU6+B/0nN1bETr5b//waKtCCwxnlYi3IZJMk1rZMSMjI3fs2LHjtm/fvsPHxyeopo6j1+s9kSSGECvcRkiH5Lc1kqilwWAhNy1+T6HRaPSeCFRCXrWtKFesWPH7iy+++Hod/BRESZKu9TfL+wLFMoRkQpFk/rNm5k+8/4GJ29asWWNPvZZCBr0oTl3YuSEl8/z53m2feClAd9t4M3p3dj6/WON2DJRjaMoxqE0MAFO+P+w7YIPd+4ygVueDp2ce+HkXgK+PCbw8LeCm40Ct4nEfshYRhWqHRlJhITdPicSigYwsPaoWDzCaPJAF9aBWqkBHcriowblYfenlYck4Fy2SjzuY6djj++N++DAu4dgep79mw9/f9sQTT4iofqVcNR42BvputszjdR1eeMewradZaJ0VKdLANeCpAk1u6VhUFrHjxo0bvW7duv9QIXjX1nEJ6RCrL9dh06ZNyx566KHHhLrqmaBghmgXwrHV3EcpWChrujAhGfR5/OKm//XvJvry1Fxr1q/gGBVMIqHumVlpyev2v/9m+/CdGzuGPvicTmjVxWw2opoxFakZyjklgLROkudXoSC5bVSoSrwhP0eE7AwezvAk2x3ndJsKU11SzrlJjDN1BJmEyEgpLT21hULHkbWukFfEEqpFjQTkDpQqLy0266efjsWu/NtkNOc63USybpTVZDKJE+67T4oftQJPtze0Axd0ZAIe+FmMGbPFfvn4UNI8G/hI3ia5NvXOnTsPjxkz5p5ly5atQeXg29TOf9WqVYuRXB41m811ttAOkouoben3qGi1+1muZQ8GRTm3IknnoGE1o6HtL80Zj06fG/e9mcjnWIo8GB48Tsfu2RGffORoh/ARIyN873lIzQdHoSsKnGB2KJrikxOdREbcIaUCqUZanL4izUB0tnHnFAKxjAg1ClAyIFCt1AOtMmQlG9Ysjzm/8q/0jJQkJyURcsx3vgqF5H6HIqLDc7revwRQqh7LzSee/clyZLWjTKFwyF5D5ZemSTAEmzdv3jdy5Mhhy5cvXxkcHBzWVM77xx9/nD916tRXCuNAdQXBZge3tiGm4OfvGX949If/qHlbX55hymnapAvbDl0VwS/Pd78r+hvTgee2WC+SwXuF+Sk9TEaL7VDM6uVn3TZvatP8tkFhvsPG6ahWPe1WmrZzZlQoNmdQtwQjlPh/1ZiScvQOMRpQqVjgmLRLV/LXrT0fu2ldWnpyEhQm2QXIK1QuenWg4OPdC3S2PLjLIjxxlyryU1bgPA5pNK+uVfl930oYJhGgRumLLMRdHyAsE0zDwv79+0/cdtttg/7888/fo6OjBzbmc+V53jp9+vRXPv7442/rTaVsNqA7RWTvbj1k1IC4bau0onWAnSr/ljSJSEqUqv9b+sF7Bihbzv7BdOiLZD4/y0k0ZG1bnaHAaDt6Zv2/p1T/bWoW2LFdWED/oT7aTgPVol8Eb2coTspiV9hlLVSJUBxKRQEsi6agQWDy0vJtpw+eS9u7KSHl8OGCfGltLoXTDE6Xjoz+k2ZmerhFwVPBj0R0vLbvQ08hexyPBHjOo+WrB0P7f9aL1QLjZBNOsOLvZpNdpIaMixcvXhkyZMgd8+fP//jxxx9/oTGeY3x8/NmnEVu2bNlTn+pFntKUnYN4RWBWTvCQe4Ym7/7dizPcI9wkRSfSA0m27TZY2eqTTmzguD/NJ9/+13p+i1m0k0ZM8s64oWlsVoG+lHjyNNpxnV67IMindetA7449vLWRXTVMcGsG3ANEXsGSda+lEbbECpc9KV4/cCyhQjLvkQTlFIOKgjZlWYVrlzMsl06mZZ0+ci3r3Jns3MwMZ9hH6TSLk1QIwZjBEdiFVoy37lGb9rm+8f+8zgl2b5Nd4M54Rz67L7DnQpGjgLEb4LpPJxaRmt0mQAMcyCsTDIHBYLA+8cQTL27btm3Hp59+Oi8oKKjRuEy//vrrt6+//vqM9PT03PpWN8HOA2WxQuc2CjDxLfOSOnmN8z657QvqatqzIsPcJBqCLRddHj2l7D1N12fznerIZUvNpz/ZYo07bAchx0k0emdD1xoNJu6i4WTMxcSTx2j0ZvRadw8PfWCQhy4oVK8OCNEofQKVjJs3S2v0DK1UOVYjEkVB5Gy8YDHaeEOuxZqdbrSmJ+ebUq/mGVKu5RuzsuxWwQqOnj9yHJK0hnfGV0xOYjE5iQZaMl7K8eoOE4eoWv1PRynam1BFsQydYYiOfjQ7tNu6dmQMTzkjdaUeKiQ5nbtCJpiGDHSVVu3cuXP3rFmz3nnssceeoSiqwV6fkydPHpoxY8b0devWba2P9WM0Ssg6HA+GETNhsMIxVI6nGLvNYpmKjeks/vmJs9GWC7I2AIdE05zxnPCGfuCY0eq2K9ZZL3y/y5qwL0+0kBU+fdDcgXQbOe51pYDOVH5+vgntQhLEngUo6m6iyVpvNPF+KEfnk+AYIOz4dz1vXmFUmLxqnfvzTvfH7LRC1QId2QDPEarICQNVYVM9KXUXVFro6pF5UtRhnqIe9U5POjMi88pNfSC+wALNHh0MLSLcZIJp6EhOTs5ENTMNn/yL3nrrrRnDhw8f3ZDqf+XKlbjPPvvskx9++OGXuuwlqoB/BIIVG9vldMcasoWbSa8RQ3+Nb4+jfUfa6C1DOSJPRsCykazv/e1Y//snqzvv3mW/vHib9dKmC1xmIvKEqjBG41QbhSShKPJHnJkxeb64b3JDfoTincZ2Z+zHVswdIj1Egg+thb6K5t2GqMLv78AG3K+i2BYWJBaDWDQTg8TBXkcGM1gSUsFyi/gKV2ACc2peg2xPMsGUgz179hweMWLEvUgwA19A4PtR+Hirtxo1Njb2FJLKdz///PPvOTkkb0EDAJEKynJvwb1oA8AxC3saVCAZihWVAfFPsIEPmKjuNGC0qm1WHJ+17ag9ecMx+7XDF7msZHStOKei0TgVksJJOHQ5xyie1o4vRipmJ6kYyU4hjIeusyKwW7QidCiSyj3+tL4XDwJjRdYyXicWstolSVxWlIBLGutzq8tEYlIMLRNMY8TGjRt3EevRo0fHKVOmPDR27NjxISEh9SJGY7VaDdu3b9/y22+//bp27doNtTBZsbZBHtsvopFxIR+g9a7IToWuEw2UDyqaCeimTHhA3dmQJhhOx3GZh8/zGUfjuZy4FCE/LU+wZKGysJdSLcWjrEIxchGUFAN6SqX0p3WeYYxXm9asT6co1r9XM8Yj2oNStyHREltJUgEnIRE1RrIOZjal9iMTTAVBJgOi/W/mzJmzhgwZMmgMYtCgQUNCQ0NrlWyQRPKwHgf//fdf5JS16y9cuJDQBC7/djQyjOBxtNcYoMILs+jeDKRfyCpyTtag9IG0vneoyr33EAgnvVGcUbClF4jW5GzBnIKvqfmiNQsJJw8JykJSgTv7kFg1xWp9aa2XjlL6etPaICSSEDdKGYLbvck3CKHZS5EK40xBheWswReyCN7hpthuGhXBiLUwGik3N9e4cuXKdcQ0Go22W7dunQcOHNi/T58+/dq3b98R1U0zlUpVba5UZmZmBro/sWQR+l27du0ma28nJyfX6jIqQv3oHyUq43tUJX9lCebHdZTiGSXFRogVHCBCvkey93JiYUyXYjWUIhhJIziYcXcM77/JOkeCk87IK8lBQ15NUva8G4HliNmieb0aFJ8jCW0VG+w4XJlgSoCsoezrWzsj/wmZ8TxvOnbs2P5Dhw7tVyqVn/j5+albtGjRLAIRGRnZOiwsrBUqnBB/hIeHhycSkg5NRZPU+Q4ZzlssFju6OuZ8RHZ2dua1a9dSrly5khgXF3cRLS4+Pj4Bt2UZDIaic/Tx8SlaxbI2oNfr69PPnMtSNEnmTnLLjHOqmkpnFxSLEUY1tn8y6G8VFvcTKpgDNEVBUwclio2HXe12e4mMYLWtnpBwgOM4qR6FT32FQiGtmU2IgaRmUKvVimLd34LNZuPQbEgyPFrRvtKazCwr7U9eqTq8WZEUJavghYA9/d6G/JOXgVbXTEycLpqfU3Tv9kK7D+1OtKhavjwk0EuSpK9AWwuOzH1l1bHK4PLNEPb8CGj/+SOygqlLkMbo7e1dn6tog1LZ9Qn5EKtnKsFFtoUaXSlMuLHgg06bgUYy4Q1Duw0cXdw+1X54gMtoh8CRnW8nOHqHblVHV55esoskQ0ZRe+B4EO1obK0PwyHjUfY6jSAArS1aJ7T2aBFoIVBypG95IKNwybiWFDQyEo4kQycTLEnmvzjn57VzPVEZi7zQIO+FRuUiyagfyI9JBN5odQyaq38gY2BIci+Sm4cMjb0+2O66QiHDaXKdlgN1PNVQ5ARQBXuBNsxfJhgZMmTIKAQtXwIZMmTIBCNDhgyZYGTIkCFDJhgZMmTIBCNDhgyZYGTIkCFDJhgZMmTIBCNDhoxGgP8XYABCQ4MDqRocgwAAAABJRU5ErkJggg==" alt=""><b>3Sci<br><strong>Medical</strong></b></a></div>
@@ -1147,7 +1220,7 @@ function info(){
 let i=station(),f=at-i,[name,area,wall,desc]=stops[i]
 if(at===stops.length&&!selected)f=0
 if(i!==current){
-current=i;refreshLabels(i)
+current=i;window.rememberStation?.();refreshLabels(i)
 $('title').textContent=name;$('desc').textContent=desc;$('area').textContent=area
 $('chapter').textContent=fmt(i+1)+' / '+stops.length+'  ·  '+area
 $('wallTag').textContent=wall;$('cellTag').textContent='Erythrocyte'
@@ -1228,7 +1301,7 @@ function nextQuiz(){go(station()+1);quiz()}
 function answer(n){answers[station()]=n;current=-1;draw();quiz()}
 $('quiz').onclick=quiz
 $('about').onclick=()=>show('<div class="caps">Vessel · Anatomy lab</div><h2>About the model</h2><p>Explore independent paths through adult anatomy. Routes opens the atlas. Select the body map for labelled organ shortcuts. The route name opens the current list of stops. Each new route repositions the probe. The camera can represent air, food or fluid, depending on the pathway. It cannot cross an intact organ barrier. In 3D, drag to look around and double-click or select a view to face forward. Without graphics acceleration, still views advance by station. Space plays or pauses. Arrow keys move one station.</p><h3>Reading the visuals</h3><p>The body map is an anterior schematic. R and L refer to the patient. The pinpoint indicates an approximate region. The structure key names related landmarks, including those beyond the visible wall. Tissue colours, textures and openings are symbolic. In the circulation overview blue marks lower oxygen content. Real venous blood is dark red. The submarine, lights and transparent viewing conditions are fictional.</p><h3>Scale and timing</h3><p>Vessels and heart chambers share an exaggerated, curved visual corridor. Branches, flow paths, wall thickness, cell density and relative dimensions are simplified. The tracked red cell is magnified for comparison. In real capillaries red cells can deform and pass in single file. A submarine cannot physically travel this route.</p><p>The animation compresses multiple cardiac cycles. Valves are shown partially open on approach, with stylised movement for passage. Flow speeds, pressures and oxygen changes are qualitative. The colour transitions are illustrative. Microscopic cutaways reveal structures outside the lumen.</p><h3>Educational use</h3><p>This is an introductory study aid, not a clinical simulation or a substitute for a dissection atlas. The model has not undergone independent clinical review.</p><h3>References</h3>'+refs(sources.map((s,i)=>i))+'<p>Rendered with Three.js · MIT licence.</p>')
-onkeydown=e=>{if(panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
+onkeydown=e=>{if(document.getElementById("academy")?.hidden===false||panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
 if(e.code==='Space'){e.preventDefault();run(paused)}
 if(e.code==='ArrowRight')$('next').click()
 if(e.code==='ArrowLeft')go(station()-1)}
@@ -1250,6 +1323,319 @@ else{rig=dive($('world'));draw();$('boot').remove()
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();run(false);studyMode()})}}
 catch(e){console.warn('3D unavailable. Switching to still views.',e);studyMode()}
 if(location.hash==='#heart')heart.open()
+
+</script><script>
+function cardiacModel(canvas){
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(31,1,.1,50),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+const group=new T.Group(),vent=new T.Group(),atria=new T.Group(),V=(...a)=>new T.Vector3(...a)
+scene.add(group);group.add(vent,atria);cam.position.z=10.6
+function light(c,x,y,z,k){let l=new T.DirectionalLight(c,k);l.position.set(x,y,z);scene.add(l)}
+scene.add(new T.HemisphereLight(0xffe0dd,0x542337,1.15));light(0xffe2c0,-4,6,5,2.3);light(0x69dfff,5,3,-3,3.5);light(0xff615c,-4,-2,-3,2.6)
+let seed=342,rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+let cv=document.createElement('canvas');cv.width=cv.height=512
+let g=cv.getContext('2d');g.fillStyle='#bbb';g.fillRect(0,0,512,512)
+for(let i=0;i<3300;i++){
+let x=rnd()*512,y=rnd()*512;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+6,y+4,x+15,y+24,x+25,y+36);g.strokeStyle=rnd()<.5?'#ffffff35':'#10050830';g.lineWidth=.5+rnd()*1.8;g.stroke()}
+let tex=new T.CanvasTexture(cv);tex.wrapS=tex.wrapT=T.RepeatWrapping
+function mat(c,b=.022){return new T.MeshPhongMaterial({color:c,shininess:24,specular:0x503939,bumpMap:tex,bumpScale:b,side:T.DoubleSide})}
+let muscle=mat(0xb73741,.05),aur=mat(0x9b303f),red=mat(0xea5944),blue=mat(0x427ba7),ven=mat(0x514a83),fat=mat(0xe3955a),dark=mat(0x471a29)
+function mesh(p,geo,m){let o=new T.Mesh(geo,m);p.add(o);return o}
+function blob(p,m,x,y,z,a,b,c,r=0){let o=mesh(p,new T.SphereGeometry(1,40,30),m);o.position.set(x,y,z);o.scale.set(a,b,c);o.rotation.z=r;return o}
+function tube(p,m,pts,r,ends=false){
+let curve=new T.CatmullRomCurve3(pts.map(a=>Array.isArray(a)?V(...a):a))
+let geo=new T.TubeGeometry(curve,Math.max(16,pts.length*3),r,r>.09?28:8,false)
+if(!ends){let pos=geo.attributes.position,v=V(),u=geo.attributes.uv;for(let i=0;i<pos.count;i++){let t=u.getX(i);v.fromBufferAttribute(pos,i).lerp(curve.getPointAt(t),t**1.75*.92);pos.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals()}
+else for(let t of [0,1]){
+let n=curve.getTangent(t).multiplyScalar(t?1:-1)
+for(let [radius,mtrl,inset] of [[r,m,0],[r*.8,dark,.002]]){let o=mesh(p,new T.CircleGeometry(radius,32),mtrl);o.position.copy(curve.getPoint(t)).addScaledVector(n,inset);o.quaternion.setFromUnitVectors(V(0,0,1),n)}}
+return mesh(p,geo,m)}
+// Loft the ventricles from the atrioventricular groove to the leftward apex.
+function surf(t,a,h=0){
+let w=(1.73-.49*t)*Math.pow(Math.max(0,1-t**2.8),.47)*(.78+.22*Math.sin(t*3.15+.14))
+let d=1-.059*Math.exp(-50*(a-.31+t*.33)**2)+.022*Math.sin(3*a+4*t)+.009*Math.sin(8*a-3*t)
+return V(-.14+.94*t**1.7+(w*d+h)*Math.sin(a),.9-3.14*t+(.16*Math.sin(a)-.098*Math.cos(2*a+.57))*w,(w*.79*d+h)*Math.cos(a))}
+let verts=[],uv=[],ix=[],cols=[]
+for(let j=0;j<=64;j++)for(let i=0;i<=100;i++){
+let a=i*Math.PI/50-Math.PI,t=j/64,p=surf(t,a),n=j*101+i
+verts.push(...p.toArray());uv.push(i/100,t)
+let c=new T.Color(0xffffff).multiplyScalar(.74+.22*Math.sin(4*t)+.055*Math.sin(a*5+t*11)+.066*rnd()+.032*Math.sin(74*t+7*Math.sin(3*a)+Math.sin(12*t+a*9)))
+cols.push(c.r,c.g,c.b)
+if(i*j)ix.push(n-102,n-101,n,n-102,n,n-1)}
+let geo=new T.BufferGeometry()
+for(let [s,v,n] of [['position',verts,3],['uv',uv,2],['color',cols,3]])geo.setAttribute(s,new T.Float32BufferAttribute(v,n))
+geo.setIndex(ix);geo.computeVertexNormals();muscle.vertexColors=true;mesh(vent,geo,muscle)
+blob(vent,aur,-.12,.76,0,1.34,.41,1.02,.19)
+blob(atria,aur,-1.14,1.03,-.18,.76,.82,.91,-.24)
+blob(atria,aur,.45,1.21,-.56,1.06,.64,.68,.24)
+const trunk=(m,p,r)=>tube(group,m,p,r,true)
+trunk(ven,[[-1.29,2.38,-.29],[-1.29,1.53,-.28],[-1.16,1,-.35],[-1.28,.19,-.72],[-1.31,-.51,-.91]],.286)
+for(let y of [1.05,1.45])trunk(red,[[-1.93,y,-.93],[.07,y,-.86],[1.84,y+.18,-.83]],.157)
+trunk(red,[[-.19,.45,.23],[-.39,1.62,.25],[-.23,2.12,.08],[.39,2.22,-.29],[.76,1.73,-.78],[.65,.5,-1.04],[.52,-.63,-1.12]],.376)
+for(let i=0;i<3;i++)trunk(red,[[-.3+i*.34,2.12,.04-i*.18],[-.42+i*.42,2.55,.08-i*.15],[-.55+i*.52,2.82-i*.06,.14-i*.16]],i?.107:.145)
+trunk(blue,[[-.22,.43,.73],[.14,1.13,.78],[.49,1.68,.41],[.85,1.78,-.14],[1.75,1.83,-.37]],.315)
+trunk(blue,[[.7,1.66,.08],[.17,1.63,-.51],[-1.9,1.75,-.69]],.224)
+blob(atria,aur,-.95,1.13,.65,.62,.39,.42,-.28)
+blob(atria,aur,1.07,1.19,.48,.54,.35,.5,.28)
+function branch(m,a,t,b,u,r,h=.032){
+let pts=Array.from({length:14},(_,i)=>{let f=i/13;return surf(t+(u-t)*f,a+(b-a)*f+.026*Math.sin(f*10),h)})
+tube(vent,m,pts,r)}
+for(let side of [-1,1]){
+branch(fat,.18,.066,side*3.24,.075,.047,.008);branch(red,.18,.07,side*3.24,.075,.043,.052)
+for(let i=0;i<6;i++){
+let a=side*(.64+i*.43),t=.35+rnd()*.48
+branch(i%3?red:ven,a,.075,a+.15*side,t,.031)
+branch(ven,a+.08,.11,a+.29*side,t*.78,.016)
+}}
+for(let a of [.26,Math.PI]){
+branch(fat,a,.05,a-.24,.95,.058,.018);branch(ven,a+.062,.06,a-.18,.94,.039,.032);branch(red,a,.063,a-.24,.97,.047,.081)
+for(let i=0;i<12;i++){
+let t=.09+i*.063,b=a-.24*t,dir=i%2?1:-1,end=Math.min(.969,t+.12+rnd()*.17)
+branch(red,b,t,b+dir*.56,end,.027)
+branch(red,b+dir*.28,(t+end)/2,b+dir*.68,end-.065,.013)
+}}
+let x=0,y=0,zoom=1,ptr
+const anchors=[[group,[-.32,2.05,.4]],[group,[.48,1.59,.67]],[atria,[-1.25,1.12,.73]],[vent,surf(.43,-.73,.06).toArray()],[vent,surf(.65,.79,.08).toArray()],[vent,surf(.42,.16,.12).toArray()],[group,[-1.25,2.06,0]]]
+
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);ptr=[e.clientX,e.clientY,x,y]}
+canvas.onpointermove=e=>{if(ptr){x=ptr[2]+.013*(e.clientX-ptr[0]);y=Math.min(.9,Math.max(-.9,ptr[3]+.01*(e.clientY-ptr[1])))}}
+canvas.onlostpointercapture=()=>ptr=null
+let w,h
+return {adjust(n){if(n===0){zoom=1;x=y=0}else zoom=Math.max(.7,Math.min(1.9,zoom+n))},render(t,v,a,home){
+if(w!==canvas.clientWidth||h!==canvas.clientHeight){w=canvas.clientWidth;h=canvas.clientHeight;if(!h||!w)return;renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+group.scale.setScalar(Math.min(.95,cam.aspect*1.14)*(home?1:zoom));group.position.y=-.16
+group.rotation.set(home?.07:y,home?-.14+.035*Math.sin(t*2*Math.PI):x,.065)
+vent.scale.set(1-.09*v,1-.072*v,1-.12*v);vent.rotation.y=-.08*v;vent.position.y=.034*v;atria.scale.set(1-.05*a,1-.062*a,1-.05*a)
+renderer.render(scene,cam);return anchors.map(([o,p])=>o.localToWorld(V(...p)).project(cam))},front:()=>Math.cos(x)>.82&&Math.abs(y)<.48}
+}
+
+</script><script>
+(()=>{
+const desk=document.createElement('div')
+desk.id='academy'
+document.body.appendChild(desk)
+const button=(id,label)=>'<button id="'+id+'">'+label+'</button>'
+const phases=['Atrial contraction','Pressure rises','Ejection','Pressure falls','Filling']
+const edges=[0,.15,.21,.48,.55,.8]
+const labels=['The P wave precedes atrial contraction, which tops up ventricular filling. The mitral and tricuspid valves are open.','Isovolumetric contraction · Mitral and tricuspid closure contributes to S1. All valves are closed as pressure rises.','Ventricular pressure opens the aortic and pulmonary valves. Blood enters the great arteries.','Isovolumetric relaxation · Aortic and pulmonary closure contributes to S2. All valves are closed as pressure falls.','Ventricular pressure falls below atrial pressure. The atrioventricular valves open and passive filling begins.']
+const stations=['SA node → atria','AV nodal delay','His → bundle branches','Purkinje network','Ventricular plateau','Ventricular recovery','Electrical baseline']
+const signals=['SA','AV','His','Purkinje','Plateau','T wave']
+const soundNames=['Normal','Aortic stenosis','Mitral regurgitation']
+const pins=[['Aorta','Carries blood from the left ventricle into the systemic circulation.'],['Pulmonary trunk','Carries blood from the right ventricle towards the lungs.'],['Right atrial appendage','A muscular pouch extending from the right atrium.'],['Right ventricle','Forms much of the anterior surface and pumps into the pulmonary trunk.'],['Left ventricle','Forms the apex and pumps into the aorta.'],['Left anterior descending artery','Runs in the anterior interventricular groove towards the apex.'],['Superior vena cava','Returns systemic venous blood from above the diaphragm to the right atrium.']]
+const cut=`<svg viewBox="0 0 490 420" id="cut" role="img" aria-label="Schematic of four chambers and outflow tracts. Patient right appears on the left.">
+<defs><linearGradient id="muscle"><stop stop-color="#8c3655"/><stop offset="1" stop-color="#e36b60"/></linearGradient>
+<linearGradient id="rightBlood" x2=".3" y2="1"><stop stop-color="#347fac"/><stop offset="1" stop-color="#123960"/></linearGradient>
+<linearGradient id="leftBlood" x2=".6" y2="1"><stop stop-color="#cc484f"/><stop offset="1" stop-color="#732137"/></linearGradient>
+<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L8 4L0 8" fill="#b8f9ef"/></marker></defs>
+<path fill="url(#muscle)" d="M75 170C31 50 194 27 237 108Q335 9 400 102C452 213 390 351 304 397Q71 350 75 170"/>
+<g stroke-width="36" fill="none"><path stroke="#3d89b2" d="M185 255Q220 202 214 116L214 62Q214 36 156 35"/><path stroke="#d76362" d="M299 251Q259 155 270 63C274 4 346 12 342 62"/></g>
+<path fill="url(#rightBlood)" d="M94 188Q58 81 132 80Q192 78 192 145L182 188Z"/>
+<path fill="url(#leftBlood)" d="M308 188Q280 82 355 85Q426 94 389 188Z"/>
+<g id="cavities"><path fill="url(#rightBlood)" d="M94 188H182L197 161H232L246 349Q82 270 94 188"/>
+<path fill="url(#leftBlood)" d="M252 161H288L308 188H389Q382 303 302 360Q251 308 252 161"/></g>
+<g font-size="14" font-weight="bold" fill="#fff" text-anchor="middle"><text x="136" y="134">RA</text><text x="352" y="134">LA</text><text x="181" y="267">RV</text><text x="309" y="282">LV</text>
+<text x="117" y="39">Lungs</text><text x="382" y="39">Body</text></g>
+<g id="leaf" stroke="#fff2cd" stroke-width="6" stroke-linecap="round" fill="none"></g>
+<g id="flowLines" stroke="#b8f9ef" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr)" fill="none"></g>
+<g stroke="#b4cedd" stroke-width="1" fill="none"><path d="M16 199H76L94 188M470 199H410L389 188M112 61H174L197 161M380 61H305L288 161"/></g>
+<g fill="#e0eef6" font-size="13"><text x="9" y="186">Tricuspid</text><text x="423" y="186">Mitral</text><text x="103" y="77">Pulmonary</text><text x="333" y="77">Aortic</text></g>
+<g id="wire" fill="none" stroke-width="3.5" stroke-linecap="round"><g><path d="M100 100Q125 50 233 103T375 103M100 100Q110 155 191 160"/><circle cx="100" cy="100" r="7"/></g><circle cx="191" cy="160" r="7"/><path d="M191 160Q240 177 241 214L232 315M241 214L278 333"/><path d="M232 315Q130 269 117 220M218 306L207 265M278 333Q307 384 370 222M335 310L349 259"/></g>
+<text id="nodes" x="77" y="95" fill="#ffdd94" font-size="13">SA<tspan x="164" y="164">AV</tspan></text>
+</svg>`
+desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">3Sci <b>Medical</b></a>
+<div>${button('aHome','⌂ Home')}${button('aAbout','Model notes')}</div></div>
+<div id="aGrid">
+<div id="heroText"><div class="caps">Vessel　 /　 Anatomy Lab</div><h1>The beating<br> heart<span>.</span></h1><p>Follow a single heartbeat from the first electrical signal to the closing of the valves.</p>
+${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot"></div></div>
+<div id="aModel"><div id="aViews">${['Surface','Valves','Conduction'].map((s,i)=>button('aview'+i,s)).join('')}</div>
+<div id="aStage"><canvas id="heartCanvas" aria-label="Rotatable 3D heart. Drag to turn."></canvas><div id="aPins">${pins.map(([n],i)=>'<button title="'+n+'" aria-label="'+n+'" id="pinA'+i+'">'+(i+1)+'</button>').join('')}</div><div id="cutBox">${cut}</div></div>
+<div id="aTools">${button("showPins","Labels")}<span>Drag to rotate</span>${button('minusZoom','−')}${button('zeroZoom','Reset')}${button('plusZoom','+')}</div>
+<div id="pinText"></div><div id="cutCaption"></div><div id="signals">${signals.map((name,i)=>button('signal'+i,name)).join('')}</div></div>
+<div id="aRead"><div class="caps">Cardiac cycle　 /　 75 bpm</div>
+<div class="aRow"><select id="aDisease" aria-label="Compare valve conditions">${soundNames.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select>${button('aSound','Sound off')}</div>
+<h2 id="aPhase"></h2><p id="aExplain"></p>
+<div id="aGraph"><canvas id="ecg" aria-label="Schematic ECG above left heart pressure traces"></canvas><input type="range" id="aScrub" min="0" max="799" aria-label="Time in cardiac cycle, milliseconds"></div>
+<div id="pressures"></div>
+<div class="aRow">${button('aPlay','Pause')}${button('aSlow','¼ speed')}${button('aStep','Step →')}<b id="aTime"></b></div>
+<div id="phaseList">${phases.map((n,i)=>button('phase'+i,n)).join('')}</div>
+<div id="aDetail"></div><small>Illustrative values in mmHg · Synthesised sounds</small></div>
+</div><div id="aChoices">
+<button id="goSub"><b>Submarine explorer</b><span>27 routes · 160 stations</span><em>↗</em></button>
+<button id="goCase"><b>Coronary Heart Lab</b><span>Compare plaque and clot · Patient case</span><em>↗</em></button>
+<button id="goReview"><b>Review your answers</b><span id="aScore">Coronary case · Six questions</span><em>↗</em></button></div></div>`
+document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="3Sci Medical home" title="Home">⌂</button>'
+const homeNav=$('backAcademy'),stage=$('heartCanvas'),cutBox=$('cutBox')
+let model,screen='',playing=true,slow=true,view=0,disease=0,time=.265,prev=0,raf=0,ctx,sound=false,oldPhase=-1
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+try{model=cardiacModel(stage)}catch(e){view=1;console.warn('Using cardiac section',e)}
+const read=()=>{try{return JSON.parse(localStorage.getItem('vessel.last')||'null')}catch{return null}}
+const remember=(dest)=>{try{localStorage.setItem('vessel.last',JSON.stringify(dest))}catch{}}
+let pinOn=true
+function selectPin(i){
+$('pinText').innerHTML='<b>'+pins[i][0]+'</b> · '+pins[i][1]
+pins.forEach((_,j)=>$('pinA'+j).setAttribute('aria-pressed',i===j))}
+pins.forEach((_,i)=>$('pinA'+i).onclick=()=>selectPin(i))
+selectPin(5)
+$('showPins').onclick=()=>{pinOn=!pinOn;drawView()}
+let lastStop=''
+window.rememberStation=()=>{if(screen==='sub'&&lastStop!==selected+'-'+station()){lastStop=selected+'-'+station();remember([selected,station()])}}
+function change(dest,restore){
+cancelAnimationFrame(raf);resume=false;panel.close();run(false);screen=dest
+if(dest!=='beat')setSound(false)
+let visible=dest==='home'||dest==='beat'
+desk.hidden=!visible
+for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=='SCRIPT')el.inert=visible
+if(location.hash!=='#study')try{history.replaceState(null,'','#'+dest)}catch{}
+if(!visible){
+lastStop=''
+if(dest==='heart'||dest==='review'){heart.page(dest==='heart'?0:2);remember(dest)}
+else if(restore)choose(...restore)
+screen='sub';return}
+desk.dataset.screen=dest;desk.scrollTop=0
+if(dest==='home'){
+let prior=read(),link=Array.isArray(prior)?journeys[prior[0]]?.rows?.[prior[1]]?.[0]:({beat:'Cardiac cycle',heart:'Coronary Heart Lab',review:'Case review'})[prior]
+$('continueSlot').innerHTML=link?button('aContinue','Continue · '+link+' →'):''
+if(link)$('aContinue').onclick=()=>Array.isArray(prior)?change('sub',prior):change(prior)
+try{let n=Object.keys(JSON.parse(localStorage.getItem('vessel.lad.1')||'{}')).length;if(n)$('aScore').textContent=n+' of 6 questions attempted'}catch{}
+}else{remember(dest);playing=!reduced}
+prev=0;oldPhase=-1;drawView();raf=requestAnimationFrame(frame)
+}
+$('launchBeat').onclick=()=>change('beat')
+$('goSub').onclick=()=>change('sub')
+$('goCase').onclick=()=>change('heart')
+$('goReview').onclick=()=>change('review')
+homeNav.onclick=$('aHome').onclick=()=>change('home')
+$('aAbout').onclick=()=>{stopTones();show(`<div class="caps">3Sci Medical · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
+<h3>What is simplified?</h3><p>The 3D surface is a procedural illustration, not a patient scan. Coronary branches and vessel positions are approximate. The section rearranges the outflow tracts and omits inflow vessels. RA and LA are the right and left atria. RV and LV are the ventricles. Cyan arrows indicate flow. Gold marks conduction.</p><p>ECG shape, pressures, timing and sounds are teaching examples. Right and left valve events are grouped. The two disorders isolate selected valve, flow, pressure and murmur changes. The rhythm and external model are held constant. Murmurs are synthesised, not clinical recordings. No diagnosis or severity grading is possible. Pending clinical review.</p><h3>Further reading</h3>
+<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK459327/">NCBI · Cardiac cycle ↗</a>
+<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK549803/">NCBI · ECG and conduction ↗</a>
+<a target="_blank" rel="noopener" href="https://www.msdmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation">MSD Manual · Heart sounds ↗</a>
+<a target="_blank" rel="noopener" href="https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/aortic-stenosis">MSD Manual · Aortic stenosis ↗</a>
+<a target="_blank" rel="noopener" href="https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-regurgitation">MSD Manual · Mitral regurgitation ↗</a>`)}
+const phase=t=>edges.findLastIndex(n=>n<=t)
+function drawView(){
+let surface=model&&(screen==='home'||view===0)
+$('showPins').setAttribute('aria-pressed',pinOn)
+$('pinText').hidden=$('aPins').hidden=!surface||screen==='home'||!pinOn
+$('signals').hidden=screen==='home'||view!==2
+stage.hidden=!surface;cutBox.hidden=!!surface
+$('aTools').hidden=!surface||screen==='home'
+$('wire').style.display=$('nodes').style.display=view===2?'':'none'
+for(let i=0;i<3;i++)$('aview'+i).setAttribute('aria-pressed',i===view)
+$('aview0').disabled=!model
+$('cutCaption').hidden=!!surface||screen==='home'
+$('aPlay').textContent=playing?'Pause':'Play'
+$('aSlow').textContent=slow?'¼ speed':'1× speed'
+$('aSlow').setAttribute('aria-pressed',slow)
+oldPhase=-1
+}
+signals.forEach((_,i)=>$('signal'+i).onclick=()=>seek([.023,.086,.12,.147,.28,.394][i]))
+for(let i=0;i<3;i++)$('aview'+i).onclick=()=>{view=i;drawView()}
+for(let [el,d] of [['minusZoom',-.14],['plusZoom',.14],['zeroZoom',0]])$(el).onclick=()=>model.adjust(d)
+$('aDisease').onchange=e=>{disease=+e.target.value;trace.cache=null;view=1;drawView();stopTones()}
+function stopTones(){if(ctx)for(let node of activeAudio){try{node.stop()}catch{}}activeAudio.clear()}
+const activeAudio=new Set()
+function setSound(enabled){
+try{
+if(enabled){if(!ctx)ctx=new AudioContext();ctx.resume()}else stopTones()
+sound=enabled;$('aSound').textContent=sound?'Sound on':'Sound off';$('aSound').setAttribute('aria-pressed',sound)
+}catch{$('aSound').textContent='Audio unavailable';sound=false}}
+$('aSound').onclick=()=>setSound(!sound)
+function tone(second){
+if(!sound||!ctx)return
+const start=ctx.currentTime
+function source(n,gain,duration,delay=0){
+let at=start+delay
+n.connect(gain);gain.connect(ctx.destination);activeAudio.add(n)
+n.onended=()=>{activeAudio.delete(n);n.disconnect();gain.disconnect()}
+n.start(at);n.stop(at+duration)}
+for(let j=0;j<2;j++){
+let o=ctx.createOscillator(),g=ctx.createGain()
+o.frequency.value=(second?88:58)+j*35
+g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.135/(j+1),start+.008+j*.018);g.gain.exponentialRampToValueAtTime(.0001,start+(second?.104:.145))
+source(o,g,.16,j*.012)}
+if(!second&&disease){
+let sten=disease===1,duration=(sten?.269:.33)*(slow?4:1),delay=sten?(slow?.24:.06):0
+let buf=ctx.createBuffer(1,Math.ceil(duration*ctx.sampleRate),ctx.sampleRate),samples=buf.getChannelData(0),noise=ctx.createBufferSource()
+let y=0
+for(let i=0;i<samples.length;i++){let x=i/samples.length;y+=((Math.random()*2-1)-y)*(sten?.035:.084);samples[i]=y*(sten?Math.sin(x*Math.PI):Math.min(1,x*30,(1-x)*30))}
+noise.buffer=buf;let gain=ctx.createGain();gain.gain.value=.42;source(noise,gain,duration,delay)}
+}
+function seek(t){time=t;playing=false;stopTones();drawView()}
+$('aStep').onclick=()=>seek(edges[(phase(time)+1)%5]+.003)
+$('aPlay').onclick=()=>{playing=!playing;stopTones();drawView()}
+$('aSlow').onclick=()=>{slow=!slow;stopTones();drawView()}
+$('aScrub').oninput=e=>seek(+e.target.value/1000)
+for(let i=0;i<5;i++)$('phase'+i).onclick=()=>seek(edges[i]+.004)
+function pressure(t){
+let nodes=[[0,6,10,86],[.092,10,14,83],[.15,12,12,81],[.18,39,13,80],[.21,80,10,80],[.26,110,8,108],[.31,122,8,120],[.39,114,9,113],[.48,99,12,99],[.488,90,12,96],[.5,63,13,99],[.55,13,13,96],[.615,3,8,93],[.72,5,7,89],[.8,6,10,86]]
+let i=nodes.findIndex(n=>n[0]>t);if(i<1)i=nodes.length-1
+let a=nodes[i-1],b=nodes[i],f=(t-a[0])/(b[0]-a[0])
+let v=a.slice(1).map((x,j)=>x+f*(b[j+1]-x))
+if(disease===1&&t>.21&&t<.48)v[0]+=54*Math.sin(Math.PI*(t-.21)/.27)
+if(disease===2&&t>.15&&t<.55){let b=Math.max(0,Math.min((t-.15)/.33,(.55-t)/.07));v[1]+=16*b}
+return v}
+const graph=$('ecg'),brush=graph.getContext('2d'),colorsP=['#ff887e','#ffcf77','#92bbff']
+function trace(){
+let w=graph.clientWidth,h=graph.clientHeight;if(!w)return
+if(graph.width!==w*2||graph.height!==h*2){graph.width=w*2;graph.height=h*2;brush.scale(2,2)}
+let g=brush
+g.clearRect(0,0,w,h);g.fillStyle='#182e3c'
+for(let x=0;x<w;x+=w/20)g.fillRect(x,0,1,h)
+for(let y=0;y<h;y+=h/10)g.fillRect(0,y,w,1)
+let wave=(t,c,d)=>Math.exp(-((t-c)**2)/(d*d))
+function line(c,fn){g.beginPath();g.lineWidth=1.7;g.strokeStyle=c;for(let i=0;i<=360;i++){let t=i/450;g.lineTo(t*w/.8,fn(t)*h)}g.stroke()}
+line('#81f3d8',t=>.282-.055*wave(t,.036,.022)+.045*wave(t,.116,.008)-.236*wave(t,.132,.008)+.085*wave(t,.149,.01)-.085*wave(t,.394,.052))
+let vals=trace.cache??=Array.from({length:361},(_,i)=>pressure(i/450))
+colorsP.forEach((c,j)=>line(c,t=>.977-vals[Math.round(t*450)][j]/342))
+g.fillStyle='#cbdded';g.font='bold 10px Arial'
+for(let [s,t,y] of [['P',.035,.184],['QRS',.175,.098],['T',.39,.15],['S1',.15,.445],['S2',.48,.445]])g.fillText(s,t*w/.8-4,y*h)
+for(let t of [.15,.48]){g.fillStyle='#d7e5fa52';g.fillRect(t*w/.8,.48*h,1,.52*h)}
+g.fillStyle='#ffffffcc';g.fillRect(time*w/.8,0,1.6,h)
+}
+function section(v,p,signal){
+let av=p===0||p===4,out=p===2,mr=disease===2&&!av&&p!==3
+let leaflet=(x,y,r,f)=>[-1,1].map(k=>'<path d="M'+(x+k*r)+' '+y+' l'+(-k*r*Math.cos(f))+' '+(r*Math.sin(f))+'"/>').join('')
+$('leaf').innerHTML=leaflet(138,188,44,av?1.1:0)+leaflet(348.5,188,40.5,av?1.1:mr?.61:0)+leaflet(214.5,161,17.5,out?-1.28:0)+leaflet(270,161,18,out?(disease===1?-.59:-1.28):0)
+let flow=av?['M138 147V237','M349 147V237']:out?['M214 215V87','M270 215V87']:[]
+if(mr)flow.push('M348 226V145')
+$('flowLines').innerHTML=flow.map(d=>'<path stroke-dashoffset="'+(-time*180)+'" d="'+d+'"/>').join('')
+$('cavities').setAttribute('transform','translate(0 '+(161*.12*v)+') scale(1 '+(1-.12*v)+')')
+Array.from($('wire').children).forEach((n,i)=>n.setAttribute('stroke',i===signal?'#ffe060':'#ffc26062'))
+$('cutCaption').textContent=view===2?stations[signal]:(av?'AV valves open · Filling':out?'Semilunar valves open':'Semilunar valves closed')+(mr?' · Mitral leak':'')
+}
+function frame(now){
+let dt=prev?Math.min(.1,(now-prev)/1000):0;prev=now
+const home=screen==='home'
+if(!desk.hidden&&!panel.open&&!document.hidden){
+let before=time
+if(home?!reduced:playing)time=(time+dt*(home?1:slow?.25:1))%.8
+let p=phase(time),signal=[.068,.11,.13,.16,.34,.47,.81].findIndex(n=>time<n)
+if(!home&&playing){for(let at of [.15,.48])if(before<at&&time>=at)tone(at===.48)}
+let smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+let v=smooth((time-.21)/.27)*(1-smooth((time-.55)/.21)),a=Math.sin(Math.PI*Math.min(1,time/.17))
+if(view===2&&screen==='beat')signals.forEach((_,i)=>$('signal'+i).setAttribute('aria-pressed',i===signal))
+if(stage.hidden)section(v,p,signal)
+else {
+let dots=model.render(time/.8,v,a,home)
+if(!home&&pinOn){$('aPins').hidden=!model.front()
+dots.forEach((q,i)=>{let el=$('pinA'+i);el.style.left=(q.x+1)*50+'%';el.style.top=(1-q.y)*50+'%';el.hidden=Math.abs(q.x)>.93||Math.abs(q.y)>.92})}
+}
+if(!home){
+if(p!==oldPhase){
+$('aPhase').textContent=phases[p];$('aExplain').textContent=disease===2&&[1,3].includes(p)?(p===1?'S1 marks the start of systole. In this example the mitral leaflets fail to seal. Blood moves back into the left atrium.':'S2 marks semilunar closure. A leaking mitral valve alters the normal constant-volume phases.'):labels[p]
+for(let i=0;i<5;i++)$('phase'+i).setAttribute('aria-pressed',i===p)
+$('aDetail').textContent=['S1 comes just after ventricular depolarisation begins. S2 marks the end of ejection.','Aortic stenosis · The narrowed valve creates a pressure gradient during ejection. Listen for a murmur that grows and fades between S1 and S2.','Mitral regurgitation · A leaking valve allows systolic backflow into the left atrium. Listen for a sustained murmur from S1 to S2.'][disease];oldPhase=p}
+trace();$('aScrub').value=Math.floor(time*1000);$('aTime').textContent=Math.floor(time*1000)+' ms'
+$('pressures').innerHTML=pressure(time).map((n,i)=>'<span style="color:'+colorsP[i]+'">'+['LV','LA','Aorta'][i]+' <b>'+Math.round(n)+'</b></span>').join('')}
+}
+if(!desk.hidden)raf=requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stopTones()})
+document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
+window.addEventListener('hashchange',()=>{let target=location.hash.slice(1);if(['beat','home','sub','review','heart'].includes(target))change(target)})
+const path=location.hash.slice(1)
+if(path==='heart'||path==='study'||path==='sub'){desk.hidden=true;screen='sub'}
+else change(['beat','review'].includes(path)?path:'home')
+})()
 
 </script></body><!-- Three.js
 Copyright 2010-2023 Three.js Authors

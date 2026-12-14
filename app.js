@@ -10,7 +10,7 @@ function info(){
 let i=station(),f=at-i,[name,area,wall,desc]=stops[i]
 if(at===stops.length&&!selected)f=0
 if(i!==current){
-current=i;refreshLabels(i)
+current=i;window.rememberStation?.();refreshLabels(i)
 $('title').textContent=name;$('desc').textContent=desc;$('area').textContent=area
 $('chapter').textContent=fmt(i+1)+' / '+stops.length+'  ·  '+area
 $('wallTag').textContent=wall;$('cellTag').textContent='Erythrocyte'
@@ -91,7 +91,7 @@ function nextQuiz(){go(station()+1);quiz()}
 function answer(n){answers[station()]=n;current=-1;draw();quiz()}
 $('quiz').onclick=quiz
 $('about').onclick=()=>show('<div class="caps">Vessel · Anatomy lab</div><h2>About the model</h2><p>Explore independent paths through adult anatomy. Routes opens the atlas. Select the body map for labelled organ shortcuts. The route name opens the current list of stops. Each new route repositions the probe. The camera can represent air, food or fluid, depending on the pathway. It cannot cross an intact organ barrier. In 3D, drag to look around and double-click or select a view to face forward. Without graphics acceleration, still views advance by station. Space plays or pauses. Arrow keys move one station.</p><h3>Reading the visuals</h3><p>The body map is an anterior schematic. R and L refer to the patient. The pinpoint indicates an approximate region. The structure key names related landmarks, including those beyond the visible wall. Tissue colours, textures and openings are symbolic. In the circulation overview blue marks lower oxygen content. Real venous blood is dark red. The submarine, lights and transparent viewing conditions are fictional.</p><h3>Scale and timing</h3><p>Vessels and heart chambers share an exaggerated, curved visual corridor. Branches, flow paths, wall thickness, cell density and relative dimensions are simplified. The tracked red cell is magnified for comparison. In real capillaries red cells can deform and pass in single file. A submarine cannot physically travel this route.</p><p>The animation compresses multiple cardiac cycles. Valves are shown partially open on approach, with stylised movement for passage. Flow speeds, pressures and oxygen changes are qualitative. The colour transitions are illustrative. Microscopic cutaways reveal structures outside the lumen.</p><h3>Educational use</h3><p>This is an introductory study aid, not a clinical simulation or a substitute for a dissection atlas. The model has not undergone independent clinical review.</p><h3>References</h3>'+refs(sources.map((s,i)=>i))+'<p>Rendered with Three.js · MIT licence.</p>')
-onkeydown=e=>{if(panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
+onkeydown=e=>{if(document.getElementById("academy")?.hidden===false||panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
 if(e.code==='Space'){e.preventDefault();run(paused)}
 if(e.code==='ArrowRight')$('next').click()
 if(e.code==='ArrowLeft')go(station()-1)}
