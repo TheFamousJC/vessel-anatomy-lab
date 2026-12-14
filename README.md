@@ -1,6 +1,6 @@
 # Vessel · Anatomy Lab
 
-[Launch the tour](https://thefamousjc.github.io/vessel-anatomy-lab/) · [3Sci Labs ClinicMedia](https://www.3sci.com) · [Download the offline HTML](https://github.com/TheFamousJC/vessel-anatomy-lab/raw/refs/heads/main/Vessel%20-%20Anatomy%20Lab.html)
+[Launch the tour](https://thefamousjc.github.io/vessel-anatomy-lab/) · [3Sci Medical](https://www.3sci.com) · [Download the offline HTML](https://github.com/TheFamousJC/vessel-anatomy-lab/raw/refs/heads/main/Vessel%20-%20Anatomy%20Lab.html)
 
 Explore 27 routes through 160 stations in a virtual submarine. Open Routes to search for a structure, use the body map to jump to an organ, or press Dive to follow a route. Study notes include references and explanations. Use Quiz me for a checkpoint.
 
