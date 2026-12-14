@@ -1,0 +1,40 @@
+#academy[data-screen=lung] :is(#aGrid,#aChoices){display:none}
+#academy[data-screen=lung]{background:radial-gradient(ellipse at 26% 46%,#193947,#081622 59%)}
+#academy #aChoices{grid-template-columns:repeat(4,1fr)}
+#academy #goLung{background:linear-gradient(120deg,#154146,#12303c);border-color:#5bd1c876}
+.lungHeading,.breathActions,#respTabs,#respTools,#respDx,#respGraph>div{display:flex;align-items:center;gap:7px}
+.lungHeading,#respGraph>div{justify-content:space-between}
+.lungHeading{margin:24px 0 15px}
+.lungHeading h1{font-size:44px;margin:5px 0}
+#lungGrid{display:grid;grid-template-columns:53% 47%;align-items:center}
+#respTabs,#respTools{justify-content:center}
+#respStage{height:clamp(350px,51vh,600px);margin:9px 0}
+#breathCanvas,#lungSlice,#lungSlice svg{display:block;width:100%;height:100%}
+#breathCanvas{touch-action:none;cursor:grab}
+#respTools,#respLegend{font-size:13px;color:#bcd2e1;text-align:center}
+#respLegend{max-width:430px;margin:14px auto 0;min-height:43px;padding:0 10px}
+#respPanel{border:1px solid #c3ebff23;background:#102535;border-radius:22px;padding:22px}
+#lungLab button{font-size:13px;min-height:36px;padding:0 13px}
+#lungLab #respDx button{flex:1;padding:0 5px;font-size:12px;border-radius:10px}
+#respDx{margin-bottom:23px}
+#respTitle{font-size:27px;margin:7px 0}
+#lungLab #respCopy{font-size:14px;line-height:1.48;min-height:86px;color:#daebf7;margin:0}
+#respGraph{background:#081724;border-radius:12px;padding:13px}
+#respGraph>div{color:#adc5d5;font-size:12px}
+#respGraph b{color:#7ff4df}
+#respGraph svg,#breathTime{display:block;width:100%;accent-color:#82f4dd;margin:0}
+#breathTime{cursor:pointer}
+.breathActions{margin:12px 0;flex-wrap:wrap}
+#lungLab #bPlay{color:#06262a;background:var(--mint);min-width:70px}
+#breathTip{font-size:13px;color:#bfd0dd;min-height:54px}
+#lungLab #diveLungs{width:100%;background:#254859;border-radius:10px}
+@media(max-width:1020px){#lungGrid{grid-template-columns:47% 53%}#respPanel{padding:15px}#lungLab button{padding:0 9px;font-size:12px}#academy #aChoices{grid-template-columns:1fr 1fr}#respDx{gap:3px}}
+@media(max-width:790px){#lungGrid{display:block}.lungHeading{margin:15px 0 9px}.lungHeading h1{font-size:30px}.lungHeading .caps{font-size:9px;letter-spacing:1px}#respStage{height:clamp(225px,32vh,360px)}#respLegend{margin:7px auto;font-size:12px}#lungLab #respDx button{font-size:11px;padding:0 3px}#lungLab #respCopy{min-height:0;margin-bottom:12px}#respDx{margin-bottom:14px}#respTitle{font-size:22px}#respPanel{padding:12px}#lungLab .breathActions button{font-size:11px;padding:0 7px;min-width:0}#breathTip{margin-bottom:9px}}
+@media(max-width:370px){#respDx{display:grid;grid-template-columns:1fr 1fr}#respTools span{display:none}}
+#respStage{position:relative}
+#respPins{position:absolute;inset:0;pointer-events:none}
+#respPins button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:25px;height:25px;min-height:0;padding:0;background:#0e273adb;border:1px solid #ffffffbb;color:white;box-shadow:0 2px 8px #08213066;font-size:12px}
+#academy #respPins button[aria-pressed=true]{color:#081722;background:var(--mint)}
+#respLegend b{color:var(--mint)}
+@media(max-width:790px){#respPins button{width:19px;height:19px;font-size:10px}#respTools span{display:none}}
+

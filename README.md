@@ -19,3 +19,9 @@ Open index.html with its assets alongside it or open the standalone HTML. Append
 [Open the cardiac cycle](https://thefamousjc.github.io/vessel-anatomy-lab/#beat) or [launch the submarine](https://thefamousjc.github.io/vessel-anatomy-lab/#sub). Drag the heart to turn it. Switch between the external model, four-valve section and conduction diagram. Pause and drag the time bar to compare the ECG with left heart pressures. Sound is opt-in and synthesised. Model notes contain references and limitations. Progress is stored in this browser.
 
 ![Cardiac cycle](beat.jpg)
+
+## Lung Lab
+
+[Launch Lung Lab](https://thefamousjc.github.io/vessel-anatomy-lab/#lung). Rotate the lungs and explore the numbered landmarks. Compare asthma, emphysema and pneumonia with the healthy airway or alveoli. Pause a breath and follow oxygen and carbon dioxide across the air–blood barrier. Test yourself with five questions. The volume curves are illustrative, not spirometry. Model notes include references and limitations.
+
+![Alveolar comparison](lungs.jpg)
