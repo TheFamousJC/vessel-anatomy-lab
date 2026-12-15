@@ -1,6 +1,6 @@
 function lungModel(canvas){
  const T=THREE,V=(...v)=>new T.Vector3(...v),pi=Math.PI
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,40),render=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,40),render=canvas&&new T.WebGLRenderer({canvas,alpha:true,antialias:true})
  cam.position.z=11
  const root=new T.Group(),lungs=new T.Group()
  scene.add(root);root.add(lungs)
@@ -65,6 +65,7 @@ function lungModel(canvas){
  const anchors=[[lungs,V(0,1.96,.16)],[lungs,V(0,.56,.15)],[lungs,V(-.48,.04,.12)],[lungs,V(.62,.24,.12)],[lungs,V(-1.42,1,.62)],[lungs,V(1.54,-.78,.88)],[halves[0],V(0,.47,.69)]]
  particle.material.depthTest=false;particle.renderOrder=3
  let angle=0,tilt=0,start,w,h
+ if(!canvas){dots.forEach(d=>d.visible=false);return root}
  canvas.onpointerdown=e=>{start=[e.clientX,e.clientY,angle,tilt];canvas.setPointerCapture(e.pointerId)}
  canvas.onlostpointercapture=()=>start=null
  canvas.onpointermove=e=>{if(start){angle=start[2]+.012*(e.clientX-start[0]);tilt=T.MathUtils.clamp(start[3]+.009*(e.clientY-start[1]),-.75,.75)}}

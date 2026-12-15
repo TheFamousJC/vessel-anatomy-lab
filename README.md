@@ -25,3 +25,9 @@ Open index.html with its assets alongside it or open the standalone HTML. Append
 [Launch Lung Lab](https://thefamousjc.github.io/vessel-anatomy-lab/#lung). Rotate the lungs and explore the numbered landmarks. Compare asthma, emphysema and pneumonia with the healthy airway or alveoli. Pause a breath and follow oxygen and carbon dioxide across the air–blood barrier. Test yourself with five questions. The volume curves are illustrative, not spirometry. Model notes include references and limitations.
 
 ![Alveolar comparison](lungs.jpg)
+
+## Brain Lab and organ tours
+
+Choose [Brain](https://thefamousjc.github.io/vessel-anatomy-lab/#brain), [Lung](https://thefamousjc.github.io/vessel-anatomy-lab/#lung) or [Heart](https://thefamousjc.github.io/vessel-anatomy-lab/#beat) from the opening screen. Brain Lab includes six regions, a chemical synapse, cerebral blood supply, stroke mechanisms and five questions. Dive inside follows an anatomical path. Travel around uses a virtual orbit of the isolated organ or a representative structure for each of the 27 routes. Select Watch full orbit to see the submarine from outside. Four still views are available without WebGL. Structures and camera paths are illustrative. See model notes for medical references.
+
+![Brain Lab](brain.jpg)

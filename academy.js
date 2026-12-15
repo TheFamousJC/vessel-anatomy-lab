@@ -68,13 +68,14 @@ selectPin(5)
 $('showPins').onclick=()=>{pinOn=!pinOn;drawView()}
 let lastStop=''
 window.rememberStation=()=>{if(screen==='sub'&&lastStop!==selected+'-'+station()){lastStop=selected+'-'+station();remember([selected,station()])}}
-const lungs=createLungLab(desk,change)
+const lungs=createLungLab(desk,change),school=createSchool(desk,change,read)
+const validOrbit=d=>/^orbit\d{1,2}$/.test(d)&&+d.slice(5)<journeys.length
 $('goLung').onclick=()=>change('lung')
 function change(dest,restore){
-lungs.leave()
+school.stop();lungs.leave()
 cancelAnimationFrame(raf);resume=false;panel.close();run(false);screen=dest
 if(dest!=='beat')setSound(false)
-let visible=dest==='home'||dest==='beat'||dest==='lung'
+let visible=validOrbit(dest)||dest==='brain'||dest==='home'||dest==='beat'||dest==='lung'
 desk.hidden=!visible
 for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=='SCRIPT')el.inert=visible
 if(location.hash!=='#study')try{history.replaceState(null,'','#'+dest)}catch{}
@@ -83,14 +84,11 @@ lastStop=''
 if(dest==='heart'||dest==='review'){heart.page(dest==='heart'?0:2);remember(dest)}
 else if(restore)choose(...restore)
 screen='sub';return}
-desk.dataset.screen=dest;desk.scrollTop=0
+desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
+if(validOrbit(dest)||dest==='home')return
+if(dest==='brain'){remember(dest);return}
 if(dest==='lung'){remember(dest);lungs.enter();return}
-if(dest==='home'){
-let prior=read(),link=Array.isArray(prior)?journeys[prior[0]]?.rows?.[prior[1]]?.[0]:({lung:'Lung Lab',beat:'Cardiac cycle',heart:'Coronary Heart Lab',review:'Case review'})[prior]
-$('continueSlot').innerHTML=link?button('aContinue','Continue · '+link+' →'):''
-if(link)$('aContinue').onclick=()=>Array.isArray(prior)?change('sub',prior):change(prior)
-try{let n=Object.keys(JSON.parse(localStorage.getItem('vessel.lad.1')||'{}')).length;if(n)$('aScore').textContent=n+' of 6 questions attempted'}catch{}
-}else{remember(dest);playing=!reduced}
+remember(dest);playing=!reduced
 prev=0;oldPhase=-1;drawView();raf=requestAnimationFrame(frame)
 }
 $('launchBeat').onclick=()=>change('beat')
@@ -98,7 +96,7 @@ $('goSub').onclick=()=>change('sub')
 $('goCase').onclick=()=>change('heart')
 $('goReview').onclick=()=>change('review')
 homeNav.onclick=$('aHome').onclick=()=>change('home')
-$('aAbout').onclick=()=>{if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">3Sci Medical · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
+$('aAbout').onclick=()=>{if(screen==='brain'||screen==='home'||validOrbit(screen))return school.notes();if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">3Sci Medical · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
 <h3>What is simplified?</h3><p>The 3D surface is a procedural illustration, not a patient scan. Coronary branches and vessel positions are approximate. The section rearranges the outflow tracts and omits inflow vessels. RA and LA are the right and left atria. RV and LV are the ventricles. Cyan arrows indicate flow. Gold marks conduction.</p><p>ECG shape, pressures, timing and sounds are teaching examples. Right and left valve events are grouped. The two disorders isolate selected valve, flow, pressure and murmur changes. The rhythm and external model are held constant. Murmurs are synthesised, not clinical recordings. No diagnosis or severity grading is possible. Pending clinical review.</p><h3>Further reading</h3>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK459327/">NCBI · Cardiac cycle ↗</a>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK549803/">NCBI · ECG and conduction ↗</a>
@@ -225,8 +223,8 @@ $('pressures').innerHTML=pressure(time).map((n,i)=>'<span style="color:'+colorsP
 if(!desk.hidden)raf=requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stopTones()})
 document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
-window.addEventListener('hashchange',()=>{let target=location.hash.slice(1);if(['lung','beat','home','sub','review','heart'].includes(target))change(target)})
+window.addEventListener('hashchange',()=>{let target=location.hash.slice(1);if(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target))change(target)})
 const path=location.hash.slice(1)
 if(path==='heart'||path==='study'||path==='sub'){desk.hidden=true;screen='sub'}
-else change(['lung','beat','review'].includes(path)?path:'home')
+else change(validOrbit(path)||['brain','lung','beat','review'].includes(path)?path:'home')
 })()

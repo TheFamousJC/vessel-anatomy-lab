@@ -10,7 +10,7 @@ function info(){
 let i=station(),f=at-i,[name,area,wall,desc]=stops[i]
 if(at===stops.length&&!selected)f=0
 if(i!==current){
-current=i;window.rememberStation?.();refreshLabels(i)
+current=i;window.updateOrganShortcut?.();window.rememberStation?.();refreshLabels(i)
 $('title').textContent=name;$('desc').textContent=desc;$('area').textContent=area
 $('chapter').textContent=fmt(i+1)+' / '+stops.length+'  ·  '+area
 $('wallTag').textContent=wall;$('cellTag').textContent='Erythrocyte'

@@ -108,42 +108,7 @@ let moteGeo=new T.BufferGeometry(),motePos=new T.BufferAttribute(new Float32Arra
 const motes=new T.Points(moteGeo,new T.PointsMaterial({size:.027,color:0xffcb9e,transparent:true,opacity:.43,depthWrite:false,blending:T.AdditiveBlending}));motes.frustumCulled=false;scene.add(motes)
 let specks=Array.from({length:motePos.count},()=>[rand()*30,TAU*rand(),Math.sqrt(rand())*4])
 function flecks(){specks.forEach(([o,a,r],i)=>{let d=((o+frameTime*.93-travel)%30+30)%30+.25;motePos.setXYZ(i,cos(a)*r+.06*sin(frameTime+a),sin(a)*r,-d)});motePos.needsUpdate=true}
-const sub=new T.Group();scene.add(sub)
-let gold=mat(0xffa11a,.3,.23),ivory=mat(0xfff2d4,.25,.27),graphite=mat(0x1c2e39,.28,.55),metal=mat(0x8ca8ae,.26,.59),glass=mat(0x144f68,.14,.48),glow=new T.MeshBasicMaterial({color:0x9ffef8}),white=new T.MeshBasicMaterial({color:0xfff6ce})
-const ring=(par,m,x,y,z,r,w)=>{let t=add(new T.TorusGeometry(r,w,10,44),m,par);t.position.set(x,y,z);return t}
-oval(sub,gold,0,0,0,.82,.69,1.45)
-oval(sub,graphite,0,.31,-.35,.74,.64,.96)
-oval(sub,glass,0,.37,-.41,.69,.605,.91)
-oval(sub,ivory,0,.025,.65,.752,.635,.86)
-ring(sub,graphite,0,0,.71,.702,.053).scale.y=.86
-ring(sub,metal,0,0,.64,.73,.024).scale.y=.85
-for(let side of [-1,1]){
-let p=side
-bar(sub,graphite,V(.41*p,-.1,.45),V(1.07*p,-.23,.71),.13)
-bar(sub,metal,V(.52*p,-.2,-.52),V(.99*p,-.23,-.45),.12)
-oval(sub,gold,1.04*p,-.19,.01,.274,.271,1.01)
-oval(sub,graphite,1.04*p,-.19,.65,.304,.303,.49)
-ring(sub,ivory,1.04*p,-.19,.94,.255,.045)
-ring(sub,glow,1.04*p,-.19,1.04,.202,.031)
-oval(sub,glow,1.04*p,-.19,1.125,.12,.12,.05)
-bar(sub,graphite,V(.41*p,-.34,-.57),V(.535*p,-.67,-.46),.065)
-bar(sub,metal,V(.52*p,-.67,-1),V(.52*p,-.67,.92),.053)
-for(let i=0;i<3;i++){let o=ring(sub,metal,p*.77,.05,-.36+i*.29,.106,.025);o.rotation.y=Math.PI/2;oval(sub,glass,p*.77,.05,-.36+i*.29,.033,.097,.097)}
-for(let i=0;i<4;i++)bar(sub,graphite,V(p*.27,.38+i*.05,.98-i*.108),V(p*.41,.33+i*.05,.98-i*.108),.023)
-oval(sub,white,p*.45,-.12,-1.19,.148,.148,.11)
-}
-bar(sub,metal,V(0,.69,.13),V(0,1.21,.13),.042)
-bar(sub,graphite,V(0,1.21,.15),V(0,1.21,-.14),.089)
-oval(sub,glow,0,1.31,.13,.057,.057,.057)
-ring(sub,graphite,0,0,1.33,.392,.072)
-ring(sub,metal,0,0,1.395,.358,.023)
-oval(sub,graphite,0,0,1.33,.39,.39,.13)
-let rotor=new T.Group();sub.add(rotor);rotor.position.z=1.47
-for(let i=0;i<6;i++){let a=TAU*i/6;oval(rotor,metal,.198*cos(a),.198*sin(a),0,.145,.051,.025).rotation.set(.3,.3,a+.4)}
-oval(rotor,gold,0,0,0,.102,.102,.1)
-const ledger=document.createElement('canvas');ledger.width=256;ledger.height=80
-let pen=ledger.getContext('2d');pen.fillStyle='#e8ead9';pen.fillRect(0,0,256,80);pen.fillStyle='#132e41';pen.textAlign='center';pen.font='bold 62px Arial';pen.fillText('V–01',128,63)
-let decal=add(new T.PlaneGeometry(.42,.13),new T.MeshBasicMaterial({map:new T.CanvasTexture(ledger)}),sub);decal.position.set(0,.451,1.28);decal.rotation.x=-.82
+const {sub,rotor,ring,white,glow}=makeExplorer(scene)
 // Flow landmarks in a vessel-centred coordinate system
 let structures=[],pick=[],liquid=mat(0x9d3947,.38),sinew=mat(0xffc69e,.46),flap=mat(0xd98476,.31);flap.side=T.DoubleSide
 const groupAt=(index,offset=13)=>{let g=new T.Group();scene.add(g);structures.push({g,s:index*30+offset,i:index});return g}
@@ -342,3 +307,48 @@ canvas.onpointermove=e=>{if(drag){lookX=Math.max(-1.12,Math.min(1.12,drag[2]+(e.
 canvas.onlostpointercapture=()=>drag=null
 return {update,resize,reset(){lookX=lookY=0},get looking(){return Math.abs(lookX)+Math.abs(lookY)>.12}}
 }
+function makeExplorer(scene){
+const T=THREE,V=(...v)=>new T.Vector3(...v),TAU=Math.PI*2,cos=Math.cos,sin=Math.sin
+const mat=(color,roughness=.46,metalness=.08)=>new T.MeshStandardMaterial({color,roughness,metalness})
+function add(g,m,parent=scene){let mesh=new T.Mesh(g,m);parent.add(mesh);return mesh}
+const unit=new T.SphereGeometry(1,36,22)
+function oval(parent,m,x,y,z,w,h,d){let o=add(unit,m,parent);o.position.set(x,y,z);o.scale.set(w,h,d);return o}
+function bar(parent,m,a,b,r,r2=r,n=12){let d=b.clone().sub(a),o=add(new T.CylinderGeometry(r2,r,d.length(),n),m,parent);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o}
+const sub=new T.Group();scene.add(sub)
+let gold=mat(0xffa11a,.3,.23),ivory=mat(0xfff2d4,.25,.27),graphite=mat(0x1c2e39,.28,.55),metal=mat(0x8ca8ae,.26,.59),glass=mat(0x144f68,.14,.48),glow=new T.MeshBasicMaterial({color:0x9ffef8}),white=new T.MeshBasicMaterial({color:0xfff6ce})
+const ring=(par,m,x,y,z,r,w)=>{let t=add(new T.TorusGeometry(r,w,10,44),m,par);t.position.set(x,y,z);return t}
+oval(sub,gold,0,0,0,.82,.69,1.45)
+oval(sub,graphite,0,.31,-.35,.74,.64,.96)
+oval(sub,glass,0,.37,-.41,.69,.605,.91)
+oval(sub,ivory,0,.025,.65,.752,.635,.86)
+ring(sub,graphite,0,0,.71,.702,.053).scale.y=.86
+ring(sub,metal,0,0,.64,.73,.024).scale.y=.85
+for(let side of [-1,1]){
+let p=side
+bar(sub,graphite,V(.41*p,-.1,.45),V(1.07*p,-.23,.71),.13)
+bar(sub,metal,V(.52*p,-.2,-.52),V(.99*p,-.23,-.45),.12)
+oval(sub,gold,1.04*p,-.19,.01,.274,.271,1.01)
+oval(sub,graphite,1.04*p,-.19,.65,.304,.303,.49)
+ring(sub,ivory,1.04*p,-.19,.94,.255,.045)
+ring(sub,glow,1.04*p,-.19,1.04,.202,.031)
+oval(sub,glow,1.04*p,-.19,1.125,.12,.12,.05)
+bar(sub,graphite,V(.41*p,-.34,-.57),V(.535*p,-.67,-.46),.065)
+bar(sub,metal,V(.52*p,-.67,-1),V(.52*p,-.67,.92),.053)
+for(let i=0;i<3;i++){let o=ring(sub,metal,p*.77,.05,-.36+i*.29,.106,.025);o.rotation.y=Math.PI/2;oval(sub,glass,p*.77,.05,-.36+i*.29,.033,.097,.097)}
+for(let i=0;i<4;i++)bar(sub,graphite,V(p*.27,.38+i*.05,.98-i*.108),V(p*.41,.33+i*.05,.98-i*.108),.023)
+oval(sub,white,p*.45,-.12,-1.19,.148,.148,.11)
+}
+bar(sub,metal,V(0,.69,.13),V(0,1.21,.13),.042)
+bar(sub,graphite,V(0,1.21,.15),V(0,1.21,-.14),.089)
+oval(sub,glow,0,1.31,.13,.057,.057,.057)
+ring(sub,graphite,0,0,1.33,.392,.072)
+ring(sub,metal,0,0,1.395,.358,.023)
+oval(sub,graphite,0,0,1.33,.39,.39,.13)
+let rotor=new T.Group();sub.add(rotor);rotor.position.z=1.47
+for(let i=0;i<6;i++){let a=TAU*i/6;oval(rotor,metal,.198*cos(a),.198*sin(a),0,.145,.051,.025).rotation.set(.3,.3,a+.4)}
+oval(rotor,gold,0,0,0,.102,.102,.1)
+const ledger=document.createElement('canvas');ledger.width=256;ledger.height=80
+let pen=ledger.getContext('2d');pen.fillStyle='#e8ead9';pen.fillRect(0,0,256,80);pen.fillStyle='#132e41';pen.textAlign='center';pen.font='bold 62px Arial';pen.fillText('V–01',128,63)
+let decal=add(new T.PlaneGeometry(.42,.13),new T.MeshBasicMaterial({map:new T.CanvasTexture(ledger)}),sub);decal.position.set(0,.451,1.28);decal.rotation.x=-.82
+return {sub,rotor,ring,white,glow}}
+

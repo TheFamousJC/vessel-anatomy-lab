@@ -1,0 +1,45 @@
+#academy[data-screen=home] #aGrid,#academy #aChoices,#academy[data-screen=brain] #aGrid,#academy[data-screen^=orbit] #aGrid{display:none}
+#academy:has(#organHome:not([hidden])){background:radial-gradient(ellipse at 50% 45%,#163144,#060f1a 78%)}
+#organHome{text-align:center;padding:clamp(22px,5vh,65px) 0}
+#organHome h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.06em;margin:9px 0}
+#organHome p{margin:9px auto 25px;color:#bed1de;font-size:16px}
+#threeOrg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#academy .oCard{display:block;background:radial-gradient(ellipse at 50% 28%,var(--shade),#0d202f 78%);text-align:left;border-radius:23px;padding:14px 24px 24px;transition:transform .24s,border-color .2s;--shade:#57374e;--key:#ffadb5}
+#academy #openlung{--shade:#185153;--key:#82eddc}
+#academy #openbrain{--shade:#39395f;--key:#c1afff}
+#academy .oCard:hover,#academy .oCard:focus-visible{border-color:var(--key);transform:translateY(-4px)}
+.oCard img{display:block;width:100%;height:clamp(180px,32vh,360px);object-fit:contain;filter:drop-shadow(0 12px 10px #0005)}
+.oCard b{display:flex;align-items:center;justify-content:space-between;font-size:32px;letter-spacing:-1px}
+.oCard span{font-size:22px;color:var(--key)}
+.oCard em{font:400 14px/1.45 Arial;color:#c6d7e3;display:block;margin-top:5px}
+#shortcuts,#organBar,#organSteps,#subBtns,#nControls,.nb,#subWays,.routePair>div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#shortcuts{justify-content:center;margin-top:25px}
+#organBar{justify-content:space-between;padding:13px 0;border-block:1px solid #a5bed72b;margin:22px 0}
+#organBar strong{font-size:22px;letter-spacing:-.6px}
+#organBar button,#nControls button,.nb button,#subWays button{min-height:34px;font-size:13px;padding:0 13px}
+#academy #goIn,#academy #switchIn,#academy #nQuiz{background:var(--mint);color:#092332}
+#academy #goOut,#subWays button{border-color:#80e4d3a3;background:#143643;color:#c2fff3}
+#academy[data-screen=lung] .lungHeading>div{display:none}
+#academy[data-screen=lung] .lungHeading{margin:0 0 4px;justify-content:flex-end}
+#neuroGrid{display:grid;grid-template-columns:55% 45%;align-items:center}
+#nStage{height:clamp(380px,60vh,640px);position:relative}
+#n3d,#nDiagram,#nDiagram svg,#nStill{width:100%;height:100%;object-fit:contain}
+#n3d{touch-action:none;cursor:grab}
+#nDiagram{padding:14px}
+#nInfo{border:1px solid #b6d2ed35;background:#102534;border-radius:20px;padding:clamp(16px,2.2vw,32px)}
+#nInfo h2{font-size:29px;margin:9px 0 15px}
+#nInfo p{color:#d6e5f0;line-height:1.55}
+#nInfo small{margin-bottom:14px}
+#nInfo>button{margin:8px 7px 0 0}
+.nb{margin:14px 0}
+.nb button{border-radius:10px}
+#nControls{justify-content:center;color:#bed0de;font-size:13px}
+#nSeek{width:47%;accent-color:var(--mint)}
+.routePair{padding:13px 0;border-top:1px solid #456073}
+#content .routePair button{width:auto;flex:1}
+#subWays button{font-size:11px;min-height:29px;padding:0 10px}
+@media(max-width:1000px){#organSteps{order:3;width:100%}#threeOrg{gap:9px}#academy .oCard{padding:12px 15px 22px}#subWays{position:absolute;left:0;top:41px}#extra{margin-top:33px}}
+@media(max-width:790px){#neuroGrid{display:block}#nStage{height:clamp(226px,34vh,368px)}#nInfo{margin-top:12px}#organBar{margin:12px 0;padding:9px 0}#organBar strong{font-size:18px}#organBar button,.nb button,#nControls button{font-size:12px;padding:0 10px;min-height:33px}#organSteps button{flex:auto}#nInfo h2{font-size:23px}#nInfo p{font-size:14px}#subWays{position:static}#extra{margin-top:0}#subWays button{padding:0 7px;font-size:10px;min-height:24px}#subWays{gap:3px}}
+@media(max-width:680px){#organHome{padding:22px 0 25px}#threeOrg{display:flex;flex-direction:column;gap:11px}#academy .oCard{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto;gap:0 13px;padding:9px 15px 9px 3px;min-height:114px}.oCard img{grid-row:1/3;width:100%;height:clamp(103px,14vh,140px)}.oCard b{align-self:end;font-size:25px}.oCard em{align-self:start;font-size:13px}#organHome p{font-size:14px;margin:10px 8px 19px}#shortcuts{margin-top:16px}}
+@media(max-width:390px){#organBar button{font-size:11px;padding:0 7px}#organBar strong{font-size:16px}#nInfo{padding:13px}}
+@media(max-height:550px){#subWays{position:static}}

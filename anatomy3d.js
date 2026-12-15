@@ -1,5 +1,5 @@
 function cardiacModel(canvas){
-const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(31,1,.1,50),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(31,1,.1,50),renderer=canvas&&new T.WebGLRenderer({canvas,alpha:true,antialias:true})
 const group=new T.Group(),vent=new T.Group(),atria=new T.Group(),V=(...a)=>new T.Vector3(...a)
 scene.add(group);group.add(vent,atria);cam.position.z=10.6
 function light(c,x,y,z,k){let l=new T.DirectionalLight(c,k);l.position.set(x,y,z);scene.add(l)}
@@ -69,6 +69,7 @@ branch(red,b+dir*.28,(t+end)/2,b+dir*.68,end-.065,.013)
 let x=0,y=0,zoom=1,ptr
 const anchors=[[group,[-.32,2.05,.4]],[group,[.48,1.59,.67]],[atria,[-1.25,1.12,.73]],[vent,surf(.43,-.73,.06).toArray()],[vent,surf(.65,.79,.08).toArray()],[vent,surf(.42,.16,.12).toArray()],[group,[-1.25,2.06,0]]]
 
+if(!canvas)return group
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);ptr=[e.clientX,e.clientY,x,y]}
 canvas.onpointermove=e=>{if(ptr){x=ptr[2]+.013*(e.clientX-ptr[0]);y=Math.min(.9,Math.max(-.9,ptr[3]+.01*(e.clientY-ptr[1])))}}
 canvas.onlostpointercapture=()=>ptr=null
