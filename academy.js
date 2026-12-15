@@ -74,11 +74,12 @@ function record(entry){
  trail.push(entry)
  if(trail.length>60)trail.shift()
 }
+const abdominal=k=>Object.hasOwn(abdomen.labs,k)
 function previous(){
  const entry=trail.pop()
  if(entry)return change(entry.dest,entry.stop,true,entry.tab)
  const n=screen==='sub'?selected:validOrbit(screen)?+screen.slice(5):-1
- change(lesson?'beat':n===1||n===2?'brain':n===4?'lung':n===0||n===3?'beat':'home',null,true)
+ change(lesson?'beat':n===1||n===2?'brain':n===4?'lung':n===0||n===3?'beat':abdomen.key(n)||'home',null,true)
 }
 $('aBack').onclick=$('subBack').onclick=previous
 $('panelBack').onclick=()=>lesson?previous():panel.close()
@@ -105,14 +106,14 @@ function change(dest,restore,back=false,tab=0){
 if(screen&&!back){
  if(screen==='sub'&&!lesson){
   if(dest!=='sub'||!restore||restore[0]!==selected||restore[1]!==station())record({dest:screen,stop:[selected,station()]})
- }else if(!lesson&&screen!==dest)record({dest:screen,tab:screen==='brain'?[0,1,2].find(i=>$('nt'+i)?.getAttribute('aria-pressed')==='true'):0})
+ }else if(!lesson&&screen!==dest)record({dest:screen,tab:validOrbit(screen)?+$('organBar').dataset.topic:screen==='brain'||abdominal(screen)?[0,1,2].find(i=>$('nt'+i)?.getAttribute('aria-pressed')==='true'):0})
 }
 lesson=dest==='heart'||dest==='review'?dest:''
 $('aBack').disabled=dest==='home'&&!trail.length
 school.stop();lungs.leave()
 cancelAnimationFrame(raf);resume=false;panel.close();run(false);screen=dest
 if(dest!=='beat')setSound(false)
-let visible=validOrbit(dest)||dest==='brain'||dest==='home'||dest==='beat'||dest==='lung'
+let visible=abdominal(dest)||validOrbit(dest)||dest==='brain'||dest==='home'||dest==='beat'||dest==='lung'
 desk.hidden=!visible
 for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=='SCRIPT')el.inert=visible
 if(dest!=='sub')address(dest)
@@ -122,7 +123,8 @@ if(dest==='heart'||dest==='review'){dest==='review'?anatomyQuiz.start(3):heart.p
 else if(restore)choose(...restore)
 else if(dest==='sub'){let saved=read();if(Array.isArray(saved)&&journeys[saved[0]]?.rows?.[saved[1]])choose(...saved);else $('subAll').click()}
 screen='sub';return}
-desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
+desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest,tab)
+if(abdominal(dest)){remember(dest);return}
 if(validOrbit(dest)||dest==='home')return
 if(dest==='brain'){if(tab)$('nt'+tab).click();remember(dest);return}
 if(dest==='lung'){remember(dest);lungs.enter();return}
@@ -134,7 +136,7 @@ $('goSub').onclick=()=>change('sub')
 $('goCase').onclick=()=>change('heart')
 $('goReview').onclick=()=>change('review')
 homeNav.onclick=$('aHome').onclick=()=>change('home')
-$('aAbout').onclick=()=>{if(screen==='brain'||screen==='home'||validOrbit(screen))return school.notes();if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">Medical Media · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
+$('aAbout').onclick=()=>{if(abdominal(screen))return abdomen.notes(screen);if(validOrbit(screen)&&abdomen.key(+screen.slice(5)))return abdomen.notes(abdomen.key(+screen.slice(5)));if(screen==='brain'||screen==='home'||validOrbit(screen))return school.notes();if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">Medical Media · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
 <h3>What is simplified?</h3><p>The 3D surface is a procedural illustration, not a patient scan. Coronary branches and vessel positions are approximate. The section rearranges the outflow tracts and omits inflow vessels. RA and LA are the right and left atria. RV and LV are the ventricles. Cyan arrows indicate flow. Gold marks conduction.</p><p>ECG shape, pressures, timing and sounds are teaching examples. Right and left valve events are grouped. The two disorders isolate selected valve, flow, pressure and murmur changes. The rhythm and external model are held constant. Murmurs are synthesised, not clinical recordings. No diagnosis or severity grading is possible. Pending clinical review.</p><h3>Further reading</h3>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK459327/">NCBI · Cardiac cycle ↗</a>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK549803/">NCBI · ECG and conduction ↗</a>
@@ -265,7 +267,7 @@ function navigate(){
  const target=location.hash.slice(1),inside=insidePath(target)
  if(inside){if(screen!=='sub'||selected!==inside[0]||station()!==inside[1])change('sub',inside);return}
  if(target==='study'){desk.hidden=true;screen='sub';return}
- change(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')
+ change(abdominal(target)||validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')
 }
 window.addEventListener('hashchange',navigate)
 navigate()

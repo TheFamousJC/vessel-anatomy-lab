@@ -43,3 +43,32 @@
 @media(max-width:680px){#organHome{padding:22px 0 25px}#threeOrg{display:flex;flex-direction:column;gap:11px}#academy .oCard{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto;gap:0 13px;padding:9px 15px 9px 3px;min-height:114px}.oCard img{grid-row:1/3;width:100%;height:clamp(103px,14vh,140px)}.oCard b{align-self:end;font-size:25px}.oCard em{align-self:start;font-size:13px}#organHome p{font-size:14px;margin:10px 8px 19px}#shortcuts{margin-top:16px}}
 @media(max-width:390px){#organBar button{font-size:11px;padding:0 7px}#organBar strong{font-size:16px}#nInfo{padding:13px}}
 @media(max-height:550px){#subWays{position:static}}
+#academy:is([data-screen=liver],[data-screen=kidneys],[data-screen=digestive]) #aGrid{display:none}
+#academy #openliver{--shade:#553131;--key:#ffbb91}
+#academy #openkidneys{--shade:#45335a;--key:#cbb5ff}
+#academy #opendigestive{--shade:#3a4145;--key:#ffe3a6}
+@media(min-width:681px){
+ #organHome{padding:18px 0}
+ #organHome h1{font-size:clamp(36px,5vh,60px)}
+ #organHome p{margin:4px 0 16px}
+ #academy .oCard{min-width:0;padding:10px 5% 16px}
+ .oCard img{height:clamp(125px,19vh,248px)}
+ .oCard b{font-size:clamp(21px,2.3vw,32px)}
+}
+#abLab{display:grid;grid-template-columns:1.15fr 1fr;gap:3%;align-items:center}
+#abLab>div:first-child{text-align:center}
+#abFigure{margin:auto;position:relative;max-width:640px;background:radial-gradient(ellipse,#31506066,transparent 70%)}
+#abFigure svg{display:block;width:100%;filter:drop-shadow(0 8px 14px #0005)}
+#academy #abFigure button{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;min-height:0;padding:0;font-size:12px;border:1px solid white;background:#0c2439e6}
+#abKey{margin:10px 0;font-size:12px;color:#c3dbe6}
+#abInfo{background:#061523a6;padding:clamp(14px,2vw,30px);border:1px solid #ffffff24;border-radius:22px}
+#abInfo h2{margin:10px 0;font-size:32px}
+#abInfo p{color:#d3e5eb;line-height:1.55}
+#abNames{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#academy #abNames button{justify-content:flex-start;font-size:13px;min-height:39px;white-space:normal;border-radius:10px;text-align:left;padding:6px 10px}
+#academy #abLab button[aria-pressed=true],#academy #organSteps button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#07202a}
+#abExplain{min-height:4.65em}
+#abExplain b{color:var(--mint)}
+@media(max-width:850px){#abLab{display:block}#abFigure{max-width:460px}#abInfo{margin-top:14px}}
+@media(max-width:500px){#academy #abFigure button{width:21px;height:21px;font-size:10px}#academy #abNames button{font-size:12px;padding:5px}#abInfo h2{font-size:25px}#abInfo p{font-size:14px}}
+

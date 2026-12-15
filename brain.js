@@ -6,28 +6,34 @@ document.querySelector('.aNav').after(nav)
 const organNames=['Heart','Brain','Brain','Heart','Lung','Kidney','Kidney','Digestive tract','Liver','Gallbladder','Pancreas','Spleen','Lymph nodes','Pituitary','Thyroid','Adrenal gland','Eye','Cochlea','Salivary gland','Long bone','Skin','Uterus','Testis','Knee joint','Lacrimal system','Thymus','Bladder']
 const groups={brain:[1,2],beat:[0,3],lung:[4]}
 const cards=[['brain',1,'Brain','Regions, nerve signals and stroke'],['lung',4,'Lung','Breathing, gas exchange and disease'],['beat',3,'Heart','Cardiac cycle, valves and coronary flow']]
+for(const [k,d] of Object.entries(abdomen.labs))cards.push([k,d.tabs[0][1],d.name,d.caption])
 const B=(id,s)=>'<button id="'+id+'">'+s+'</button>'
-home.innerHTML='<div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+medicalPlates[n===1?0:n===3?1:2]+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
+home.innerHTML='<div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+(abdomen.labs[key]?.image||medicalPlates[n===1?0:n===3?1:2])+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
 cards.forEach(([k])=>$('open'+k).onclick=()=>change(k))
 $('allSub').onclick=()=>routes(true)
 const info=['Heart chambers and great vessels','Cerebral hemispheres, cerebellum and brainstem','Ventricular system shown in the context of the brain','Coronary vessels on the heart surface','Trachea, main bronchi and diaphragm','Renal hilum, vessels and ureter','Kidney overview · Nephron and bladder in the inside route','Stomach, small bowel and colon','Liver and gallbladder','Gallbladder beneath the liver','Pancreas and main duct','Spleen and hilar vessel','Lymph nodes and collecting vessels','Pituitary lobes and stalk','Thyroid lobes and isthmus','Adrenal gland above the kidney','Eyeball, iris and optic nerve','Spiral cochlear canal','Glandular lobules and duct','Long bone with marrow','Skin block and sweat duct','Uterus, uterine tubes and ovaries','Testis and associated duct','Knee joint and patella','Eye, lacrimal gland and drainage duct','Two lobes of the thymus','Bladder, ureters and urethra']
-let wide=false
+let orbitTopic=0,wide=false
 let section='home',route=1,mode=0,region=0,signal=0,artery=1,stroke=0,phase=.05,active=false,play=true,rate=1,yaw=-1.57,tilt=.05,grab,frameId,last,viewer,dirty=true
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const subBar=document.createElement('div');subBar.id='subWays';subBar.innerHTML=B('subAround','Travel around')+B('subAll','All organs')
 $('top').append(subBar)
 window.updateOrganShortcut=()=>{
 let brain=selected===1||selected===2,lung=selected===4
-$('cardio').hidden=selected>4
-$('cardio').querySelector('svg').style.display=brain||lung?'none':''
-$('cardio').lastChild.textContent=brain?'Brain Lab':lung?'Lung Lab':'Heart Lab'
-$('cardio').onclick=()=>brain||lung?change(brain?'brain':'lung'):change('beat')}
+const k=abdomen.key(selected)
+$('cardio').hidden=selected>4&&!k
+$('cardio').querySelector('svg').style.display=brain||lung||k?'none':''
+$('cardio').lastChild.textContent=k?abdomen.labs[k].name+' Lab':brain?'Brain Lab':lung?'Lung Lab':'Heart Lab'
+$('cardio').onclick=()=>k?change(k):brain||lung?change(brain?'brain':'lung'):change('beat')}
 window.updateOrganShortcut()
 $('subAround').onclick=()=>around(selected)
 $('subAll').onclick=()=>routes(true)
 function diveStart(n){return [n,({0:1,1:1,4:3})[n]??0]}
 function enterInside(){
- if(section==='orbit')return change('sub',diveStart(route))
+ if(section==='orbit'){
+ const tabs=abdomen.labs[abdomen.key(route)]?.tabs
+ const choice=tabs?.[orbitTopic]?.[1]===route?tabs[orbitTopic]:tabs?.find(t=>t[1]===route)
+ return change('sub',choice?choice.slice(1,3):diveStart(route))
+ }
  if(section==='brain')return change('sub',diveStart(mode===2?1:2))
  if(section==='lung'){
  const i=['lv0','lv1','lv2'].findIndex(id=>$(id)?.getAttribute('aria-pressed')==='true')
@@ -159,29 +165,30 @@ else{yaw=grab[2]+(e.clientX-grab[0])*.012;tilt=Math.max(-1.35,Math.min(1.35,grab
 window.addEventListener('resize',()=>dirty=true)
 function select(i){mode=i;phase=0;play=i!==0&&!reduced;brainPage()
 for(let j=0;j<3;j++)$('nt'+j).setAttribute('aria-pressed',j===i)}
-function stop(){active=false;cancelAnimationFrame(frameId);nav.hidden=lab.hidden=home.hidden=true}
-function enter(dest){
+function stop(){abdomen.leave();active=false;cancelAnimationFrame(frameId);nav.hidden=lab.hidden=home.hidden=true}
+function enter(dest,tab){
 section=dest.startsWith('orbit')?'orbit':dest
 if(section==='home'){
 home.hidden=false
-let prior=read(),link=Array.isArray(prior)?journeys[prior[0]]?.rows?.[prior[1]]?.[0]:({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',heart:'Coronary case',review:'Review'})[prior]
+let prior=read(),link=Array.isArray(prior)?journeys[prior[0]]?.rows?.[prior[1]]?.[0]:({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',heart:'Coronary case',review:'Review',liver:'Liver Lab',kidneys:'Kidneys Lab',digestive:'Digestive Tract Lab'})[prior]
 $('continueNew').innerHTML=link?B('resumeStudy','Continue · '+link+' →'):''
 if(link)$('resumeStudy').onclick=()=>Array.isArray(prior)?change('sub',prior):change(prior)
 return}
 nav.hidden=false
-if(section==='orbit')route=+dest.slice(5)
+if(Object.hasOwn(abdomen.labs,dest))return abdomen.enter(dest,nav,change,tab)
+if(section==='orbit'){route=+dest.slice(5);orbitTopic=tab;nav.dataset.topic=tab}
 let title=({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',orbit:'Outside tour'})[section]
 nav.innerHTML='<strong>'+title+'</strong><div id="organSteps"></div><div id="subBtns">'+(section==='orbit'?'':B('anatomyDetail','Detailed view'))+B('goIn','Dive inside')+B('goOut',section==='orbit'?'All organs':'Travel around')+'</div>'
 if($('anatomyDetail'))$('anatomyDetail').onclick=()=>anatomyQuiz.start(({brain:1,lung:4,beat:3})[section],0,true)
 $('goIn').onclick=enterInside
 $('goOut').onclick=()=>section==='orbit'?routes(true):around(({brain:mode===2?1:2,lung:4,beat:3})[section])
-let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Quiz me'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart']})[section]
+let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Quiz me'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart','Liver','Kidneys','Digestive tract']})[section]
 $('organSteps').innerHTML=tabs.map((s,i)=>B('nt'+i,s)).join('')
 tabs.forEach((_,i)=>$('nt'+i).onclick=()=>{
 if(section==='brain')select(i)
 if(section==='lung')$('dx'+(i+1)).click()
 if(section==='beat'){if(i===2)return anatomyQuiz.start(3);change('heart');if(i===1)heart.page(1)}
-if(section==='orbit')around([1,4,3][i])})
+if(section==='orbit')around([1,4,3,8,5,7][i])})
 if(!['orbit','brain'].includes(section))return
 lab.hidden=false
 if(viewer===undefined)try{viewer=tourViewer(canvas)}catch{viewer=null}
