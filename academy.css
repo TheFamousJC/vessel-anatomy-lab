@@ -45,7 +45,7 @@
 #phaseList button{font-size:11px;min-height:28px;padding:0 8px;border-radius:7px}
 #aDetail{font-size:13px;color:#cee0ee;min-height:40px}
 #academy small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:400;color:#9db5c8;margin-top:12px}
-#backAcademy{padding:0;width:35px;height:35px;min-height:0;font-size:22px;color:var(--mint)}
+
 @media(max-width:970px){#innerAcademy{width:95vw}#aRead{padding:16px}#aRead button{padding:0 9px}#phaseList button{font-size:10px}#aRead p{min-height:82px}#academy #aChoices button{font-size:16px;padding:18px 28px 18px 13px}#aChoices em{right:9px;top:15px}}
 @media(max-width:790px){#innerAcademy{padding-top:12px;width:93vw}
 #aGrid,#academy[data-screen=beat] #aGrid,#aChoices{display:flex;flex-direction:column;align-items:stretch;gap:12px}
@@ -56,7 +56,7 @@
 #academy[data-screen=beat] #aGrid{margin-top:14px}#academy[data-screen=beat] #aStage{height:clamp(240px,34vh,325px)}
 #aRead{padding:13px}#aRead h2{font-size:22px}#aRead p{min-height:75px;font-size:13px}
 #ecg{height:112px}#aRead .aRow{gap:5px}#aRead button{font-size:12px;padding:0 9px}#phaseList button{font-size:11px}
-#backAcademy{width:25px;height:25px;font-size:17px}#aChoices span{margin-top:4px}}
+#aChoices span{margin-top:4px}}
 @media(max-width:370px){#academy .medLink img,#backAcademy+.clinic img{display:none}#aViews button{padding:0 9px}#aRead button{padding:0 6px}}
 #aPins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #academy #aPins button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1px solid #fff;background:#092331ce;box-shadow:0 2px 10px #31021c77;font-size:12px;min-height:0;width:26px;height:26px;padding:0}
@@ -68,5 +68,28 @@
 #signals button{font-size:12px;padding:0 9px;min-height:30px}
 #academy #aRead p{min-height:72px}
 @media(max-width:520px){#academy #aRead p{min-height:84px}#signals button{font-size:11px;padding:0 6px}}
+#academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:54px;padding:0 23px;border:0;border-radius:32px;
+ background:var(--mint);color:#06212c;font:700 19px/1 Arial;
+ box-shadow:0 3px 14px #00121f52
+}
+#aHome:before,#backAcademy:before{
+ content:"";width:26px;height:26px;flex:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306212c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")
+}
+#academy:not([data-screen=home]) .aNav #aHome:hover,header #backAcademy:hover{background:#bafff3}
+#aHome:focus-visible,#backAcademy:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:1040px){header .brand{font-size:0}}
+@media(max-width:800px),(max-height:660px){
+ #academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{min-height:46px;font-size:16px;gap:6px;padding:0 14px}
+ #aHome:before,#backAcademy:before{width:22px;height:22px}
+}
+@media(max-width:410px){
+ #academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{padding:0 10px;gap:4px}
+ #academy .aNav{gap:3px}
+}
+@media(max-width:355px){#academy .aNav{flex-wrap:wrap}header #backAcademy{font-size:0;gap:0;width:48px}}
+
 
 

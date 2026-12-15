@@ -150,7 +150,7 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 #phaseList button{font-size:11px;min-height:28px;padding:0 8px;border-radius:7px}
 #aDetail{font-size:13px;color:#cee0ee;min-height:40px}
 #academy small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:400;color:#9db5c8;margin-top:12px}
-#backAcademy{padding:0;width:35px;height:35px;min-height:0;font-size:22px;color:var(--mint)}
+
 @media(max-width:970px){#innerAcademy{width:95vw}#aRead{padding:16px}#aRead button{padding:0 9px}#phaseList button{font-size:10px}#aRead p{min-height:82px}#academy #aChoices button{font-size:16px;padding:18px 28px 18px 13px}#aChoices em{right:9px;top:15px}}
 @media(max-width:790px){#innerAcademy{padding-top:12px;width:93vw}
 #aGrid,#academy[data-screen=beat] #aGrid,#aChoices{display:flex;flex-direction:column;align-items:stretch;gap:12px}
@@ -161,7 +161,7 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 #academy[data-screen=beat] #aGrid{margin-top:14px}#academy[data-screen=beat] #aStage{height:clamp(240px,34vh,325px)}
 #aRead{padding:13px}#aRead h2{font-size:22px}#aRead p{min-height:75px;font-size:13px}
 #ecg{height:112px}#aRead .aRow{gap:5px}#aRead button{font-size:12px;padding:0 9px}#phaseList button{font-size:11px}
-#backAcademy{width:25px;height:25px;font-size:17px}#aChoices span{margin-top:4px}}
+#aChoices span{margin-top:4px}}
 @media(max-width:370px){#academy .medLink img,#backAcademy+.clinic img{display:none}#aViews button{padding:0 9px}#aRead button{padding:0 6px}}
 #aPins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #academy #aPins button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1px solid #fff;background:#092331ce;box-shadow:0 2px 10px #31021c77;font-size:12px;min-height:0;width:26px;height:26px;padding:0}
@@ -173,6 +173,29 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 #signals button{font-size:12px;padding:0 9px;min-height:30px}
 #academy #aRead p{min-height:72px}
 @media(max-width:520px){#academy #aRead p{min-height:84px}#signals button{font-size:11px;padding:0 6px}}
+#academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:54px;padding:0 23px;border:0;border-radius:32px;
+ background:var(--mint);color:#06212c;font:700 19px/1 Arial;
+ box-shadow:0 3px 14px #00121f52
+}
+#aHome:before,#backAcademy:before{
+ content:"";width:26px;height:26px;flex:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306212c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")
+}
+#academy:not([data-screen=home]) .aNav #aHome:hover,header #backAcademy:hover{background:#bafff3}
+#aHome:focus-visible,#backAcademy:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:1040px){header .brand{font-size:0}}
+@media(max-width:800px),(max-height:660px){
+ #academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{min-height:46px;font-size:16px;gap:6px;padding:0 14px}
+ #aHome:before,#backAcademy:before{width:22px;height:22px}
+}
+@media(max-width:410px){
+ #academy:not([data-screen=home]) .aNav #aHome,header #backAcademy{padding:0 10px;gap:4px}
+ #academy .aNav{gap:3px}
+}
+@media(max-width:355px){#academy .aNav{flex-wrap:wrap}header #backAcademy{font-size:0;gap:0;width:48px}}
+
 
 
 </style>
@@ -294,7 +317,7 @@ dialog{background:#0c1c29;color:white;width:min(510px,95vw);max-height:88vh;padd
 #academy .medLink{white-space:nowrap}
 @media(max-width:780px){#panel.practical{padding:13px;max-height:98dvh}#labelling .plateGrid{display:block}#labelling h2{font-size:19px}#board{max-width:min(100%,43vh)}#labelling .caps{font-size:9px;letter-spacing:1px}#content #labelling button{font-size:11px;min-height:30px;padding:5px 7px}#plateMenu{gap:4px;margin-bottom:8px}#content #board .target{height:21px;width:21px;font-size:11px}#content #bank button{width:auto;flex:1 0 46%;font-size:11px;gap:4px;padding:4px 6px}#bank span{min-width:18px;height:18px}#content #feedback{font-size:12px;margin:0 0 6px;min-height:32px}#meter{margin-top:6px}.plateCaption{font-size:10px}#academy .oCard{padding:9px 14px}#academy .oCard b{margin-top:0}}
 @media(max-width:400px){#academy .medLink{font-size:14px}#academy .medLink img{display:block;width:28px}#academy .aNav button{padding:0 6px;font-size:11px}.brand{gap:3px}.brand .clinic img{display:block;width:29px}#route svg{display:none}}
-@media(max-width:352px){#content #board .target{width:18px;height:18px;font-size:10px}.brand{font-size:14px}#backAcademy{width:20px}.brand .clinic{padding-left:3px}}
+@media(max-width:352px){#content #board .target{width:18px;height:18px;font-size:10px}.brand{font-size:14px}.brand .clinic{padding-left:3px}}
 #content #labelling #board .target{justify-content:center;text-align:center;line-height:1}
 #content #labelling #board .target.placed{border-color:#041d24}
 #labelling .plateCaption{line-height:1.45}
@@ -2262,7 +2285,7 @@ const cut=`<svg viewBox="0 0 490 420" id="cut" role="img" aria-label="Schematic 
 <text id="nodes" x="77" y="95" fill="#ffdd94" font-size="13">SA<tspan x="164" y="164">AV</tspan></text>
 </svg>`
 desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">Medical <b>Media</b></a>
-<div>${button('aHome','⌂ Home')}${button('aAbout','Sources')}</div></div>
+<div>${button('aHome','Home')}${button('aAbout','Sources')}</div></div>
 <div id="aGrid">
 <div id="heroText"><div class="caps">Vessel　 /　 Anatomy Lab</div><h1>The beating<br> heart<span>.</span></h1><p>Follow a single heartbeat from the first electrical signal to the closing of the valves.</p>
 ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot"></div></div>
@@ -2283,7 +2306,7 @@ ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot">
 <button id="goSub"><b>Submarine explorer</b><span>27 routes · 160 stations</span><em>↗</em></button>
 <button id="goCase"><b>Coronary Heart Lab</b><span>Compare plaque and clot · Patient case</span><em>↗</em></button>
 <button id="goReview"><b>Label the heart</b><span id="aScore">Anatomy labelling</span><em>↗</em></button></div></div>`
-document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">⌂</button>'
+document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">Home</button>'
 const homeNav=$('backAcademy'),stage=$('heartCanvas'),cutBox=$('cutBox')
 let model,screen='',playing=true,slow=true,view=0,disease=0,time=.265,prev=0,raf=0,ctx,sound=false,oldPhase=-1
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches

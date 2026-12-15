@@ -31,7 +31,7 @@ const cut=`<svg viewBox="0 0 490 420" id="cut" role="img" aria-label="Schematic 
 <text id="nodes" x="77" y="95" fill="#ffdd94" font-size="13">SA<tspan x="164" y="164">AV</tspan></text>
 </svg>`
 desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">Medical <b>Media</b></a>
-<div>${button('aHome','⌂ Home')}${button('aAbout','Sources')}</div></div>
+<div>${button('aHome','Home')}${button('aAbout','Sources')}</div></div>
 <div id="aGrid">
 <div id="heroText"><div class="caps">Vessel　 /　 Anatomy Lab</div><h1>The beating<br> heart<span>.</span></h1><p>Follow a single heartbeat from the first electrical signal to the closing of the valves.</p>
 ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot"></div></div>
@@ -52,7 +52,7 @@ ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot">
 <button id="goSub"><b>Submarine explorer</b><span>27 routes · 160 stations</span><em>↗</em></button>
 <button id="goCase"><b>Coronary Heart Lab</b><span>Compare plaque and clot · Patient case</span><em>↗</em></button>
 <button id="goReview"><b>Label the heart</b><span id="aScore">Anatomy labelling</span><em>↗</em></button></div></div>`
-document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">⌂</button>'
+document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">Home</button>'
 const homeNav=$('backAcademy'),stage=$('heartCanvas'),cutBox=$('cutBox')
 let model,screen='',playing=true,slow=true,view=0,disease=0,time=.265,prev=0,raf=0,ctx,sound=false,oldPhase=-1
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches

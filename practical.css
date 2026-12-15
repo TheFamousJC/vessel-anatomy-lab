@@ -29,7 +29,7 @@
 #academy .medLink{white-space:nowrap}
 @media(max-width:780px){#panel.practical{padding:13px;max-height:98dvh}#labelling .plateGrid{display:block}#labelling h2{font-size:19px}#board{max-width:min(100%,43vh)}#labelling .caps{font-size:9px;letter-spacing:1px}#content #labelling button{font-size:11px;min-height:30px;padding:5px 7px}#plateMenu{gap:4px;margin-bottom:8px}#content #board .target{height:21px;width:21px;font-size:11px}#content #bank button{width:auto;flex:1 0 46%;font-size:11px;gap:4px;padding:4px 6px}#bank span{min-width:18px;height:18px}#content #feedback{font-size:12px;margin:0 0 6px;min-height:32px}#meter{margin-top:6px}.plateCaption{font-size:10px}#academy .oCard{padding:9px 14px}#academy .oCard b{margin-top:0}}
 @media(max-width:400px){#academy .medLink{font-size:14px}#academy .medLink img{display:block;width:28px}#academy .aNav button{padding:0 6px;font-size:11px}.brand{gap:3px}.brand .clinic img{display:block;width:29px}#route svg{display:none}}
-@media(max-width:352px){#content #board .target{width:18px;height:18px;font-size:10px}.brand{font-size:14px}#backAcademy{width:20px}.brand .clinic{padding-left:3px}}
+@media(max-width:352px){#content #board .target{width:18px;height:18px;font-size:10px}.brand{font-size:14px}.brand .clinic{padding-left:3px}}
 #content #labelling #board .target{justify-content:center;text-align:center;line-height:1}
 #content #labelling #board .target.placed{border-color:#041d24}
 #labelling .plateCaption{line-height:1.45}
