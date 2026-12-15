@@ -9,6 +9,7 @@ const cards=[['brain',1,'Brain','Regions, nerve signals and stroke'],['lung',4,'
 for(const [k,d] of Object.entries(abdomen.labs))cards.push([k,d.tabs[0][1],d.name,d.caption])
 const B=(id,s)=>'<button id="'+id+'">'+s+'</button>'
 home.innerHTML='<div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+(abdomen.labs[key]?.image||medicalPlates[n===1?0:n===3?1:2])+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
+visuals.home(home)
 cards.forEach(([k])=>$('open'+k).onclick=()=>change(k))
 $('allSub').onclick=()=>routes(true)
 const info=['Heart chambers and great vessels','Cerebral hemispheres, cerebellum and brainstem','Ventricular system shown in the context of the brain','Coronary vessels on the heart surface','Trachea, main bronchi and diaphragm','Renal hilum, vessels and ureter','Kidney overview · Nephron and bladder in the inside route','Stomach, small bowel and colon','Liver and gallbladder','Gallbladder beneath the liver','Pancreas and main duct','Spleen and hilar vessel','Lymph nodes and collecting vessels','Pituitary lobes and stalk','Thyroid lobes and isthmus','Adrenal gland above the kidney','Eyeball, iris and optic nerve','Spiral cochlear canal','Glandular lobules and duct','Long bone with marrow','Skin block and sweat duct','Uterus, uterine tubes and ovaries','Testis and associated duct','Knee joint and patella','Eye, lacrimal gland and drainage duct','Two lobes of the thymus','Bladder, ureters and urethra']
@@ -71,6 +72,7 @@ const cases=[
 ['Ischaemic stroke','A blockage reduces downstream blood supply. The extent of injury also depends on time and alternative blood flow.'],
 ['Haemorrhagic stroke','A ruptured vessel releases blood into surrounding tissue. Bleeding can damage tissue and increase local pressure.']]
 function brainPage(){
+$('nControls').hidden=false
 let orbit=section==='orbit',anatomy=!orbit&&mode===0,three=orbit||anatomy
 $('n3d').hidden=!three||!viewer;$('nStill').hidden=!three||!!viewer;$('nDiagram').hidden=three
 $('nControls').innerHTML=(anatomy?'<span>Drag to rotate</span>'+B('nReset','Reset view'):B('nPlay',play?'Pause':'Play')+'<input type="range" id="nSeek" min="0" max="1000" aria-label="Animation position">'+B('nRate',rate===1?'Slow':'¼ speed'))
@@ -93,7 +95,8 @@ html='<div class="caps">Chemical synapse　 /　 Slow motion</div><h2 id="neuroN
 $('nDiagram').innerHTML=vascular()
 html='<div class="caps">Cerebral circulation</div><h2>'+areas[artery][1]+'</h2>'+row(areas.map(a=>a[0]),artery,'art')+'<p>'+areas[artery][2]+'</p>'+row(['Normal','Ischaemic','Haemorrhagic'],stroke,'stroke')+'<p>'+cases[stroke][1]+'</p><small>Possible findings vary. Suspected stroke needs immediate emergency help.</small>'}
 $('nInfo').innerHTML=html+B('nQuiz','Quiz me · Place labels →')
-$('nQuiz').onclick=()=>anatomyQuiz.start(orbit?route:1,!orbit&&mode===1?3:0)
+visuals.brain(orbit,mode,region,stroke,artery)
+$('nQuiz').onclick=()=>anatomyQuiz.start(orbit?route:mode===1?'synapse':mode===2?'cerebral':1)
 function bind(k,n,fn){for(let i=0;i<n;i++)if($(k+i))$(k+i).onclick=()=>fn(i)}
 bind('side',4,i=>{phase=i/4;play=false;$('nPlay').textContent='Play';dirty=true})
 bind('reg',6,i=>{region=i;brainPage()})
@@ -122,6 +125,7 @@ ${['M190 247Q194 175 169 111T176 44L239 37','M190 247L196 160Q282 157 316 84M253
 <g fill="#ff9486" id="bloodDots">${'<ellipse rx="10" ry="6"/>'.repeat(12)}</g>
 ${stroke===1?'<path d="M228 322Q203 347 232 378H276Q294 350 268 322Z" fill="#e3a659"/>':stroke===2?'<path stroke="#0d1e2e" stroke-width="6" d="M228 380H269"/><ellipse id="leak" cx="250" cy="394" rx="40" ry="15" fill="#be435c"/>':''}</svg>`}
 function progress(){
+visuals.pulse(phase)
 if($('nSeek'))$('nSeek').value=phase*1000
 if(section==='orbit'||mode===0){
 let isOrbit=section==='orbit',r=isOrbit?route:1,j=Math.round(phase*4)%4
@@ -179,7 +183,7 @@ if(Object.hasOwn(abdomen.labs,dest))return abdomen.enter(dest,nav,change,tab)
 if(section==='orbit'){route=+dest.slice(5);orbitTopic=tab;nav.dataset.topic=tab}
 let title=({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',orbit:'Outside tour'})[section]
 nav.innerHTML='<strong>'+title+'</strong><div id="organSteps"></div><div id="subBtns">'+(section==='orbit'?'':B('anatomyDetail','Detailed view'))+B('goIn','Dive inside')+B('goOut',section==='orbit'?'All organs':'Travel around')+'</div>'
-if($('anatomyDetail'))$('anatomyDetail').onclick=()=>anatomyQuiz.start(({brain:1,lung:4,beat:3})[section],0,true)
+if($('anatomyDetail'))$('anatomyDetail').onclick=()=>section==='beat'&&$('aStageArt')?anatomyQuiz.start('chambers',0,true):section==='brain'&&mode?anatomyQuiz.start(mode===1?'synapse':'cerebral',0,true):anatomyQuiz.start(({brain:1,lung:4,beat:3})[section],0,true)
 $('goIn').onclick=enterInside
 $('goOut').onclick=()=>section==='orbit'?routes(true):around(({brain:mode===2?1:2,lung:4,beat:3})[section])
 let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Quiz me'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart','Liver','Kidneys','Digestive tract']})[section]

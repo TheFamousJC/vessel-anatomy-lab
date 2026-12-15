@@ -145,6 +145,7 @@ $('aAbout').onclick=()=>{if(abdominal(screen))return abdomen.notes(screen);if(va
 <a target="_blank" rel="noopener" href="https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-regurgitation">MSD Manual · Mitral regurgitation ↗</a>`)}
 const phase=t=>edges.findLastIndex(n=>n<=t)
 function drawView(){
+visuals.cardiac(view)
 let surface=model&&(screen==='home'||view===0)
 $('showPins').setAttribute('aria-pressed',pinOn)
 $('pinText').hidden=$('aPins').hidden=!surface||screen==='home'||!pinOn
@@ -226,6 +227,7 @@ g.fillStyle='#ffffffcc';g.fillRect(time*w/.8,0,1.6,h)
 }
 function section(v,p,signal){
 let av=p===0||p===4,out=p===2,mr=disease===2&&!av&&p!==3
+visuals.beat(signal,av,out,mr,disease,time)
 let leaflet=(x,y,r,f)=>[-1,1].map(k=>'<path d="M'+(x+k*r)+' '+y+' l'+(-k*r*Math.cos(f))+' '+(r*Math.sin(f))+'"/>').join('')
 $('leaf').innerHTML=leaflet(138,188,44,av?1.1:0)+leaflet(348.5,188,40.5,av?1.1:mr?.61:0)+leaflet(214.5,161,17.5,out?-1.28:0)+leaflet(270,161,18,out?(disease===1?-.59:-1.28):0)
 let flow=av?['M138 147V237','M349 147V237']:out?['M214 215V87','M270 215V87']:[]
@@ -265,6 +267,7 @@ document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stop
 document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
 function navigate(){
  const target=location.hash.slice(1),inside=insidePath(target)
+ if(target.startsWith('map-')&&Object.hasOwn(visuals.maps,target.slice(4))){change('home');visuals.open(target.slice(4));return}
  if(inside){if(screen!=='sub'||selected!==inside[0]||station()!==inside[1])change('sub',inside);return}
  if(target==='study'){desk.hidden=true;screen='sub';return}
  change(abdominal(target)||validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')

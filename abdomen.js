@@ -78,10 +78,11 @@ function enter(k,nav,change,tab=0){
  function render(i){
  let [title,r,s,focus,path,copy]=lab.tabs[i]
  lab.tabs.forEach((_,j)=>$('nt'+j).setAttribute('aria-pressed',i===j))
- const parts=flow?lab.parts:lab.landmarks
- if(!flow&&k==='liver'&&i===1)focus=2
- const art=flow?svg(lab,path,'lab'):'<img src="'+lab.image+'" alt="'+lab.name+' · '+lab.orientation+'">'
- box.innerHTML='<div><div id="abFigure">'+art+parts.map(([x,y,name],j)=>'<button aria-label="'+name+'" style="left:'+x/6+'%;top:'+y/(flow?5.2:6)+'%">'+(j+1)+'</button>').join('')+'</div><div id="abViews"><button id="abReal" aria-pressed="'+!flow+'">Anatomy</button><button id="abFlow" aria-pressed="'+flow+'">'+(path?'Flow view':'Diagram')+'</button><button id="abLabels"></button></div><div id="abKey">'+lab.orientation+' · Patient right on your left<br>'+(flow?'Teaching model · Scale and paths simplified':'AI illustration · Pending clinical review')+'</div></div><div id="abInfo"><div class="caps">'+lab.name+'　 /　 0'+(i+1)+'</div><h2>'+title+'</h2><p>'+copy+'</p><div id="abNames">'+parts.map(([,,name],j)=>'<button>'+(j+1)+'　'+name+'</button>').join('')+'</div><p id="abExplain" aria-live="polite"></p><div class="nb"><button id="nQuiz">Quiz me</button><button id="abStart">Dive · '+journeys[r].rows[s][0]+' →</button></div></div>'
+ const diagram=flow&&!path,parts=diagram?visuals.data.glomerulus[3]:lab.landmarks
+ if(diagram)focus=3
+ if(!diagram&&k==='liver'&&i===1)focus=2
+ const art=flow?visuals.flow(k,i,lab):'<img src="'+lab.image+'" alt="'+lab.name+' · '+lab.orientation+'">'
+ box.innerHTML='<div><div id="abFigure">'+art+parts.map(([x,y,name],j)=>'<button aria-label="'+name+'" style="left:'+x/6+'%;top:'+y/6+'%">'+(j+1)+'</button>').join('')+'</div><div id="abViews"><button id="abReal" aria-pressed="'+!flow+'">Anatomy</button><button id="abFlow" aria-pressed="'+flow+'">'+(path?'Flow view':'Glomerulus')+'</button><button id="abLabels"></button></div><div id="abKey">'+(diagram?'Renal corpuscle · Microscopic view':lab.orientation+' · Patient right on your left')+'<br>'+(flow?'Schematic path · Hidden segments projected · AI illustration':'AI illustration · Pending clinical review')+'</div></div><div id="abInfo"><div class="caps">'+lab.name+'　 /　 0'+(i+1)+'</div><h2>'+title+'</h2><p>'+copy+'</p><div id="abNames">'+parts.map(([,,name],j)=>'<button>'+(j+1)+'　'+name+'</button>').join('')+'</div><p id="abExplain" aria-live="polite"></p><div class="nb"><button id="nQuiz">Quiz me</button><button id="abStart">Dive · '+journeys[r].rows[s][0]+' →</button></div></div>'
  const pins=box.querySelectorAll('#abFigure button'),names=box.querySelectorAll('#abNames button')
  $('abReal').onclick=()=>{flow=false;render(i)}
  $('abFlow').onclick=()=>{flow=true;render(i)}
@@ -97,8 +98,8 @@ function enter(k,nav,change,tab=0){
  pause.onclick=()=>play(fig.animationsPaused());play(!matchMedia('(prefers-reduced-motion: reduce)').matches)}
  $('goIn').onclick=$('abStart').onclick=()=>change('sub',[r,s])
  $('goOut').onclick=()=>change('orbit'+r,null,false,i)
- $('anatomyDetail').onclick=()=>anatomyQuiz.start(r,r===6&&s===0?1:0,true)
- $('nQuiz').onclick=()=>anatomyQuiz.start(r,r===6&&s===0?1:0)
+ $('anatomyDetail').onclick=()=>anatomyQuiz.start(diagram?'glomerulus':r,0,true)
+ $('nQuiz').onclick=()=>anatomyQuiz.start(diagram?'glomerulus':r)
  }
  lab.tabs.forEach((_,i)=>$('nt'+i).onclick=()=>render(i))
  render(tab)

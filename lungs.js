@@ -66,6 +66,7 @@ function renderView(){
  $('lungSlice').innerHTML=view?diagram():model?'':fallback()
  $('respTools').hidden=canvas.hidden;$('respPins').hidden=canvas.hidden
  $('respLegend').innerHTML=view===0?'Patient right is on your left after reset. The red domes below the lungs represent the diaphragm.':view===1?'The outer ring represents airway muscle. The folded inner surface surrounds the lumen.'+(dx===1?' Yellow marks mucus.':''):'<b style="color:#70ffe3">● O₂</b> enters blood　<b style="color:#ffcf72">● CO₂</b> enters air<br>Red cells stay inside the capillary.'+(dx===3?' Gold shading marks fluid.':'')
+ visuals.lung(view,dx)
  label();modes.forEach((_,i)=>$('lv'+i).setAttribute('aria-pressed',view===i))
  conditions.forEach((_,i)=>$('dx'+i).setAttribute('aria-pressed',dx===i))
  $('respTitle').textContent=dx?entries[dx][0]:['Quiet breathing','The airway lumen','Gas exchange'][view]
@@ -119,7 +120,7 @@ if(!panel.open&&!document.hidden){
 last=now;raf=requestAnimationFrame(frame)}
 function playing(b){play=b;$('bPlay').textContent=b?'Pause':'Play';last=-1;refresh()}
 modes.forEach((_,i)=>$('lv'+i).onclick=()=>{
- view=i;if(i&&dx&&i!==(dx===1?1:2))dx=0;renderView()})
+ view=i;renderView()})
 conditions.forEach((_,i)=>$('dx'+i).onclick=()=>{dx=i;if(i)view=i===1?1:2;renderView()})
 $('airClear').onclick=()=>{clear=!clear;$('airClear').setAttribute('aria-pressed',clear)}
 $('airReset').onclick=()=>model.reset()
@@ -129,7 +130,7 @@ $('breathTime').oninput=e=>{t=+e.target.value/1000;playing(false)}
 $('bIn').onclick=()=>{t=2;playing(false)}
 $('bOut').onclick=()=>{t=5;playing(false)}
 $('diveLungs').onclick=()=>change('sub',[4,view===2?journeys[4].rows.length-1:view===1?4:0])
-$('respTest').onclick=()=>anatomyQuiz.start(4,view===2?2:view===1?3:0)
+$('respTest').onclick=()=>anatomyQuiz.start(view===2?'airspaces':view===1?'airway':4)
 function notes(){show('<div class="caps">Medical Media · Lung Lab</div><h2>How to read the model</h2><p>Start with Breathing. The anterior view places the patient’s right lung on your left. Mint particles indicate incoming air, amber indicates outgoing air. The bronchial branches and lobe boundaries are approximate. The diaphragm is shown as two domed regions of a single muscle.</p><p>Airway and Alveoli switch scales. Each comparison isolates one mechanism. Affected and healthy units can coexist. Moving dots illustrate diffusion, not molecular counts or speed. The comparison curves use a shared time scale and arbitrary volume units. They are not spirometry, clinical recordings or severity predictions.</p><p>The airway submarine uses the reference anatomy. The lesson and quiz are educational illustrations pending clinical review.</p><h3>Further reading · NHLBI</h3>'+[['lungs/breathing-benefits','Breathing mechanics'],['lungs/respiratory-system','Airways and gas exchange'],['asthma/causes','Asthma and airway narrowing'],['copd','Emphysema and COPD'],['pneumonia','Pneumonia']].map(([url,n])=>'<a href="https://www.nhlbi.nih.gov/health/'+url+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'<a href="https://www.ncbi.nlm.nih.gov/books/NBK539907/" target="_blank" rel="noopener">NCBI · Ventilation and perfusion ↗</a>')}
 return {notes,enter(){
 active=true;root.hidden=false;last=-1

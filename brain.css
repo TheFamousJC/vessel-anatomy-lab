@@ -77,5 +77,54 @@
 #academy #abViews button{min-height:36px;padding:0 12px;font-size:13px}
 #academy #abFigure button[hidden]{display:none}
 @media(max-width:600px){#academy #abViews button{font-size:12px;padding:0 10px}}
+#mapShelf{margin:28px auto 0;padding-top:24px;border-top:1px solid #ffffff24}
+#mapShelf>div:last-child{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#academy #mapShelf button{display:grid;gap:10px;background:#091a2b;border-radius:18px;min-width:0;padding:12px;font-size:17px;white-space:normal}
+#mapShelf img{height:clamp(145px,26vh,270px);width:100%;object-fit:contain;background:#041320;border-radius:12px}
+#mapShelf small{letter-spacing:1px}
+#academy #mapShelf button:hover{border-color:var(--mint)}
+#content .mapPractical #board{max-width:min(100%,53vh)}
+#content .mapPractical #bank button{flex:1 0 45%;padding:5px;font-size:13px}
+#content #labelling.mapPractical #board .target{height:21px;min-height:0;width:21px;font-size:11px}
+#content .mapPractical .plateGrid{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)}
+.vArt{position:absolute;inset:0;background:#041421;border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.vArt svg{position:absolute;inset:0;height:100%;width:100%}
+.vArt[hidden],.vMenu span[hidden]{display:none}
+.vMenu{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px auto}
+#academy .vMenu button{font-size:13px;padding:0 12px;min-height:34px}
+#academy .vMenu button[aria-pressed=true]{background:var(--mint);color:#071b22}
+.vMenu span{width:100%;text-align:center;color:#c4d8e7;font-size:13px;line-height:1.45}
+.vLung{width:96%;text-align:center}
+.vLung img{width:100%;max-height:36vh;object-fit:contain}
+.vLung>div{display:flex;align-items:center;font-size:clamp(11px,1.1vw,15px)}
+.vLung b{flex:1;padding:7px 0;color:#cad5e0}
+.vLung b.marked{border-radius:8px;color:var(--mint);background:#195052}
+#valveFilling,#valveOut,#valveLeak{fill:none;stroke:#78ffe4;stroke-width:9;stroke-dasharray:16 12}
+#valveLeak{stroke:#ffda63}
+#abFigure:has(svg image){max-width:min(100%,62vh);overflow:hidden;border-radius:20px}
+@media(max-width:790px){
+ #mapShelf>div:last-child{grid-template-columns:repeat(2,1fr)}
+ #academy #mapShelf button{font-size:14px}
+ #content .mapPractical #board{max-width:min(100%,65vh)}
+ #content #labelling.mapPractical #board .target{height:17px;width:17px;font-size:10px}
+ #academy .vMenu button{font-size:12px;padding:0 8px}
+ .vLung img{max-height:24vh}
+}
+.arteryPlate{width:min(100%,310px);margin:12px auto;aspect-ratio:1;overflow:hidden;border-radius:18px}
+.arteryPlate img{width:300%;max-width:none;display:block}
+.specimen summary{cursor:pointer;color:var(--mint);margin:10px 0}
+#content #labelling #plateMenu[hidden]{display:none}
+#content #labelling #board .target{transition:none}
+#content #labelling #board .target.placed{background:#82f4dd;color:#041d24}
+#content #labelling #board .target.lit{background:#ffd78a}
+@media(min-width:791px){
+ #content .mapPractical #board{max-width:min(100%,max(340px,calc(64vh - 145px)))}
+ #content .mapPractical .plateGrid{align-items:start}
+ #content .mapPractical #bank button{font-size:12px;min-height:30px}
+}
+#academy #jumpMaps{color:var(--mint);font-size:14px;min-height:32px;padding:0 12px;margin-left:8px}
+#mapShelf:focus{outline:0}
+
+
 
 

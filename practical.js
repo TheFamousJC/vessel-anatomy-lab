@@ -1,4 +1,4 @@
-const medicalPlates=['plate0.png','plate1.png','plate2.png',...Object.values(abdomen.labs).map(lab=>lab.image)]
+const medicalPlates=['plate0.png','plate1.png','plate2.png',...Object.values(visuals.files),...Object.values(abdomen.labs).map(lab=>lab.image)]
 const anatomyQuiz=(()=>{
 const names=['Brain','Heart','Lung']
 const sets=[
@@ -123,10 +123,12 @@ points=[[209,56,'Bronchial lumen'],[110,97,'Cilia','Coordinated beating moves mu
 }
 return [title,'Teaching section · Relative sizes exaggerated',points,'<svg viewBox="0 0 440 440">'+art+'</svg>',440,440]}
 function plates(n){
+if(Object.hasOwn(visuals.data,n))return visuals.deck(n)
 let organ=n===1||n===2?0:n===4?2:n===0||n===3?1:-1
-if(organ>=0)return sets[organ].map(([title,caption,items])=>[title,caption,items,medicalPlates[organ],600,600]).concat([organ===0?sectional(2):organ===1?chambers():micro(),tissue(organ)])
+if(organ>=0)return sets[organ].map(([title,caption,items])=>[title,caption,items,medicalPlates[organ],600,600]).concat([organ===0?sectional(2):organ===1?chambers():micro(),tissue(organ)]).concat((organ===0?['synapse','cerebral']:organ===1?['chambers','mitral','coronary']:['airway','airspaces']).flatMap(visuals.deck))
 let data=[[journeys[n].name,'External model · Schematic view',extra[n],surfaceImages[n][0],235,185]]
 if([5,6,16].includes(n))data.unshift(sectional(n))
+if(n===5||n===6)data.push(...visuals.deck('glomerulus'))
 if(abdomen.key(n))data.unshift(abdomen.plate(n))
 return data}
 function shuffle(a){let b=a.slice();for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[k],b[j]]=[b[j],b[k]]}return b}
@@ -135,14 +137,14 @@ let deck=plates(route),[name,orientation,parts,img,w,h]=deck[round],picked=-1,pl
 let order=layout||shuffle(parts.map((_,i)=>i)),numbers=parts.map((_,i)=>order.indexOf(i)+1)
 let bank=shuffle(order)
 panel.classList.add('wide','practical')
-show(`<div id="labelling"><div class="caps">Medical Media　 /　 ${inspect?'Anatomy atlas':'Label practical'}</div>
-<h2>${name}</h2><div id="plateMenu">${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
+show(`<div id="labelling" class="${visuals.maps[route]?'mapPractical':''}"><div class="caps">Medical Media　 /　 ${inspect?'Anatomy atlas':'Label practical'}</div>
+<h2>${name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
 <div class="plateGrid"><div><div id="board" style="aspect-ratio:${w}/${h}">${img.startsWith('<')?img:'<img src="'+img+'" alt="'+name+'" draggable="false">'}
 ${parts.map(([x,y],i)=>'<button class="target" data-spot="'+i+'" aria-label="Target '+numbers[i]+'" style="left:'+100*x/w+'%;top:'+100*y/h+'%">'+numbers[i]+'</button>').join('')}</div>
 <div class="plateCaption">${orientation} · ${medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
 <div class="tray"><div id="meter"></div><progress max="${parts.length}" value="0"></progress><p id="feedback" aria-live="polite"></p><div id="bank">${(inspect?order:bank).map(i=>'<button draggable="'+!inspect+'" data-word="'+i+'"><span>'+(inspect?numbers[i]:'＋')+'</span>'+parts[i][2]+'</button>').join('')}</div>
 <div id="qActions"><button id="magnify">Magnify</button><button id="qRetry">Restart</button><button id="qReveal">${inspect?'Quiz me':'Show labels'}</button><button id="qNext" hidden>Next plate →</button></div></div></div>
-<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
+<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
 const spot=i=>content.querySelector('[data-spot="'+i+'"]'),word=i=>content.querySelector('[data-word="'+i+'"]'),say=s=>$('feedback').textContent=s
 function update(){
 $('meter').textContent=inspect?parts.length+' labelled structures':placed.size+' / '+parts.length+' placed　·　'+errors+' retries'

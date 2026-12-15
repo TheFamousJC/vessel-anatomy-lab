@@ -63,7 +63,8 @@ function segment(list,value,method){return '<div class="segments">'+list.map((n,
 function explore(){
 let demand=exercise?82:42,supply=[[42,82],[42,56],[26,30]][stage][+exercise]
 return `<div class="hgrid"><div class="specimen">${segment(names,stage,'setStage')}
-<div class="plate">${plate()}</div>
+<div class="arteryPlate"><img src="${visuals.files.coronary}" alt="Healthy artery, plaque and thrombus" style="transform:translateX(-${stage*100/3}%)"></div>
+<details ${focus!==[0,4,6][stage]?'open':''}><summary>View labelled layers</summary><div class="plate">${plate()}</div></details>
 <div class="chips">${parts.slice(0,[4,6,7][stage]).map(([n],i)=>btn(n,'part('+i+')','','aria-pressed="'+(i===focus)+'"')).join('')}</div>
 <p class="definition" aria-live="polite"><b>${parts[focus][0]}</b> · ${parts[focus][1]}</p></div>
 <div class="htext"><div class="caps">LAD · Transverse section</div><h2>${concept[stage][0]}</h2><p>${concept[stage][1]}</p>
