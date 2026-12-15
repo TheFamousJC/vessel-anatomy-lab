@@ -31,7 +31,7 @@ const cut=`<svg viewBox="0 0 490 420" id="cut" role="img" aria-label="Schematic 
 <text id="nodes" x="77" y="95" fill="#ffdd94" font-size="13">SA<tspan x="164" y="164">AV</tspan></text>
 </svg>`
 desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">Medical <b>Media</b></a>
-<div>${button('aHome','Home')}${button('aAbout','Sources')}</div></div>
+<div>${button('aBack','← Back')}${button('aHome','Home')}${button('aAbout','Sources')}</div></div>
 <div id="aGrid">
 <div id="heroText"><div class="caps">Vessel　 /　 Anatomy Lab</div><h1>The beating<br> heart<span>.</span></h1><p>Follow a single heartbeat from the first electrical signal to the closing of the valves.</p>
 ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot"></div></div>
@@ -67,23 +67,48 @@ pins.forEach((_,i)=>$('pinA'+i).onclick=()=>selectPin(i))
 selectPin(5)
 $('showPins').onclick=()=>{pinOn=!pinOn;drawView()}
 let lastStop=''
+homeNav.insertAdjacentHTML('beforebegin',button('subBack','← Back'))
+$('close').insertAdjacentHTML('afterend',button('panelBack','← Back'))
+let trail=Array.isArray(history.state?.trail)?history.state.trail:[],lesson=''
+function record(entry){
+ trail.push(entry)
+ if(trail.length>60)trail.shift()
+}
+function previous(){
+ const entry=trail.pop()
+ if(entry)return change(entry.dest,entry.stop,true,entry.tab)
+ const n=screen==='sub'?selected:validOrbit(screen)?+screen.slice(5):-1
+ change(lesson?'beat':n===1||n===2?'brain':n===4?'lung':n===0||n===3?'beat':'home',null,true)
+}
+$('aBack').onclick=$('subBack').onclick=previous
+$('panelBack').onclick=()=>lesson?previous():panel.close()
 function insidePath(path){
  const m=/^sub\/(\d{1,2})\/(\d{1,2})$/.exec(path)
  if(m&&journeys[+m[1]]?.rows?.[+m[2]])return [+m[1],+m[2]]
 }
 function address(dest){
  if(location.hash==='#study'||location.hash==='#'+dest)return
- try{history.replaceState(null,'','#'+dest)}catch{location.replace('#'+dest)}
+ try{history.replaceState({trail},'','#'+dest)}catch{location.replace('#'+dest)}
 }
 window.rememberStation=()=>{
  if(screen!=='sub')return
  let key=selected+'-'+station()
- if(lastStop!==key){lastStop=key;remember([selected,station()]);address('sub/'+selected+'/'+station())}
+ if(lastStop!==key){
+ if(lastStop&&+lastStop.split('-')[0]!==selected)record({dest:'sub',stop:lastStop.split('-').map(Number)})
+ lesson=''
+ lastStop=key;remember([selected,station()]);address('sub/'+selected+'/'+station())}
 }
 const lungs=createLungLab(desk,change),school=createSchool(desk,change,read)
 const validOrbit=d=>/^orbit\d{1,2}$/.test(d)&&+d.slice(5)<journeys.length
 $('goLung').onclick=()=>change('lung')
-function change(dest,restore){
+function change(dest,restore,back=false,tab=0){
+if(screen&&!back){
+ if(screen==='sub'&&!lesson){
+  if(dest!=='sub'||!restore||restore[0]!==selected||restore[1]!==station())record({dest:screen,stop:[selected,station()]})
+ }else if(!lesson&&screen!==dest)record({dest:screen,tab:screen==='brain'?[0,1,2].find(i=>$('nt'+i)?.getAttribute('aria-pressed')==='true'):0})
+}
+lesson=dest==='heart'||dest==='review'?dest:''
+$('aBack').disabled=dest==='home'&&!trail.length
 school.stop();lungs.leave()
 cancelAnimationFrame(raf);resume=false;panel.close();run(false);screen=dest
 if(dest!=='beat')setSound(false)
@@ -99,7 +124,7 @@ else if(dest==='sub'){let saved=read();if(Array.isArray(saved)&&journeys[saved[0
 screen='sub';return}
 desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
 if(validOrbit(dest)||dest==='home')return
-if(dest==='brain'){remember(dest);return}
+if(dest==='brain'){if(tab)$('nt'+tab).click();remember(dest);return}
 if(dest==='lung'){remember(dest);lungs.enter();return}
 remember(dest);playing=!reduced
 prev=0;oldPhase=-1;drawView();raf=requestAnimationFrame(frame)
