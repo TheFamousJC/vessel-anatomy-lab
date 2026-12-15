@@ -57,7 +57,7 @@ const glossary=[
 const terms=(i)=>[...new Set([stops[i][2],...(selected?glossary[selected][i]:keys[i]).split(' · ')])]
 function section(i){
 let labels=terms(i),c=active.accent
-return '<h3>Route landmarks</h3><div class="sectionMap">'+stops.map((s,k)=>'<button class="'+(k===i?'selected':'')+'" onclick="go('+k+');$(\'notes\').click()"><b>'+fmt(k+1)+'</b>'+s[0]+'</button>').join('')+'</div>'}
+return '<h3>Route landmarks</h3><div class="sectionMap">'+stops.map((s,k)=>'<button class="'+(k===i?'selected':'')+'" onclick="go('+k+');quiz()"><b>'+fmt(k+1)+'</b>'+s[0]+'</button>').join('')+'</div>'}
 function labelsList(i){return '<div class="key">'+terms(i).map((s,k)=>'<span><b>'+fmt(k+1)+'</b> '+s+'</span>').join('')+'</div>'}
 const sectionTypes={
 villi:['Intestinal lumen','Villus epithelium','Lamina propria','Crypt','Muscularis mucosae'],
@@ -153,8 +153,8 @@ function choose(n,i,play=false){
 resume=false;panel.close();installRoute(n);go(i);run(play)}
 function refreshLabels(i){
 $('flowTag').textContent=active.medium==='Blood'?'Blood plasma':selected===6&&i>=6?'Urine':active.medium;$('pathTag').textContent=[17,23].includes(selected)?'Viewing path':selected===4?'Airway axis':'Route ahead'
-$('extra').innerHTML='<div class="caps">Structure key</div>'+labelsList(i)+'<small>Open study notes ↗</small>'
-$('extra').onclick=()=>$('notes').click()
+$('extra').innerHTML='<div class="caps">Structure key</div>'+labelsList(i)
+$('extra').onclick=null
 $('extra').hidden=level!==2
 $('labels').hidden=level===0||$('mode').hidden
 $('tags').textContent=['Labels · Off','Labels · Pins','Labels · Full'][level]
@@ -175,9 +175,10 @@ anatomyLinks.forEach((list,right)=>list.forEach(([n,i,x,y,label],j)=>{
 let a=135+x*1.6,b=7+y*1.6,z=19+461*j/(list.length-1),c=right?431:127,t=right?440:118,k=right?422:136
 svg+='<g role="button" tabindex="0" onclick="choose('+n+','+i+')" onkeydown="if(event.key===\'Enter\')this.dispatchEvent(new MouseEvent(\'click\'))"><path d="M'+a+' '+b+' L'+k+' '+z+'H'+c+'" fill="none" stroke="#8bacb8" opacity=".66" stroke-width=".9"/><circle cx="'+a+'" cy="'+b+'" r="3.2" fill="'+journeys[n].accent+'"/><rect x="'+(right?432:0)+'" y="'+(z-12)+'" width="126" height="24" rx="6"/><text x="'+t+'" y="'+(z+4)+'" text-anchor="'+(right?'start':'end')+'">'+label+'</text></g>'}))
 show('<div class="caps">Anterior · patient facing you</div><h2>Body landmarks</h2><p>Choose a label to pause at that station. Pins show approximate regions. Alternative reproductive pathways share this schematic outline.</p><div class="planWrap">'+svg+'</svg></div><button onclick="indexView()">Browse all routes →</button>')}
-function specialPlate(i){
+function specialPlate(i,raw=false,selectedRoute=window.selected){
+let track=raw?selectedRoute:selected
 let name,art='',marks=[],hint
-if((selected===5||selected===6)&&i<=5){
+if((track===5||track===6)&&i<=5){
 name='Nephron · two distinct pathways'
 art=`<path fill="#352838" d="M8 124H392V222H8Z"/><path stroke="#876171" stroke-dasharray="3 5" d="M8 124H392"/>
 <path stroke="#fbd182" stroke-width="7" fill="none" d="M75 61A31 31 0 1 0 126 37M118 82Q147 106 156 71 Q168 40 181 72 Q193 104 162 106L162 188Q162 221 187 197V109Q183 92 146 64Q127 38 163 30Q197 26 206 53H247M247 34V212"/>
@@ -185,7 +186,7 @@ art=`<path fill="#352838" d="M8 124H392V222H8Z"/><path stroke="#876171" stroke-d
 <path d="M247 217l-7-10h14z" fill="#fbd182"/><path d="M43 44l10 6-10 6zM44 18l-10 6 10 6z" fill="white"/>`
 marks=[[37,24,12,9,'Efferent'],[32,50,12,84,'Afferent'],[99,57,10,103,'Glomerulus'],[103,89,10,116,'Capsular space'],[164,77,265,88,'Proximal tubule'],[180,33,265,20,'Distal tubule'],[247,64,265,51,'Collecting duct'],[162,150,10,153,'Descending limb'],[187,181,265,184,'Ascending limb'],[176,202,10,212,'Loop of Henle']]
 hint='Red traces blood. Gold traces filtrate. The dashed line separates cortex above from medulla below. Peritubular vessels are omitted.'
-}else if(selected===2){
+}else if(track===2){
 name='CSF · ventricular system'
 art=`<path d="M23 108Q-2 39 86 16Q192 -6 222 68Q236 138 153 134L128 151 131 220H99L98 131Q39 144 23 108Z" fill="#4a4569" stroke="#918abc"/><path d="M152 116Q218 89 225 142Q201 183 146 151Z" fill="#915578"/>
 <path d="M54 61Q134 8 166 78Q172 99 139 88L140 68Q129 42 86 58L57 84Z" fill="#6fcddd"/>
@@ -193,13 +194,14 @@ art=`<path d="M23 108Q-2 39 86 16Q192 -6 222 68Q236 138 153 134L128 151 131 220H
 <ellipse cx="105" cy="86" rx="12" ry="15" fill="#79dddc"/><path d="M132 114L155 139 132 148Z M130 154L166 164 139 181Z" fill="#7fd6e9"/>`
 marks=[[73,59,247,19,'Lateral ventricle'],[100,65,247,46,'Foramen of Monro'],[105,87,247,73,'Third ventricle'],[125,109,247,100,'Aqueduct'],[143,132,247,127,'Fourth ventricle'],[196,144,247,154,'Cerebellum'],[147,165,247,181,'Cisterna magna'],[142,204,247,209,'Spinal CSF']]
 hint='Simplified sagittal projection. The two lateral ventricles overlap in this view. The spinal CSF path is outside the cord.'
-}else if(selected===16){
+}else if(track===16){
 name='Eye · anterior segment'
 art=`<path d="M189 25Q74 23 29 109Q75 202 189 201" fill="#154657" stroke="#9bd2e5" stroke-width="8"/><ellipse cx="176" cy="112" rx="36" ry="72" fill="#9baea6"/><path d="M149 32L124 83M149 194L124 140" stroke="#c18757" stroke-width="12"/><path d="M171 32L147 53 160 55 177 41M171 192L147 171 161 168 177 184" fill="#d59b98"/><circle cx="127" cy="38" r="7" fill="#76ffe4"/>
 <path d="M145 60Q138 89 132 103Q76 118 90 79L117 47" fill="none" stroke="#74fede" stroke-width="3"/><path d="M118 44L108 50 118 55Z" fill="#74fede"/>`
 marks=[[168,38,233,21,'Ciliary processes'],[146,73,233,66,'Posterior chamber'],[127,82,233,89,'Iris'],[174,108,233,112,'Lens'],[123,111,233,137,'Pupil'],[80,130,233,165,'Anterior chamber'],[59,151,233,195,'Cornea'],[127,38,10,12,'Schlemm’s canal']]
 hint='Aqueous moves from behind the iris through the pupil towards the angle. The anterior surface is on the left.'
 }else return ''
+if(raw)return {name,art,marks,width:track===2?240:track===16?223:276}
 for(let [x,y,u,v,label] of marks){
 let right=u>210
 art+='<path d="M'+x+' '+y+' L'+(right?u-5:u+4)+' '+v+'" stroke="#e4faff" opacity=".72" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#fff"/><text x="'+u+'" y="'+(v+4)+'" fill="white" stroke="#061522" stroke-width="3" paint-order="stroke" font-size="11.5">'+label+'</text>'}

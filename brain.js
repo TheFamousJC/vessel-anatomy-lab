@@ -7,7 +7,7 @@ const organNames=['Heart','Brain','Brain','Heart','Lung','Kidney','Kidney','Dige
 const groups={brain:[1,2],beat:[0,3],lung:[4]}
 const cards=[['brain',1,'Brain','Regions, nerve signals and stroke'],['lung',4,'Lung','Breathing, gas exchange and disease'],['beat',3,'Heart','Cardiac cycle, valves and coronary flow']]
 const B=(id,s)=>'<button id="'+id+'">'+s+'</button>'
-home.innerHTML='<div class="caps">3Sci Medical　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+surfaceImages[n][0]+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
+home.innerHTML='<div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+medicalPlates[n===1?0:n===3?1:2]+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
 cards.forEach(([k])=>$('open'+k).onclick=()=>change(k))
 $('allSub').onclick=()=>routes(true)
 const info=['Heart chambers and great vessels','Cerebral hemispheres, cerebellum and brainstem','Ventricular system shown in the context of the brain','Coronary vessels on the heart surface','Trachea, main bronchi and diaphragm','Renal hilum, vessels and ureter','Kidney overview · Nephron and bladder in the inside route','Stomach, small bowel and colon','Liver and gallbladder','Gallbladder beneath the liver','Pancreas and main duct','Spleen and hilar vessel','Lymph nodes and collecting vessels','Pituitary lobes and stalk','Thyroid lobes and isthmus','Adrenal gland above the kidney','Eyeball, iris and optic nerve','Spiral cochlear canal','Glandular lobules and duct','Long bone with marrow','Skin block and sweat duct','Uterus, uterine tubes and ovaries','Testis and associated duct','Knee joint and patella','Eye, lacrimal gland and drainage duct','Two lobes of the thymus','Bladder, ureters and urethra']
@@ -75,8 +75,8 @@ html='<div class="caps">Chemical synapse　 /　 Slow motion</div><h2 id="neuroN
 }else{
 $('nDiagram').innerHTML=vascular()
 html='<div class="caps">Cerebral circulation</div><h2>'+areas[artery][1]+'</h2>'+row(areas.map(a=>a[0]),artery,'art')+'<p>'+areas[artery][2]+'</p>'+row(['Normal','Ischaemic','Haemorrhagic'],stroke,'stroke')+'<p>'+cases[stroke][1]+'</p><small>Possible findings vary. Suspected stroke needs immediate emergency help.</small>'}
-$('nInfo').innerHTML=html+(orbit?'':B('nQuiz','Check your knowledge →'))
-if(!orbit)$('nQuiz').onclick=ask
+$('nInfo').innerHTML=html+B('nQuiz','Quiz me · Place labels →')
+$('nQuiz').onclick=()=>anatomyQuiz.start(orbit?route:1,!orbit&&mode===1?3:0)
 function bind(k,n,fn){for(let i=0;i<n;i++)if($(k+i))$(k+i).onclick=()=>fn(i)}
 bind('side',4,i=>{phase=i/4;play=false;$('nPlay').textContent='Play';dirty=true})
 bind('reg',6,i=>{region=i;brainPage()})
@@ -139,19 +139,6 @@ if(!panel.open&&!document.hidden&&(dirty||play)){
  if(play)phase=(phase+Math.min(100,now-(last||now))*rate/(section==='orbit'?26000:mode===1?9500:4700))%1
  progress();dirty=false}
 last=now;frameId=requestAnimationFrame(frame)}
-const questions=[
-['Which lobe contains primary motor cortex?',['Frontal','Occipital','Temporal'],0,'The precentral gyrus is in the frontal lobe.'],
-['Which structure helps coordinate skilled movements?',['Occipital cortex','Cerebellum','Optic nerve'],1,'Cerebellar circuits help refine movement timing and accuracy.'],
-['Which event triggers vesicle fusion at a typical chemical synapse?',['Sodium leaves the terminal','Glucose binds a receptor','Calcium enters the terminal'],2,'Incoming calcium promotes release of neurotransmitter.'],
-['Which cortical territory often includes the lateral face and arm motor areas?',['PCA','MCA','ACA'],1,'The middle cerebral artery supplies much of the lateral cortex. Individual territories vary.'],
-['What happens in a haemorrhagic stroke?',['A vessel ruptures','A synapse releases GABA','A clot obstructs a vessel without bleeding'],0,'Blood escapes from a vessel. Symptoms alone cannot reliably identify the stroke type.']]
-let q=0,picks=[]
-function ask(){
- if(q===questions.length){show('<h2>'+questions.filter((x,i)=>x[2]===picks[i]).length+' / 5 correct</h2>'+questions.map(([title,,k,why],i)=>'<details><summary>'+(picks[i]===k?'✓ ':'↻ ')+title+'</summary><p>'+why+'</p></details>').join('')+B('nRetry','Try again'));$('nRetry').onclick=()=>{q=0;picks=[];ask()};return}
- let [title,options,k,why]=questions[q],a=picks[q]
- show('<div class="caps">Brain Lab · '+(q+1)+' of 5</div><h2>'+title+'</h2>'+options.map((s,i)=>'<button id="nq'+i+'" '+(a===undefined?'':'disabled class="'+(i===k?'selected':a===i?'missed':'')+'"')+'>'+s+'</button>').join('')+(a===undefined?'':'<h3>'+(a===k?'Correct':'Review the highlighted answer')+'</h3><p>'+why+'</p>'+B('nNext',q===4?'Review results':'Next question →')))
- if(a===undefined)options.forEach((_,i)=>$('nq'+i).onclick=()=>{picks[q]=i;ask()})
- else $('nNext').onclick=()=>{q++;ask()}}
 const canvas=$('n3d')
 canvas.onpointerdown=e=>{grab=[e.clientX,e.clientY,yaw,tilt,phase];canvas.setPointerCapture(e.pointerId)}
 canvas.onlostpointercapture=()=>grab=null
@@ -173,15 +160,16 @@ return}
 nav.hidden=false
 if(section==='orbit')route=+dest.slice(5)
 let title=({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',orbit:'Outside tour'})[section]
-nav.innerHTML='<strong>'+title+'</strong><div id="organSteps"></div><div id="subBtns">'+B('goIn','Dive inside')+B('goOut',section==='orbit'?'All organs':'Travel around')+'</div>'
+nav.innerHTML='<strong>'+title+'</strong><div id="organSteps"></div><div id="subBtns">'+(section==='orbit'?'':B('anatomyDetail','Detailed view'))+B('goIn','Dive inside')+B('goOut',section==='orbit'?'All organs':'Travel around')+'</div>'
+if($('anatomyDetail'))$('anatomyDetail').onclick=()=>anatomyQuiz.start(({brain:1,lung:4,beat:3})[section],0,true)
 $('goIn').onclick=()=>section==='orbit'?change('sub',[route,0]):routes()
 $('goOut').onclick=()=>section==='orbit'?routes(true):around(({brain:1,lung:4,beat:3})[section])
-let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Review'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart']})[section]
+let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Quiz me'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart']})[section]
 $('organSteps').innerHTML=tabs.map((s,i)=>B('nt'+i,s)).join('')
 tabs.forEach((_,i)=>$('nt'+i).onclick=()=>{
 if(section==='brain')select(i)
 if(section==='lung')$('dx'+(i+1)).click()
-if(section==='beat'){change(i===2?'review':'heart');if(i===1)heart.page(1)}
+if(section==='beat'){if(i===2)return anatomyQuiz.start(3);change('heart');if(i===1)heart.page(1)}
 if(section==='orbit')around([1,4,3][i])})
 if(!['orbit','brain'].includes(section))return
 lab.hidden=false
@@ -190,7 +178,7 @@ last=0;active=true;rate=1
 if(section==='orbit'){wide=false;phase=0;play=!reduced;brainPage()}else select(0)
 frameId=requestAnimationFrame(frame)}
 function notes(){
-show('<div class="caps">3Sci Medical · Study guide</div><h2>Exploring the models</h2><p>Dive inside follows a selected anatomical pathway. Travel around uses a virtual chase camera for one full turn. The vessels, chambers and tissues are simplified. The external views show isolated examples, sometimes a representative structure from a longer pathway. There is no physical connection across tissue barriers. With graphics acceleration disabled, the exterior tour uses four still angles.</p><p>In Brain Lab, drag the brain and select a region. Cortical folds, boundaries and vascular paths are schematic. The synapse is enlarged and slowed. Stroke examples illustrate mechanisms and cannot diagnose a person. This material awaits clinical review.</p><h3>Reading</h3>'+[
+show('<div class="caps">Medical Media · Study guide</div><h2>Exploring the models</h2><p>Dive inside follows a selected anatomical pathway. Travel around uses a virtual chase camera for one full turn. The vessels, chambers and tissues are simplified. The external views show isolated examples, sometimes a representative structure from a longer pathway. There is no physical connection across tissue barriers. With graphics acceleration disabled, the exterior tour uses four still angles.</p><p>In Brain Lab, drag the brain and select a region. Cortical folds, boundaries and vascular paths are schematic. The synapse is enlarged and slowed. Stroke examples illustrate mechanisms and cannot diagnose a person. This material awaits clinical review.</p><h3>Reading</h3>'+[
 ['NINDS · Brain basics','https://www.ninds.nih.gov/health-information/public-education/brain-basics'],
 ['Cerebral cortex','https://www.ncbi.nlm.nih.gov/books/NBK537247/'],
 ['Chemical synapses','https://www.ncbi.nlm.nih.gov/books/NBK11009/'],

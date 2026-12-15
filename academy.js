@@ -30,8 +30,8 @@ const cut=`<svg viewBox="0 0 490 420" id="cut" role="img" aria-label="Schematic 
 <g id="wire" fill="none" stroke-width="3.5" stroke-linecap="round"><g><path d="M100 100Q125 50 233 103T375 103M100 100Q110 155 191 160"/><circle cx="100" cy="100" r="7"/></g><circle cx="191" cy="160" r="7"/><path d="M191 160Q240 177 241 214L232 315M241 214L278 333"/><path d="M232 315Q130 269 117 220M218 306L207 265M278 333Q307 384 370 222M335 310L349 259"/></g>
 <text id="nodes" x="77" y="95" fill="#ffdd94" font-size="13">SA<tspan x="164" y="164">AV</tspan></text>
 </svg>`
-desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">3Sci <b>Medical</b></a>
-<div>${button('aHome','⌂ Home')}${button('aAbout','Model notes')}</div></div>
+desk.innerHTML=`<div id="innerAcademy"><div class="aNav"><a class="medLink" href="https://www.3sci.com" target="_blank" rel="noopener"><img src="${document.querySelector('.clinic img').src}" alt="">Medical <b>Media</b></a>
+<div>${button('aHome','⌂ Home')}${button('aAbout','Sources')}</div></div>
 <div id="aGrid">
 <div id="heroText"><div class="caps">Vessel　 /　 Anatomy Lab</div><h1>The beating<br> heart<span>.</span></h1><p>Follow a single heartbeat from the first electrical signal to the closing of the valves.</p>
 ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot"></div></div>
@@ -51,8 +51,8 @@ ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot">
 <button id="goLung"><b>Lung Lab</b><span>Breathing · Gas exchange · Disease</span><em>↗</em></button>
 <button id="goSub"><b>Submarine explorer</b><span>27 routes · 160 stations</span><em>↗</em></button>
 <button id="goCase"><b>Coronary Heart Lab</b><span>Compare plaque and clot · Patient case</span><em>↗</em></button>
-<button id="goReview"><b>Review your answers</b><span id="aScore">Coronary case · Six questions</span><em>↗</em></button></div></div>`
-document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="3Sci Medical home" title="Home">⌂</button>'
+<button id="goReview"><b>Label the heart</b><span id="aScore">Anatomy labelling</span><em>↗</em></button></div></div>`
+document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">⌂</button>'
 const homeNav=$('backAcademy'),stage=$('heartCanvas'),cutBox=$('cutBox')
 let model,screen='',playing=true,slow=true,view=0,disease=0,time=.265,prev=0,raf=0,ctx,sound=false,oldPhase=-1
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -81,7 +81,7 @@ for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=
 if(location.hash!=='#study')try{history.replaceState(null,'','#'+dest)}catch{}
 if(!visible){
 lastStop=''
-if(dest==='heart'||dest==='review'){heart.page(dest==='heart'?0:2);remember(dest)}
+if(dest==='heart'||dest==='review'){dest==='review'?anatomyQuiz.start(3):heart.page(0);remember(dest)}
 else if(restore)choose(...restore)
 screen='sub';return}
 desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
@@ -96,7 +96,7 @@ $('goSub').onclick=()=>change('sub')
 $('goCase').onclick=()=>change('heart')
 $('goReview').onclick=()=>change('review')
 homeNav.onclick=$('aHome').onclick=()=>change('home')
-$('aAbout').onclick=()=>{if(screen==='brain'||screen==='home'||validOrbit(screen))return school.notes();if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">3Sci Medical · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
+$('aAbout').onclick=()=>{if(screen==='brain'||screen==='home'||validOrbit(screen))return school.notes();if(screen==='lung')return lungs.notes();stopTones();show(`<div class="caps">Medical Media · Teaching model</div><h2>Read the cardiac cycle</h2><p>One example beat lasts 800 ms at 75 beats per minute. Pause, scrub the ECG or select a phase. A quarter speed stretches the intervals between sounds. Use Valves for flow and Conduction for the electrical sequence.</p>
 <h3>What is simplified?</h3><p>The 3D surface is a procedural illustration, not a patient scan. Coronary branches and vessel positions are approximate. The section rearranges the outflow tracts and omits inflow vessels. RA and LA are the right and left atria. RV and LV are the ventricles. Cyan arrows indicate flow. Gold marks conduction.</p><p>ECG shape, pressures, timing and sounds are teaching examples. Right and left valve events are grouped. The two disorders isolate selected valve, flow, pressure and murmur changes. The rhythm and external model are held constant. Murmurs are synthesised, not clinical recordings. No diagnosis or severity grading is possible. Pending clinical review.</p><h3>Further reading</h3>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK459327/">NCBI · Cardiac cycle ↗</a>
 <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK549803/">NCBI · ECG and conduction ↗</a>

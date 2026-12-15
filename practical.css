@@ -1,0 +1,41 @@
+#panel.practical{width:min(1100px,97vw);max-height:96dvh;padding:24px}
+#labelling h2{margin:8px 0 12px;font-size:25px}
+#labelling .plateGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(275px,1fr);gap:20px}
+#board{position:relative;background:#071724;border-radius:15px;margin:auto;max-width:min(100%,67vh);isolation:isolate}
+#board img,#board svg{width:100%;height:100%;border-radius:inherit;display:block;user-select:none}
+#content #labelling button{width:auto;min-height:34px;font-size:13px;border-radius:9px;padding:7px 11px;margin:0}
+#content #board .target{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);border:1.5px solid #fff;background:#0b2236ed;color:white;box-shadow:0 1px 7px #08051799;width:28px;min-height:0;height:28px;padding:0;font-weight:bold;font-size:12px;border-radius:50%;cursor:crosshair}
+#content #board .target.placed,#content #labelling button[aria-pressed=true]{color:#041d24;background:var(--mint);border-color:var(--mint)}
+#content #board .target:is(:hover,.dragover,.lit){background:#ffd78a;color:#152136;outline:2px solid white;outline-offset:2px;z-index:3}
+#content #board .target.wrong{background:#c62842}
+#plateMenu,#qActions,#bank{display:flex;gap:6px;flex-wrap:wrap}
+#plateMenu{margin-bottom:14px}
+#content #bank button{width:100%;font-size:14px;gap:9px;padding:6px 10px;cursor:grab;text-align:left;justify-content:flex-start}
+#bank span{border:1px solid #7fabc577;display:grid;place-items:center;min-width:23px;height:23px;border-radius:50%;font-size:12px}
+#content #bank button.placed{cursor:pointer;color:var(--mint);border-color:#73ead76b}
+#content #bank button.placed[aria-pressed=true]{color:#091525}
+#content #qActions{margin-top:13px}
+#meter{font-size:13px;font-weight:bold}
+.tray progress{width:100%;height:8px;accent-color:var(--mint)}
+#content #feedback{font-size:14px;min-height:42px;color:#e2ecf9;margin:5px 0 10px}
+.plateCaption,#content .plateCaption a{display:inline-block;color:#acc6d4;font-size:12px;margin:9px 0 0;line-height:1.4}
+#content .plateCaption a{color:var(--mint)}
+#content #labelling button:focus-visible{outline:3px solid #ffda91;outline-offset:2px}
+#extra{cursor:default}
+#quiz{background:var(--mint);color:#092432}
+#academy .oCard img{border-radius:15px;object-fit:contain;background:#051421}
+#academy .oCard{padding-top:20px}
+#academy .oCard b{margin-top:12px}
+#academy .medLink{white-space:nowrap}
+@media(max-width:780px){#panel.practical{padding:13px;max-height:98dvh}#labelling .plateGrid{display:block}#labelling h2{font-size:19px}#board{max-width:min(100%,43vh)}#labelling .caps{font-size:9px;letter-spacing:1px}#content #labelling button{font-size:11px;min-height:30px;padding:5px 7px}#plateMenu{gap:4px;margin-bottom:8px}#content #board .target{height:21px;width:21px;font-size:11px}#content #bank button{width:auto;flex:1 0 46%;font-size:11px;gap:4px;padding:4px 6px}#bank span{min-width:18px;height:18px}#content #feedback{font-size:12px;margin:0 0 6px;min-height:32px}#meter{margin-top:6px}.plateCaption{font-size:10px}#academy .oCard{padding:9px 14px}#academy .oCard b{margin-top:0}}
+@media(max-width:400px){#academy .medLink{font-size:14px}#academy .medLink img{display:block;width:28px}#academy .aNav button{padding:0 6px;font-size:11px}.brand{gap:3px}.brand .clinic img{display:block;width:29px}#route svg{display:none}}
+@media(max-width:352px){#content #board .target{width:18px;height:18px;font-size:10px}.brand{font-size:14px}#backAcademy{width:20px}.brand .clinic{padding-left:3px}}
+#content #labelling #board .target{justify-content:center;text-align:center;line-height:1}
+#content #labelling #board .target.placed{border-color:#041d24}
+#labelling .plateCaption{line-height:1.45}
+@media(max-width:570px){#organBar{justify-content:center}#subBtns{justify-content:center}#organBar strong{width:100%;text-align:center}#content #labelling #plateMenu button{flex:1 0 45%;justify-content:center}}
+#labelling #board .detailLens{position:absolute;z-index:6;pointer-events:none;width:36%;aspect-ratio:1;background-repeat:no-repeat;box-shadow:0 3px 24px #0009;border:2px solid #8dfce4;border-radius:50%;background-color:#051421}
+#content #labelling #board .target{place-content:center}
+@media(max-width:390px){#content #labelling #board .target{width:18px;height:18px}#board{max-width:min(100%,46vh)}}
+
+

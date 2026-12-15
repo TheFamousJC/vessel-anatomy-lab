@@ -74,31 +74,7 @@ ${$('mode').hidden?'<p>3D fly-through unavailable in still mode. Compare the sec
 ${btn('Take the patient case','page(1)')}
 <small>Illustrative proportions and pulse. Bars compare one scenario, without clinical units. Vessel appearance alone cannot predict flow.</small></div></div>`
 }
-const qs=[
-['Symptoms','Sam, 58, describes a month of predictable central chest pressure when climbing a hill. It fades within a few minutes of stopping.','Which pattern best fits this history?',['Predictable exertional angina','Pain only on deep inspiration','New, persistent pain at rest'],0,['Effort triggers symptoms and rest relieves them. This supports an anginal pattern but cannot confirm a diagnosis.','Inspiration is not the trigger described. Look for the relationship to cardiac work.','Persistent symptoms at rest would change the urgency. Sam reports relief on stopping.']],
-['Localisation','Stress imaging suggests reversible ischaemia in the anterior left ventricular wall and anterior septum.','Which artery typically supplies both regions?',['Right coronary artery','Left anterior descending artery','Left circumflex artery'],1,['The right coronary artery more often supplies the inferior wall in right dominance.','The LAD gives diagonal branches to the anterior wall and septal branches to the anterior septum. Territories vary.','The circumflex more typically supplies the lateral left ventricle.']],
-['Flow reserve','Imaging shows a fixed LAD narrowing. Resting perfusion is preserved.','Why might perfusion become inadequate uphill?',['Resting perfusion excludes a flow problem','A faster pulse prolongs diastole','Flow cannot rise enough to match demand'],2,['Resting perfusion tells us little about the ability to increase flow.','Increasing heart rate shortens diastole, reducing filling time for the left ventricular coronary circulation.','Arterioles may already be partially dilated at rest, limiting further increases in flow.']],
-['Cardiac cycle','Sam asks why a faster heartbeat can reduce the time available for muscle perfusion.','When does most left ventricular coronary blood flow occur?',['During diastole','During peak systolic contraction','Equally throughout the cycle'],0,['Relaxation relieves compression of intramyocardial vessels.','Contracting muscle compresses intramyocardial vessels during systole.','Flow varies across the cardiac cycle with changing compression and pressure.']],
-['Histology','In a teaching section of the LAD you see a lipid-rich core under a fibrous cap.','Which layer contains the primary lesion?',['Adventitia','Intima','Media'],1,['The adventitia is the outer connective tissue layer.','Atherosclerotic plaque forms in the intima beneath the endothelial surface.','Smooth muscle cells can migrate from the media into the intima and contribute to the cap.']],
-['Acute change','In an alternative scenario Sam develops persistent pressure at rest with sweating. Emergency assessment is underway. Imaging shows a disrupted cap with a new intraluminal mass.','Which mechanism explains the abrupt reduction in flow?',['Gradual enlargement of the outer wall','Dilation of downstream arterioles','Platelet activation and fibrin formation'],2,['Gradual remodelling does not explain the sudden appearance of a mass in the lumen.','Arteriolar dilation usually supports flow and cannot account for the mass.','Exposure of thrombogenic material promotes clot formation. Symptoms alone cannot establish myocardial infarction.']]]
-let queue=qs.map((_,i)=>i),step=0,pick=null
-function patient(){
-const done=step===queue.length
-if(done)return summary()
-const i=queue[step],[topic,context,q,options,correct,why]=qs[i]
-return `<div class="hcase"><div class="caps">Fictional case · ${step+1} of ${queue.length}</div><progress max="${queue.length}" value="${step+(pick!==null)}"></progress><h2>${topic}</h2><p>${context}</p><h3>${q}</h3>
-${options.map((o,j)=>btn('ABC'[j]+'　'+o,'answer('+j+')',pick===null?'':j===correct?'good':pick===j?'bad':'',pick!==null?'disabled':'')).join('')}
-${pick===null?'':`<div aria-live="polite" class="feedback"><b>${pick===correct?'Correct':'Reconsider · '+options[correct]}</b><p>${why[pick]} ${pick===correct?'':why[correct]}</p></div>`+btn(step===queue.length-1?'View results':'Next question  →','next()','primary')}</div>`
-}
-function summary(){
-let missed=Object.keys(records).map(Number).filter(i=>qs[i]&&records[i]!==qs[i][4])
-let completed=qs.filter((_,i)=>Number.isInteger(records[i])).length
-return `<div class="hcase"><div class="caps">Latest answers · ${completed} of 6 attempted</div><h2>${completed-missed.length} / 6 correct</h2>
-${qs.map(([topic,,,,c,why],i)=>`<details><summary>${records[i]===undefined?'○':records[i]===c?'✓':'↻'}　${topic}</summary><p>${records[i]===undefined?'Try the case to unlock the explanation.':why[c]}</p></details>`).join('')}
-<p>${saved?'Progress stays in this browser.':'Progress is available for this session.'}</p>
-${missed.length?btn('Practise missed questions · '+missed.length,'retry(true)','primary'):''}
-${btn('Start full case','retry(false)')}${btn('Trace the full coronary route','route()')}</div>`
-}
+function patient(){return '<div class="hcase"><div class="caps">Fictional patient · Coronary anatomy</div><h2>Chest pressure on exertion</h2><p>Sam, 58, experiences central chest pressure uphill that settles after stopping. Imaging in this example shows narrowing of the left anterior descending artery.</p><p>Locate the artery on the anterior surface of the heart. Follow its course in the groove separating the ventricles, then identify the vein that runs alongside it.</p>'+btn('Label the vessels →','page(2)','primary')+'</div>'}
 function reading(){return `<div class="hcase"><h2>What this model shows</h2><p>Compare three possible sections of the left anterior descending artery. The cutaway and the 3D camera show the same narrowing. The intact cap and the clot are tinted for visibility. The surface view does not expose the lipid core.</p>
 <p>The lesion is eccentric. Its size, blood cell motion, pulse and oxygen bars are schematic. Exercise changes the teaching diagram only. These views cannot determine a stenosis grade, predict symptoms or diagnose infarction.</p>
 <h3>Further reading</h3>${[
@@ -112,11 +88,11 @@ function reading(){return `<div class="hcase"><h2>What this model shows</h2><p>C
 function open(){
 let y=panel.open?panel.scrollTop:0,prev=document.activeElement?.getAttribute('onclick')
 panel.classList.add('wide')
-show('<div id="hl"><div class="caps">Heart lab　 /　 Coronary circulation</div>'+segment(['Compare','Case','Review','Sources'],tab,'page')+[explore,patient,summary,reading][tab]()+'</div>')
+show('<div id="hl"><div class="caps">Heart lab　 /　 Coronary circulation</div>'+segment(['Compare','Case','Quiz me','Sources'],tab,'page')+[explore,patient,patient,reading][tab]()+'</div>')
 panel.scrollTop=y
 if(prev)Array.from(content.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===prev&&!b.disabled)?.focus({preventScroll:true})
 }
-function page(n){tab=n;panel.scrollTop=0;open()}
+function page(n){if(n===2)return anatomyQuiz.start(3,1);tab=n;panel.scrollTop=0;open()}
 document.getElementById('content').addEventListener('click',e=>{
 const t=e.target.closest('#hl [data-part]')
 if(t){focus=Number(t.dataset.part);open()}
@@ -126,7 +102,5 @@ document.getElementById('cardio').onclick=()=>page(0)
 return {open,page,fly,compare(n){stage=n;focus=[0,4,6][n];fly()},finish,rewind,leave,shape,loss,get stage(){return stage},get flight(){return flight},
 setStage(n){stage=n;focus=[0,4,6][n];if(flight){leave();resume=false;draw()}open()},
 part(i){focus=i;open()},stress(i){exercise=!!i;open()},
-answer(j){if(pick!==null)return;pick=j;records[queue[step]]=j;try{localStorage.setItem(key,JSON.stringify(records))}catch{saved=false}open();$('hl').querySelector('.primary')?.scrollIntoView({block:'nearest'})},
-retry(errors){queue=qs.map((_,i)=>i).filter(i=>!errors||records[i]!==qs[i][4]&&records[i]!==undefined);step=0;pick=null;page(1)},
-next(){step++;pick=null;page(1)},route(){choose(3,0,true)}}
+route(){choose(3,0,true)}}
 })()

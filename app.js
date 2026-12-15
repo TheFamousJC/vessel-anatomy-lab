@@ -19,7 +19,7 @@ $('oxygen').textContent=gas?(i===6?'O₂ uptake':'O₂ delivery'):(i>=7&&i<15?'O
 $('oxygen').style.setProperty('--dot',gas?'#7ff4df':i>=7&&i<15?'#ff8b77':'#8fcfff')
 $('zoom').textContent=gas?'Microscopic cutaway':'Illustrative scale'
 if(selected){$('area').textContent=active.system;$('oxygen').textContent=selected===6&&i>=6?'Urine':active.medium;$('oxygen').style.setProperty('--dot',active.accent);$('zoom').textContent='Schematic'}
-$('up').textContent=selected&&i===stops.length-1?'End of route':stops[(i+1)%stops.length][0];$('quiz').textContent=answers[i]===undefined?'Quiz me':'Review'
+$('up').textContent=selected&&i===stops.length-1?'End of route':stops[(i+1)%stops.length][0];$('quiz').textContent='Quiz me'
 Array.from($('dots').children).forEach((d,j)=>d.className=j===i?'past now':j<i?'past':'')
 }
 let point=points[i].map((n,j)=>n+(points[i+1][j]-n)*f)
@@ -75,20 +75,12 @@ function show(html){
 if(!panel.open){resume=!paused;run(false);panel.showModal()}
 content.innerHTML=html;panel.scrollTop=0}
 $('close').onclick=()=>panel.close()
-panel.onclose=()=>{panel.classList.remove('wide');if(resume)run(true);resume=false}
+panel.onclose=()=>{panel.classList.remove('wide','practical');if(resume)run(true);resume=false}
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 const refs=ids=>ids.map(n=>'<a target="_blank" rel="noopener noreferrer" href="'+sources[n][1]+'">'+sources[n][0]+' ↗</a>').join('')
 installRoute(0)
 $('map').style.cursor='pointer'
-$('notes').onclick=()=>{
-let i=station(),s=stops[i]
-show('<div class="caps">Station '+fmt(i+1)+' · '+s[1]+'</div><h2>'+s[0]+'</h2><h3>What to look for</h3><p>'+s[3]+'</p>'+(selected?slice(i):diagram(i))+'<h3>Structure key</h3>'+labelsList(i)+'<h3>Structure and function</h3><p>'+s[4]+'</p>'+(!selected&&[6,15].includes(i)?'<p>In the cutaway, cyan dots represent O₂ and cream dots represent CO₂. Red cells stay inside the vessel.</p>':'')+'<h3>Route position</h3><p>'+(selected&&!i?'Start':stops[(i+stops.length-1)%stops.length][0])+' → <b>'+s[0]+'</b> → '+(selected&&i===stops.length-1?'Finish':stops[(i+1)%stops.length][0])+'</p><button onclick="$(\'quiz\').click()">Test yourself →</button><h3>Reading</h3>'+refs(s[10].split(','))+'<button onclick="$(\'about\').click()">Scale and model limitations</button>')}
-function quiz(){
-let i=station(),s=stops[i],a=answers[i],score=Object.values(answers).filter(n=>n===0).length
-let order=[[1,0,2],[2,1,0],[0,2,1],[2,0,1],[0,1,2],[1,2,0]][(i*5+Math.floor(i/4))%6]
-show('<div class="caps">Checkpoint '+fmt(i+1)+' / '+stops.length+'</div><h2>'+(selected&&a===undefined?'Identify the structure':s[0])+'</h2><p>'+s[5]+'</p>'+order.map(n=>'<button '+(a===undefined?'onclick="answer('+n+')"':'disabled class="'+(n===0?'selected':n===a?'missed':'')+'"')+'>'+s[n+6]+'</button>').join('')+(a!==undefined?'<h3>'+(a===0?'Correct':'Review the highlighted answer')+'</h3><p>'+s[9]+'</p><button onclick="nextQuiz()">Next checkpoint →</button>':'')+'<p>'+score+' correct · '+Object.keys(answers).length+' attempted</p><button onclick="$(\'notes\').click()">Review study notes</button>'+(Object.keys(answers).length===stops.length?'<button onclick="answers={};current=-1;draw();quiz()">Start a new attempt</button>':''))}
-function nextQuiz(){go(station()+1);quiz()}
-function answer(n){answers[station()]=n;current=-1;draw();quiz()}
+function quiz(){anatomyQuiz.start(selected,selected===2?2:selected===3?1:selected===4&&station()>=5?2:selected===4&&station()===2?3:0)}
 $('quiz').onclick=quiz
 $('about').onclick=()=>show('<div class="caps">Vessel · Anatomy lab</div><h2>About the model</h2><p>Explore independent paths through adult anatomy. Routes opens the atlas. Select the body map for labelled organ shortcuts. The route name opens the current list of stops. Each new route repositions the probe. The camera can represent air, food or fluid, depending on the pathway. It cannot cross an intact organ barrier. In 3D, drag to look around and double-click or select a view to face forward. Without graphics acceleration, still views advance by station. Space plays or pauses. Arrow keys move one station.</p><h3>Reading the visuals</h3><p>The body map is an anterior schematic. R and L refer to the patient. The pinpoint indicates an approximate region. The structure key names related landmarks, including those beyond the visible wall. Tissue colours, textures and openings are symbolic. In the circulation overview blue marks lower oxygen content. Real venous blood is dark red. The submarine, lights and transparent viewing conditions are fictional.</p><h3>Scale and timing</h3><p>Vessels and heart chambers share an exaggerated, curved visual corridor. Branches, flow paths, wall thickness, cell density and relative dimensions are simplified. The tracked red cell is magnified for comparison. In real capillaries red cells can deform and pass in single file. A submarine cannot physically travel this route.</p><p>The animation compresses multiple cardiac cycles. Valves are shown partially open on approach, with stylised movement for passage. Flow speeds, pressures and oxygen changes are qualitative. The colour transitions are illustrative. Microscopic cutaways reveal structures outside the lumen.</p><h3>Educational use</h3><p>This is an introductory study aid, not a clinical simulation or a substitute for a dissection atlas. The model has not undergone independent clinical review.</p><h3>References</h3>'+refs(sources.map((s,i)=>i))+'<p>Rendered with Three.js · MIT licence.</p>')
 onkeydown=e=>{if(document.getElementById("academy")?.hidden===false||panel.open||e.target.matches('input')||e.code==='Space'&&e.target.matches('button:focus-visible,a'))return
