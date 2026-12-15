@@ -1,4 +1,4 @@
-const medicalPlates=['plate0.png','plate1.png','plate2.png']
+const medicalPlates=['plate0.png','plate1.png','plate2.png',...Object.values(abdomen.labs).map(lab=>lab.image)]
 const anatomyQuiz=(()=>{
 const names=['Brain','Heart','Lung']
 const sets=[

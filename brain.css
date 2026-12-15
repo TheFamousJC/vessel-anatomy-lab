@@ -71,4 +71,11 @@
 #abExplain b{color:var(--mint)}
 @media(max-width:850px){#abLab{display:block}#abFigure{max-width:460px}#abInfo{margin-top:14px}}
 @media(max-width:500px){#academy #abFigure button{width:21px;height:21px;font-size:10px}#academy #abNames button{font-size:12px;padding:5px}#abInfo h2{font-size:25px}#abInfo p{font-size:14px}}
+#abFigure:has(img){max-width:min(100%,62vh);border-radius:22px;background:#051421}
+#abFigure img{width:100%;aspect-ratio:1;display:block;border-radius:inherit}
+#abViews{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+#academy #abViews button{min-height:36px;padding:0 12px;font-size:13px}
+#academy #abFigure button[hidden]{display:none}
+@media(max-width:600px){#academy #abViews button{font-size:12px;padding:0 10px}}
+
 

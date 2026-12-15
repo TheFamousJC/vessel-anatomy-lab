@@ -51,26 +51,48 @@ const labs={
 }
 const key=n=>({5:'kidneys',6:'kidneys',7:'digestive',8:'liver',9:'liver'})[n]
 const svg=(lab,path='',id='quiz')=>('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">'+defs+lab.art+(path?'<circle r="10" fill="#92ffe8" stroke="#0c2837" stroke-width="3"><animateMotion path="'+path+'" dur="5s" repeatCount="indefinite"/></circle>':'')+'</svg>').replace(/id="|url\(#/g,m=>m+id)
-for(const lab of Object.values(labs))lab.image='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(lab))
+// Landmarks on the square illustrations use independent positions from the flow diagrams.
+function illustrate(k,file,positions,more){
+ const lab=labs[k]
+ lab.image=file
+ lab.landmarks=positions.map(([x,y],i)=>[x,y,...lab.parts[i].slice(2)]).concat(more)
+}
+illustrate('liver','plate3.png',[[151,190],[474,174],[364,64],[390,199],[306,409],[347,318],[143,421],[298,338],[284,473]],[
+ [240,373,'Cystic duct','Connects the gallbladder to the common hepatic duct.']])
+labs.liver.landmarks[3]=[390,199,'Falciform ligament','A peritoneal fold marking the boundary between the right and left anatomical lobes on the anterior surface.']
+labs.liver.refs.push(['NCBI · Falciform ligament','https://www.ncbi.nlm.nih.gov/books/NBK539858/'],['Cleveland Clinic · Bile ducts','https://my.clevelandclinic.org/health/body/24523-bile-duct'])
+illustrate('kidneys','plate4.png',[[104,193],[317,72],[355,162],[303,187],[528,106],[510,174],[439,181],[385,337],[289,515]],[
+ [266,97,'Inferior vena cava','Receives the renal veins and carries blood towards the heart.'],
+ [206,315,'Right ureter','Carries urine from the right renal pelvis towards the bladder.']])
+illustrate('digestive','plate5.png',[[337,31],[407,95],[219,149],[330,346],[124,440],[116,293],[295,226],[472,300],[394,473],[287,549]],[
+ [171,495,'Appendix','A narrow blind-ended structure attached to the caecum.']])
 function references(lab){return lab.refs.map(([n,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+n+' ↗</a>').join(' · ')}
-function plate(n){let lab=labs[key(n)];return [lab.name,lab.orientation+' · Patient right on your left',lab.parts,svg(lab),600,520]}
+function plate(n){let lab=labs[key(n)];return [lab.name,lab.orientation+' · Patient right on your left',lab.landmarks,lab.image,600,600]}
 const box=document.createElement('section')
 box.id='abLab';box.hidden=true
 function enter(k,nav,change,tab=0){
  const lab=labs[k]
  nav.after(box);box.hidden=false
  nav.innerHTML='<strong>'+lab.name+' Lab</strong><div id="organSteps">'+lab.tabs.map(([label],i)=>'<button id="nt'+i+'">'+label+'</button>').join('')+'</div><div id="subBtns"><button id="anatomyDetail">Detailed view</button><button id="goIn">Dive inside</button><button id="goOut">Travel around</button></div>'
+ let flow=false,labels=true
  function render(i){
  let [title,r,s,focus,path,copy]=lab.tabs[i]
  lab.tabs.forEach((_,j)=>$('nt'+j).setAttribute('aria-pressed',i===j))
- box.innerHTML='<div><div id="abFigure">'+svg(lab,path,'lab')+lab.parts.map(([x,y,name],j)=>'<button aria-label="'+name+'" style="left:'+x/6+'%;top:'+y/5.2+'%">'+(j+1)+'</button>').join('')+'</div><div id="abKey">'+lab.orientation+' · Patient right on your left<br>Illustrative anatomy · Scale and paths simplified</div></div><div id="abInfo"><div class="caps">'+lab.name+'　 /　 0'+(i+1)+'</div><h2>'+title+'</h2><p>'+copy+'</p><div id="abNames">'+lab.parts.map(([,,name],j)=>'<button>'+(j+1)+'　'+name+'</button>').join('')+'</div><p id="abExplain" aria-live="polite"></p><div class="nb"><button id="nQuiz">Quiz me</button><button id="abStart">Dive · '+journeys[r].rows[s][0]+' →</button></div></div>'
+ const parts=flow?lab.parts:lab.landmarks
+ if(!flow&&k==='liver'&&i===1)focus=2
+ const art=flow?svg(lab,path,'lab'):'<img src="'+lab.image+'" alt="'+lab.name+' · '+lab.orientation+'">'
+ box.innerHTML='<div><div id="abFigure">'+art+parts.map(([x,y,name],j)=>'<button aria-label="'+name+'" style="left:'+x/6+'%;top:'+y/(flow?5.2:6)+'%">'+(j+1)+'</button>').join('')+'</div><div id="abViews"><button id="abReal" aria-pressed="'+!flow+'">Anatomy</button><button id="abFlow" aria-pressed="'+flow+'">'+(path?'Flow view':'Diagram')+'</button><button id="abLabels"></button></div><div id="abKey">'+lab.orientation+' · Patient right on your left<br>'+(flow?'Teaching model · Scale and paths simplified':'AI illustration · Pending clinical review')+'</div></div><div id="abInfo"><div class="caps">'+lab.name+'　 /　 0'+(i+1)+'</div><h2>'+title+'</h2><p>'+copy+'</p><div id="abNames">'+parts.map(([,,name],j)=>'<button>'+(j+1)+'　'+name+'</button>').join('')+'</div><p id="abExplain" aria-live="polite"></p><div class="nb"><button id="nQuiz">Quiz me</button><button id="abStart">Dive · '+journeys[r].rows[s][0]+' →</button></div></div>'
  const pins=box.querySelectorAll('#abFigure button'),names=box.querySelectorAll('#abNames button')
- function select(j){lab.parts.forEach((_,a)=>[pins[a],names[a]].forEach(el=>el.setAttribute('aria-pressed',j===a)))
- $('abExplain').innerHTML='<b>'+lab.parts[j][2]+'</b> · '+lab.parts[j][3]}
+ $('abReal').onclick=()=>{flow=false;render(i)}
+ $('abFlow').onclick=()=>{flow=true;render(i)}
+ function visibility(){pins.forEach(el=>el.hidden=!labels);$('abLabels').textContent=labels?'Hide labels':'Show labels'}
+ $('abLabels').onclick=()=>{labels=!labels;visibility()};visibility()
+ function select(j){parts.forEach((_,a)=>[pins[a],names[a]].forEach(el=>el.setAttribute('aria-pressed',j===a)))
+ $('abExplain').innerHTML='<b>'+parts[j][2]+'</b> · '+parts[j][3]}
  pins.forEach((el,j)=>el.onclick=names[j].onclick=()=>select(j));select(focus)
  const fig=box.querySelector('svg')
- if(path){
- const pause=document.createElement('button');pause.id='abPause';$('abKey').before(pause)
+ if(flow&&path){
+ const pause=document.createElement('button');pause.id='abPause';$('abViews').append(pause)
  const play=on=>{if(on)fig.unpauseAnimations();else fig.pauseAnimations();pause.textContent=on?'Pause flow':'Play flow'}
  pause.onclick=()=>play(fig.animationsPaused());play(!matchMedia('(prefers-reduced-motion: reduce)').matches)}
  $('goIn').onclick=$('abStart').onclick=()=>change('sub',[r,s])
@@ -81,6 +103,6 @@ function enter(k,nav,change,tab=0){
  lab.tabs.forEach((_,i)=>$('nt'+i).onclick=()=>render(i))
  render(tab)
 }
-function notes(k){let lab=labs[k];show('<div class="caps">Medical Media · Sources</div><h2>'+lab.name+'</h2><p>These schematic views simplify scale, depth and branching. The moving marker shows direction, not physiological speed. Each dive starts at a representative station. Pending clinical review.</p>'+references(lab))}
+function notes(k){let lab=labs[k];show('<div class="caps">Medical Media · Sources</div><h2>'+lab.name+'</h2><p>AI illustrations and teaching diagrams simplify scale, depth and branching. The moving marker shows direction, not physiological speed. Each dive starts at a representative station. Pending clinical review.</p>'+references(lab))}
 return {labs,key,plate,enter,notes,references,leave(){box.hidden=true;box.replaceChildren()}}
 })()
