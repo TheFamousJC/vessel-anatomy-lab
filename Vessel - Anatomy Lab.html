@@ -1854,10 +1854,21 @@ let brain=selected===1||selected===2,lung=selected===4
 $('cardio').hidden=selected>4
 $('cardio').querySelector('svg').style.display=brain||lung?'none':''
 $('cardio').lastChild.textContent=brain?'Brain Lab':lung?'Lung Lab':'Heart Lab'
-$('cardio').onclick=()=>brain||lung?change(brain?'brain':'lung'):heart.page(0)}
+$('cardio').onclick=()=>brain||lung?change(brain?'brain':'lung'):change('beat')}
 window.updateOrganShortcut()
 $('subAround').onclick=()=>around(selected)
 $('subAll').onclick=()=>routes(true)
+function diveStart(n){return [n,({0:1,1:1,4:3})[n]??0]}
+function enterInside(){
+ if(section==='orbit')return change('sub',diveStart(route))
+ if(section==='brain')return change('sub',diveStart(mode===2?1:2))
+ if(section==='lung'){
+ const i=['lv0','lv1','lv2'].findIndex(id=>$(id)?.getAttribute('aria-pressed')==='true')
+ return change('sub',[4,i===2?journeys[4].rows.length-1:i===1?4:3])
+ }
+ if(section==='beat')return change('sub',diveStart(0))
+ routes(true)
+}
 function around(n){route=n;change('orbit'+n)}
 function routes(all=false){
 const list=all?journeys.map((_,i)=>i):groups[section]||[route]
@@ -1917,7 +1928,7 @@ bind('stepN',4,i=>{phase=(i+.52)/4;play=false;$('nPlay').textContent='Play';dirt
 bind('art',3,i=>{artery=i;brainPage()})
 bind('stroke',3,i=>{stroke=i;brainPage()})
 if($('wideView'))$('wideView').onclick=()=>{wide=!wide;dirty=true;$('wideView').textContent=wide?'Follow submarine':'Watch full orbit'}
-if(orbit){$('switchIn').onclick=()=>change('sub',[route,0]);$('chooseAny').onclick=()=>routes(true)}
+if(orbit){$('switchIn').onclick=enterInside;$('chooseAny').onclick=()=>routes(true)}
 dirty=true;signal=-1
 }
 function synapse(){return `<svg viewBox="0 0 500 410" role="img" aria-label="Animated chemical synapse with presynaptic terminal above and receptors beneath">
@@ -1995,8 +2006,8 @@ if(section==='orbit')route=+dest.slice(5)
 let title=({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',orbit:'Outside tour'})[section]
 nav.innerHTML='<strong>'+title+'</strong><div id="organSteps"></div><div id="subBtns">'+(section==='orbit'?'':B('anatomyDetail','Detailed view'))+B('goIn','Dive inside')+B('goOut',section==='orbit'?'All organs':'Travel around')+'</div>'
 if($('anatomyDetail'))$('anatomyDetail').onclick=()=>anatomyQuiz.start(({brain:1,lung:4,beat:3})[section],0,true)
-$('goIn').onclick=()=>section==='orbit'?change('sub',[route,0]):routes()
-$('goOut').onclick=()=>section==='orbit'?routes(true):around(({brain:1,lung:4,beat:3})[section])
+$('goIn').onclick=enterInside
+$('goOut').onclick=()=>section==='orbit'?routes(true):around(({brain:mode===2?1:2,lung:4,beat:3})[section])
 let tabs=({brain:['Regions','Nerve signals','Blood flow & stroke'],beat:['Coronary disease','Patient case','Quiz me'],lung:['Asthma','Emphysema','Pneumonia'],orbit:['Brain','Lung','Heart']})[section]
 $('organSteps').innerHTML=tabs.map((s,i)=>B('nt'+i,s)).join('')
 tabs.forEach((_,i)=>$('nt'+i).onclick=()=>{
@@ -2287,7 +2298,19 @@ pins.forEach((_,i)=>$('pinA'+i).onclick=()=>selectPin(i))
 selectPin(5)
 $('showPins').onclick=()=>{pinOn=!pinOn;drawView()}
 let lastStop=''
-window.rememberStation=()=>{if(screen==='sub'&&lastStop!==selected+'-'+station()){lastStop=selected+'-'+station();remember([selected,station()])}}
+function insidePath(path){
+ const m=/^sub\/(\d{1,2})\/(\d{1,2})$/.exec(path)
+ if(m&&journeys[+m[1]]?.rows?.[+m[2]])return [+m[1],+m[2]]
+}
+function address(dest){
+ if(location.hash==='#study'||location.hash==='#'+dest)return
+ try{history.replaceState(null,'','#'+dest)}catch{location.replace('#'+dest)}
+}
+window.rememberStation=()=>{
+ if(screen!=='sub')return
+ let key=selected+'-'+station()
+ if(lastStop!==key){lastStop=key;remember([selected,station()]);address('sub/'+selected+'/'+station())}
+}
 const lungs=createLungLab(desk,change),school=createSchool(desk,change,read)
 const validOrbit=d=>/^orbit\d{1,2}$/.test(d)&&+d.slice(5)<journeys.length
 $('goLung').onclick=()=>change('lung')
@@ -2298,11 +2321,12 @@ if(dest!=='beat')setSound(false)
 let visible=validOrbit(dest)||dest==='brain'||dest==='home'||dest==='beat'||dest==='lung'
 desk.hidden=!visible
 for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=='SCRIPT')el.inert=visible
-if(location.hash!=='#study')try{history.replaceState(null,'','#'+dest)}catch{}
+if(dest!=='sub')address(dest)
 if(!visible){
 lastStop=''
 if(dest==='heart'||dest==='review'){dest==='review'?anatomyQuiz.start(3):heart.page(0);remember(dest)}
 else if(restore)choose(...restore)
+else if(dest==='sub'){let saved=read();if(Array.isArray(saved)&&journeys[saved[0]]?.rows?.[saved[1]])choose(...saved);else $('subAll').click()}
 screen='sub';return}
 desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
 if(validOrbit(dest)||dest==='home')return
@@ -2443,10 +2467,14 @@ $('pressures').innerHTML=pressure(time).map((n,i)=>'<span style="color:'+colorsP
 if(!desk.hidden)raf=requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stopTones()})
 document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
-window.addEventListener('hashchange',()=>{let target=location.hash.slice(1);if(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target))change(target)})
-const path=location.hash.slice(1)
-if(path==='heart'||path==='study'||path==='sub'){desk.hidden=true;screen='sub'}
-else change(validOrbit(path)||['brain','lung','beat','review'].includes(path)?path:'home')
+function navigate(){
+ const target=location.hash.slice(1),inside=insidePath(target)
+ if(inside){if(screen!=='sub'||selected!==inside[0]||station()!==inside[1])change('sub',inside);return}
+ if(target==='study'){desk.hidden=true;screen='sub';return}
+ change(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')
+}
+window.addEventListener('hashchange',navigate)
+navigate()
 })()
 
 </script></body><!-- Three.js

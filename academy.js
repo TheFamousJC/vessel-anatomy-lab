@@ -67,7 +67,19 @@ pins.forEach((_,i)=>$('pinA'+i).onclick=()=>selectPin(i))
 selectPin(5)
 $('showPins').onclick=()=>{pinOn=!pinOn;drawView()}
 let lastStop=''
-window.rememberStation=()=>{if(screen==='sub'&&lastStop!==selected+'-'+station()){lastStop=selected+'-'+station();remember([selected,station()])}}
+function insidePath(path){
+ const m=/^sub\/(\d{1,2})\/(\d{1,2})$/.exec(path)
+ if(m&&journeys[+m[1]]?.rows?.[+m[2]])return [+m[1],+m[2]]
+}
+function address(dest){
+ if(location.hash==='#study'||location.hash==='#'+dest)return
+ try{history.replaceState(null,'','#'+dest)}catch{location.replace('#'+dest)}
+}
+window.rememberStation=()=>{
+ if(screen!=='sub')return
+ let key=selected+'-'+station()
+ if(lastStop!==key){lastStop=key;remember([selected,station()]);address('sub/'+selected+'/'+station())}
+}
 const lungs=createLungLab(desk,change),school=createSchool(desk,change,read)
 const validOrbit=d=>/^orbit\d{1,2}$/.test(d)&&+d.slice(5)<journeys.length
 $('goLung').onclick=()=>change('lung')
@@ -78,11 +90,12 @@ if(dest!=='beat')setSound(false)
 let visible=validOrbit(dest)||dest==='brain'||dest==='home'||dest==='beat'||dest==='lung'
 desk.hidden=!visible
 for(let el of document.body.children)if(![desk,panel].includes(el)&&el.tagName!=='SCRIPT')el.inert=visible
-if(location.hash!=='#study')try{history.replaceState(null,'','#'+dest)}catch{}
+if(dest!=='sub')address(dest)
 if(!visible){
 lastStop=''
 if(dest==='heart'||dest==='review'){dest==='review'?anatomyQuiz.start(3):heart.page(0);remember(dest)}
 else if(restore)choose(...restore)
+else if(dest==='sub'){let saved=read();if(Array.isArray(saved)&&journeys[saved[0]]?.rows?.[saved[1]])choose(...saved);else $('subAll').click()}
 screen='sub';return}
 desk.dataset.screen=dest;desk.scrollTop=0;school.enter(dest)
 if(validOrbit(dest)||dest==='home')return
@@ -223,8 +236,12 @@ $('pressures').innerHTML=pressure(time).map((n,i)=>'<span style="color:'+colorsP
 if(!desk.hidden)raf=requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stopTones()})
 document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
-window.addEventListener('hashchange',()=>{let target=location.hash.slice(1);if(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target))change(target)})
-const path=location.hash.slice(1)
-if(path==='heart'||path==='study'||path==='sub'){desk.hidden=true;screen='sub'}
-else change(validOrbit(path)||['brain','lung','beat','review'].includes(path)?path:'home')
+function navigate(){
+ const target=location.hash.slice(1),inside=insidePath(target)
+ if(inside){if(screen!=='sub'||selected!==inside[0]||station()!==inside[1])change('sub',inside);return}
+ if(target==='study'){desk.hidden=true;screen='sub';return}
+ change(validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')
+}
+window.addEventListener('hashchange',navigate)
+navigate()
 })()
