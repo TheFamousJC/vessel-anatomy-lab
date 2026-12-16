@@ -52,7 +52,7 @@ function open(k,round=0){
  if(!Object.hasOwn(maps,k))return
  history.replaceState(history.state,'','#map-'+k)
  anatomyQuiz.start(k,round,true)
- panel.addEventListener('close',()=>{if(location.hash==='#map-'+k||(k==='muscles'&&location.hash==='#map-muscles-rear'))history.replaceState(history.state,'','#home')},{once:true})
+ panel.addEventListener('close',()=>{if(location.hash==='#map-'+k||(k==='muscles'&&location.hash==='#map-muscles-rear'))history.replaceState(history.state,'','#maps')},{once:true})
 }
 
 // Keep the original animated models available under each illustration.

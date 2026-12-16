@@ -123,6 +123,7 @@ points=[[209,56,'Bronchial lumen'],[110,97,'Cilia','Coordinated beating moves mu
 }
 return [title,'Teaching section · Relative sizes exaggerated',points,'<svg viewBox="0 0 440 440">'+art+'</svg>',440,440]}
 function plates(n){
+if(/^scan[0-3]$/.test(n))return studies.scanQuiz(+n.slice(-1))
 if(Object.hasOwn(visuals.data,n))return visuals.deck(n)
 let organ=n===1||n===2?0:n===4?2:n===0||n===3?1:-1
 if(organ>=0)return sets[organ].map(([title,caption,items])=>[title,caption,items,medicalPlates[organ],600,600]).concat([organ===0?sectional(2):organ===1?chambers():micro(),tissue(organ)]).concat((organ===0?['synapse','cerebral']:organ===1?['chambers','mitral','coronary']:['airway','airspaces']).flatMap(visuals.deck))
@@ -134,6 +135,7 @@ return data}
 function shuffle(a){let b=a.slice();for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[k],b[j]]=[b[j],b[k]]}return b}
 function start(route,round=0,inspect=false,layout){
 if(route==='muscles')history.replaceState(history.state,'',round?'#map-muscles-rear':'#map-muscles')
+const scan=/^scan[0-3]$/.test(route)
 let deck=plates(route),[name,orientation,parts,img,w,h]=deck[round],picked=-1,placed=new Set(),errors=0,missed=new Set()
 let order=layout||shuffle(parts.map((_,i)=>i)),numbers=parts.map((_,i)=>order.indexOf(i)+1)
 let bank=shuffle(order)
@@ -142,10 +144,10 @@ show(`<div id="labelling" class="${visuals.maps[route]?'mapPractical':''}"><div 
 <h2>${route==='muscles'?'Muscles · '+name:name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
 <div class="plateGrid"><div><div id="board" style="aspect-ratio:${w}/${h}">${img.startsWith('<')?img:'<img src="'+img+'" alt="'+name+'" draggable="false">'}
 ${parts.map(([x,y],i)=>'<button class="target" data-spot="'+i+'" aria-label="Target '+numbers[i]+'" style="left:'+100*x/w+'%;top:'+100*y/h+'%">'+numbers[i]+'</button>').join('')}</div>
-<div class="plateCaption">${orientation} · ${medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
+<div class="plateCaption">${orientation} · ${scan?'Teaching scan':medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
 <div class="tray"><div id="meter"></div><progress max="${parts.length}" value="0"></progress><p id="feedback" aria-live="polite"></p><div id="bank">${(inspect?order:bank).map(i=>'<button draggable="'+!inspect+'" data-word="'+i+'"><span>'+(inspect?numbers[i]:'＋')+'</span>'+parts[i][2]+'</button>').join('')}</div>
 <div id="qActions"><button id="magnify">Magnify</button><button id="qRetry">Restart</button><button id="qReveal">${inspect?'Quiz me':'Show labels'}</button><button id="qNext" hidden>Next plate →</button></div></div></div>
-<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
+<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${scan?studies.scanSource(+route.slice(-1)):visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
 const spot=i=>content.querySelector('[data-spot="'+i+'"]'),word=i=>content.querySelector('[data-word="'+i+'"]'),say=s=>$('feedback').textContent=s
 function update(){
 $('meter').textContent=inspect?parts.length+' labelled structures':placed.size+' / '+parts.length+' placed　·　'+errors+' retries'
@@ -155,7 +157,7 @@ let done=placed.has(i)
 word(i).setAttribute('aria-pressed',picked===i);spot(i).classList.toggle('lit',inspect&&picked===i)
 if(done||inspect){word(i).firstElementChild.textContent=numbers[i];spot(i).classList.add('placed');word(i).classList.add('placed');word(i).draggable=false;spot(i).title=parts[i][2];spot(i).setAttribute('aria-label',numbers[i]+' '+parts[i][2])}}
 if(placed.size===parts.length){$('qNext').hidden=deck.length<2;$('qReveal').textContent='Review labels';say('Complete · '+(parts.length-missed.size)+' of '+parts.length+' correct on the first try. Select a number to review its label.')}}
-const canZoom=medicalPlates.includes(img)
+const canZoom=scan||medicalPlates.includes(img)
 $('magnify').hidden=!canZoom
 let lens
 function zoomAt(x,y){if(!lens)return

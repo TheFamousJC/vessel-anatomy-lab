@@ -9,7 +9,7 @@ const cards=[['brain',1,'Brain','Regions, nerve signals and stroke'],['lung',4,'
 for(const [k,d] of Object.entries(abdomen.labs))cards.push([k,d.tabs[0][1],d.name,d.caption])
 const B=(id,s)=>'<button id="'+id+'">'+s+'</button>'
 home.innerHTML='<div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>Choose an organ</h1><p>Explore a model, study a process or take the submarine inside and around each organ.</p><div id="threeOrg">'+cards.map(([key,n,name,txt])=>'<button id="open'+key+'" class="oCard"><img alt="" src="'+(abdomen.labs[key]?.image||medicalPlates[n===1?0:n===3?1:2])+'"><b>'+name+' <span>↗</span></b><em>'+txt+'</em></button>').join('')+'</div><div id="shortcuts">'+B('allSub','Submarine atlas · All 27 routes')+'<div id="continueNew"></div></div>'
-visuals.home(home)
+visuals.home(home);$('mapShelf').hidden=true;$('jumpMaps').remove()
 cards.forEach(([k])=>$('open'+k).onclick=()=>change(k))
 $('allSub').onclick=()=>routes(true)
 const info=['Heart chambers and great vessels','Cerebral hemispheres, cerebellum and brainstem','Ventricular system shown in the context of the brain','Coronary vessels on the heart surface','Trachea, main bronchi and diaphragm','Renal hilum, vessels and ureter','Kidney overview · Nephron and bladder in the inside route','Stomach, small bowel and colon','Liver and gallbladder','Gallbladder beneath the liver','Pancreas and main duct','Spleen and hilar vessel','Lymph nodes and collecting vessels','Pituitary lobes and stalk','Thyroid lobes and isthmus','Adrenal gland above the kidney','Eyeball, iris and optic nerve','Spiral cochlear canal','Glandular lobules and duct','Long bone with marrow','Skin block and sweat duct','Uterus, uterine tubes and ovaries','Testis and associated duct','Knee joint and patella','Eye, lacrimal gland and drainage duct','Two lobes of the thymus','Bladder, ureters and urethra']
@@ -169,10 +169,11 @@ else{yaw=grab[2]+(e.clientX-grab[0])*.012;tilt=Math.max(-1.35,Math.min(1.35,grab
 window.addEventListener('resize',()=>dirty=true)
 function select(i){mode=i;phase=0;play=i!==0&&!reduced;brainPage()
 for(let j=0;j<3;j++)$('nt'+j).setAttribute('aria-pressed',j===i)}
-function stop(){abdomen.leave();active=false;cancelAnimationFrame(frameId);nav.hidden=lab.hidden=home.hidden=true}
+function stop(){studies.leave();abdomen.leave();active=false;cancelAnimationFrame(frameId);nav.hidden=lab.hidden=home.hidden=true}
 function enter(dest,tab){
 section=dest.startsWith('orbit')?'orbit':dest
-if(section==='home'){
+if(studies.routes(section)&&section!=='organs')return studies.enter(section,change,tab)
+if(section==='organs'){
 home.hidden=false
 let prior=read(),link=Array.isArray(prior)?journeys[prior[0]]?.rows?.[prior[1]]?.[0]:({brain:'Brain Lab',lung:'Lung Lab',beat:'Heart Lab',heart:'Coronary case',review:'Review',liver:'Liver Lab',kidneys:'Kidneys Lab',digestive:'Digestive Tract Lab'})[prior]
 $('continueNew').innerHTML=link?B('resumeStudy','Continue · '+link+' →'):''
