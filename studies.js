@@ -18,12 +18,12 @@ function credit(key){
  return link(key==='ctfig'?'https://doi.org/10.3390/life11121320':'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),author)+' · '+(license?link('https://creativecommons.org/licenses/'+license+'/','CC '+license.replace('/',' ').toUpperCase()):link('https://creativecommons.org/publicdomain/zero/1.0/','CC0'))
 }
 const topics=[
- ['organs','Organs',()=>medicalPlates[1],'Explore six organs and follow a submarine inside or around them.'],
+ ['organs','Organs',()=>medicalPlates[1],'Explore eleven organ labs and follow a submarine inside or around them.'],
  ['systems','Systems',()=>visuals.files.muscles,'Identify landmarks in 13 atlas topics and test your recall.'],
  ['labs','Labs',()=>img.brainmr,'Read scans, compare disease patterns and examine tissue.'],
  ['radiology','Radiology',()=>img.chest,'Match X-ray, CT and MRI landmarks with anatomical illustrations.'],
- ['pathology','Pathology',()=>visuals.files.coronary,'Compare healthy tissue with changes in the heart, liver and lungs.'],
- ['histology','Histology',()=>img.ileum,'Move from organs to tissue sections and cellular detail.']]
+ ['pathology','Pathology',()=>visuals.files.coronary,'Compare reference anatomy with eight disease examples.'],
+ ['histology','Histology',()=>img.ileum,'Explore 15 topics from organ anatomy to microscopic detail.']]
 const scans=[
  ['Body X-ray','bodyxr','skeleton','Whole-body trauma','Frontal radiograph with fractures of both femurs. Compare the limb alignment with the illustrated skeleton.','systems',[
  ['Skull',48,7,50,5,'Identify the cranial vault above the face.'],['Chest',51,23,50,23,'Follow the ribs around the chest.'],['Pelvis',50,45,50,42,'Locate the pelvic ring above the femoral heads.'],['Femur',63,60,60,56,'Trace the shaft from hip to knee. Look for a break in the cortex.'],['Ankle',61,90,60,89,'Follow the tibia down to the ankle.']]],
@@ -69,6 +69,7 @@ const slides=[
  ['Kidney','kidneys','cortex','cortex','Renal cortex','Locate the outer cortex on the cut kidney. It contains renal corpuscles and convoluted tubules.','The green-stained vessel wall stands out among tubule profiles. Find the pale lumina surrounded by epithelial cells.','Inspect the dark oval nuclei around a tubular lumen. Small red blood cells occupy nearby vessels.',[87,22],[68,32],[35,42]],
  ['Liver','liver','zones','hepatic','Hepatic tissue','Blood from the portal vein and hepatic artery reaches sinusoids between plates of hepatocytes.','This reticulin stain shows the portal area and central vein. Follow the numbered zones from portal inflow to venous outflow.','This separate H&E field shows pink cytoplasm and purple nuclei. Look for the darker nucleolus within a nucleus.',[32,38],[70,81],[31,59]],
  ['Small intestine','digestive','ileum','ileum','Terminal ileum','The ring shows the approximate region of the distal small bowel. The terminal ileum connects the small bowel to the caecum. Villi increase the surface available for absorption.','Each island is a cross-section of a villus. Trace the epithelial border around its connective tissue core.','Compare the dark epithelial nuclei with the pale mucus-filled portions of goblet cells along the border.',[36,68],[46,59],[45,54]]]
+addFields(slides,patterns,img,credits)
 const refs=['https://www.radiologyinfo.org/en/info/chestrad','https://www.radiologyinfo.org/en/info/headct','https://www.radiologyinfo.org/en/info/mri-brain','https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney','https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder','https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines']
 const root=document.createElement('section')
 root.id='studyHub';root.hidden=true
@@ -88,7 +89,7 @@ function enter(dest,change,saved){
  if(dest==='systems'){root.append($('mapShelf'));$('mapShelf').hidden=false;return}
  if($('mapShelf').parentNode===root){$('organHome').append($('mapShelf'));$('mapShelf').hidden=true}
  if(dest==='home'||dest==='labs')return menu(dest==='home')
- subject=saved?.subject??0;step=saved?.step??(dest==='pathology'?1:0);pins=true;render()
+ subject=saved?.organ?Math.max(0,(dest==='pathology'?patterns:slides).findIndex(v=>v[dest==='pathology'?2:1]===saved.organ)):saved?.subject??0;step=saved?.step??(dest==='pathology'?1:0);pins=true;render()
 }
 function leave(){clear()
  if($('mapShelf')?.parentNode===root){$('organHome').append($('mapShelf'));$('mapShelf').hidden=true}
@@ -132,6 +133,7 @@ function viewer(id,points=[],zoom=1,centre=[50,50],select){
 function crop(src,index,name){
  return '<div class="sFrame"><div class="sFrameTitle">'+name+'</div><div class="sCrop"><img alt="'+name+'" src="'+src+'" style="transform:translateX(-'+index*100/3+'%)"></div></div>'
 }
+function diseaseFrame(k,i,title){return '<div class="sFrame"><div class="sFrameTitle">'+title+'</div><div class="compareCut">'+extraLabs.art(k,true,i)+'</div></div>'}
 function render(){
  clear()
  const radio=active==='radiology',path=active==='pathology',items=radio?scans:path?patterns:slides
@@ -154,16 +156,17 @@ function render(){
  }else if(path){
  const [name,file,k,t,n,url,steps]=items[subject]
  title=t;desc=n;organ=k;keys=steps.map(v=>v[0]);info=steps[step][1]+' '+steps[step][2];note='AI teaching illustrations · Selected appearances, not a clinical staging scale.'
- figures=crop(file(),0,'Healthy reference')+crop(file(),step,steps[step][0])
- src=link(url,subject===1?'NIDDK':'NHLBI')
+ figures=extraLabs.atlas[k]?diseaseFrame(k,0,'Reference')+diseaseFrame(k,step,steps[step][0]):crop(file(),0,'Healthy reference')+crop(file(),step,steps[step][0])
+ src=link(url,extraLabs.atlas[k]?(k==='spleen'?'Cleveland Clinic':'NIDDK'):subject===1?'NIDDK':'NHLBI')
  }else{
  const [name,k,tissue,cell,t,a,b,c,...targets]=items[subject]
- title=t;organ=k;keys=['Whole organ','Tissue','Cells'];desc='Choose a scale, then zoom and drag to inspect the field.';info=[a,b,c][step]
+ const spec=targets[3];title=t;organ=k;keys=[k==='systems'?'Region':'Whole organ','Tissue',spec?.detail||'Cells'];desc='Choose a scale, then zoom and drag to inspect the field.';info=[a,b,c][step]
  note='The organ is an AI illustration. Micrographs are separate teaching examples. Zoom is digital and does not indicate optical magnification.'
+ if(spec&&step===2)note='Digital enlargement of the tissue image. No additional optical resolution. '+note
  const key=step===2?cell:tissue
- figures=frame(name+' · '+(step===0?'Whole organ':step===1?'Tissue section':'Cell detail'),step===0?abdomen.labs[k].image:img[key])
- setup=()=>[viewer('main',[[...targets[step],keys[step]]],step===2?[3,1.6,4][subject]:1,targets[step])]
- src=(step?credit(key)+' · ':'')+link(refs[subject+3],'OpenStax')
+ figures=frame(name+' · '+(keys[step]),step===0?(spec?spec.context():abdomen.labs[k].image):img[key])
+ setup=()=>[viewer('main',[[...targets[step],keys[step]]],step===2?(spec?.zoom||[3,1.6,4][subject]):key==='hist9'&&step===1?3:1,targets[step])]
+ src=(step?credit(key)+' · ':'')+link(spec?.url||refs[subject+3],'Anatomy reference')
  }
  const heading=topics.find(v=>v[0]===active)[1]
  root.innerHTML='<div class="sTop"><h1>'+heading+' Lab</h1>'+tabs(items.map(v=>v[0]),subject,'sSubject')+'</div><div class="sBody"><div class="sImages '+(radio||path?'sPair':'')+'">'+figures+'</div><aside><div class="caps">'+(radio?'Find a landmark':path?'Compare changes':'Explore by scale')+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+tabs(keys,step,'sStep')+'<div id="sRead" aria-live="polite"><b>'+keys[step]+'</b><p>'+info+'</p></div>'+button('sOpen',organ==='systems'?'Open systems ↗':'Open organ lab ↗')+'</aside><div class="sBottom">'+(path?'<label>Compare <input id="stageRange" type="range" min="0" max="2" step="1" value="'+step+'"></label>':button('sLess','−')+'<b id="sZoom">1×</b>'+button('sMore','+')+button('sReset','Fit')+button('sPins',pins?'Hide markers':'Show markers'))+'</div></div><p class="sNote">'+note+' Pending clinical review.</p><div class="sCredit">'+src+'</div>'
@@ -183,7 +186,7 @@ function render(){
  $('sLess').ariaLabel='Zoom out';$('sMore').ariaLabel='Zoom in'
  $('sLess').onclick=()=>handles.forEach(fn=>fn(.8));$('sMore').onclick=()=>handles.forEach(fn=>fn(1.25));$('sReset').onclick=()=>handles.forEach(fn=>fn(0))
  $('sPins').onclick=()=>{pins=!pins;root.classList.toggle('sNoPins',!pins);$('sPins').textContent=pins?'Hide markers':'Show markers'}
- }else $('stageRange').oninput=e=>{const index=+e.target.value;const wrap=$('sStep');Array.from(wrap.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));step=index;const item=items[subject][6][index];const fig=root.querySelector('.sImages').lastElementChild;fig.querySelector('img').style.transform='translateX(-'+index*100/3+'%)';fig.querySelector('img').alt=item[0];fig.firstChild.textContent=item[0];$('sRead').innerHTML='<b>'+item[0]+'</b><p>'+item[1]+' '+item[2]+'</p>'}
+ }else $('stageRange').oninput=e=>{const index=+e.target.value;const wrap=$('sStep');Array.from(wrap.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));step=index;const item=items[subject][6][index];const fig=root.querySelector('.sImages').lastElementChild;if(extraLabs.atlas[organ]){fig.outerHTML=diseaseFrame(organ,index,item[0]);$('sRead').innerHTML='<b>'+item[0]+'</b><p>'+item[1]+'</p>';return}fig.querySelector('img').style.transform='translateX(-'+index*100/3+'%)';fig.querySelector('img').alt=item[0];fig.firstChild.textContent=item[0];$('sRead').innerHTML='<b>'+item[0]+'</b><p>'+item[1]+' '+item[2]+'</p>'}
 }
 function scanQuiz(index){
  const [label,key,,heading,,,points]=scans[index]
@@ -191,7 +194,7 @@ function scanQuiz(index){
  return [[heading,'Clinical image · '+label,points.map(([text,x,y,,,detail])=>[x*w/100,y*h/100,text,detail]),img[key],w,h]]
 }
 function sources(){
- show('<div class="caps">Medical Media · Teaching collection</div><h2>Images and sources</h2><p>The clinical images are teaching files from Wikimedia Commons and Life. Select a credit to see the original and its licence. Markers, display zoom and comparisons are educational overlays. The anatomy and pathology illustrations are AI-generated and await clinical review. Use for learning only.</p>'+Object.keys(credits).map((key,i)=>'<p>'+['Chest X-ray','Head CT','Sagittal MRI','Axial MRI','Renal cortex','Liver zones','Hepatocytes','Ileal villi'][i]+' · '+credit(key)+'</p>').join('')+'<h3>Reading</h3>'+refs.map((r,i)=>link(r,['Chest radiography','Head CT','Brain MRI','Nephron','Liver','Intestines','Trauma X-ray','CT renderings','Sodium MRI','Whole-body CT'][i])).join(' · ')+'<p>'+patterns.map(v=>link(v[5],v[3])).join(' · ')+'</p>')
+ show('<div class="caps">Medical Media · Teaching collection</div><h2>Images and sources</h2><p>Teaching images come from Wikimedia Commons and Life. Some images use resized copies or WebP encoding. Original licences apply. Specimen species is unspecified where the source does not report it. Select a credit to see the original and its licence. Markers, display zoom and comparisons are educational overlays. The anatomy and pathology illustrations are AI-generated and await clinical review. Use for learning only.</p>'+Object.keys(credits).map((key,i)=>'<p>'+['Chest X-ray','Head CT','Sagittal MRI','Axial MRI','Renal cortex','Liver zones','Hepatocytes','Ileal villi','Trauma X-ray','CT renderings','Sodium MRI','Whole-body CT',...slides.slice(3).map(v=>v[0])][i]+' · '+credit(key)+'</p>').join('')+'<h3>Reading</h3>'+refs.map((r,i)=>link(r,['Chest radiography','Head CT','Brain MRI','Nephron','Liver','Intestines','Trauma X-ray','CT renderings','Sodium MRI','Whole-body CT'][i])).join(' · ')+'<p>'+patterns.map(v=>link(v[5],v[3])).join(' · ')+'</p>')
 }
 return {routes,enter,leave,sources,scanQuiz,scanSource:i=>credit(scans[i][1]),snapshot:()=>({subject,step})}
 })()

@@ -123,6 +123,8 @@ points=[[209,56,'Bronchial lumen'],[110,97,'Cilia','Coordinated beating moves mu
 }
 return [title,'Teaching section · Relative sizes exaggerated',points,'<svg viewBox="0 0 440 440">'+art+'</svg>',440,440]}
 function plates(n){
+if(Object.hasOwn(extraLabs.atlas,n))return extraLabs.deck(n)
+if(extraLabs.atlas[abdomen.key(n)])return extraLabs.deck(abdomen.key(n))
 if(/^scan[0-7]$/.test(n))return studies.scanQuiz(+n.slice(-1))
 if(Object.hasOwn(visuals.data,n))return visuals.deck(n)
 let organ=n===1||n===2?0:n===4?2:n===0||n===3?1:-1
@@ -144,10 +146,10 @@ show(`<div id="labelling" data-view="${route}" class="${visuals.maps[route]?'map
 <h2>${route==='muscles'?'Muscles · '+name:name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
 <div class="plateGrid"><div><div id="board" style="aspect-ratio:${w}/${h}">${img.startsWith('<')?img:'<img src="'+img+'" alt="'+name+'" draggable="false">'}
 ${parts.map(([x,y],i)=>'<button class="target" data-spot="'+i+'" aria-label="Target '+numbers[i]+'" style="left:'+100*x/w+'%;top:'+100*y/h+'%">'+numbers[i]+'</button>').join('')}</div>
-<div class="plateCaption">${orientation} · ${scan?'Teaching scan':route==='male'?'Anatomical diagram':route==='skin'&&round===2?'Vector diagram':route==='alimentary'||route==='skeleton'?'AI illustration':medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
+<div class="plateCaption">${orientation} · ${scan?'Teaching scan':route==='male'?'Anatomical diagram':route==='skin'&&round===2?'Vector diagram':extraLabs.atlas[route]||extraLabs.atlas[abdomen.key(route)]||route==='alimentary'||route==='skeleton'?'AI illustration':medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
 <div class="tray"><div id="meter"></div><progress max="${parts.length}" value="0"></progress><p id="feedback" aria-live="polite"></p><div id="bank">${(inspect?order:bank).map(i=>'<button draggable="'+!inspect+'" data-word="'+i+'"><span>'+(inspect?numbers[i]:'＋')+'</span>'+parts[i][2]+'</button>').join('')}</div>
 <div id="qActions"><button id="magnify">Magnify</button><button id="qRetry">Restart</button><button id="qReveal">${inspect?'Quiz me':'Show labels'}</button><button id="qNext" hidden>Next plate →</button></div></div></div>
-<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${scan?studies.scanSource(+route.slice(-1)):visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
+<div class="plateCaption">Illustrative anatomy · Pending clinical review · ${scan?studies.scanSource(+route.slice(-1)):extraLabs.atlas[route]?abdomen.references(abdomen.labs[route]):visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
 const spot=i=>content.querySelector('[data-spot="'+i+'"]'),word=i=>content.querySelector('[data-word="'+i+'"]'),say=s=>$('feedback').textContent=s
 function update(){
 $('meter').textContent=inspect?parts.length+' labelled structures':placed.size+' / '+parts.length+' placed　·　'+errors+' retries'

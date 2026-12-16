@@ -86,7 +86,8 @@ if((selected===6&&i>=6)||(selected===21&&i>=3)||selected===7&&i<3)mode='sac'
 if(({1:[4,5],3:[0,5],11:[1,3],4:[1],5:[2],6:[0],7:[9],8:[3],13:[1],14:[1],15:[0,1,2,3,4],19:[1,2],20:[2,3],25:[0,1,2],26:[0]})[selected]?.includes(i))return section(i)
 if([2,16,17,23,24].includes(selected)||selected===11&&i===2||selected===12||selected===22&&i===0)return section(i)
 let layers=sectionTypes[mode]||sectionTypes.general
-if(selected===6&&i>=6)layers=['Urine','Urothelium','Lamina propria','Smooth muscle','Outer tissue']
+if(selected===27)layers=["Gastric lumen","Mucosa","Submucosa","Muscularis externa","Serosa"]
+if(selected===28||selected===6&&i>=6)layers=['Urine','Urothelium','Lamina propria','Smooth muscle','Outer tissue']
 if(selected===6&&i===1)layers=['Filtrate','Microvilli','Proximal tubular cell','Nucleus','Basal lamina']
 if(selected===22&&i===2)layers=['Lumen','Stereocilia','Principal cell','Nucleus','Basal lamina']
 if(selected===20&&i===1)layers=['Sweat','Luminal border','Cuboidal epithelium','Nucleus','Basal lamina']
@@ -164,6 +165,8 @@ glossary.push(
 ['Lower lid · Medial canthus · Lacrimal lake','Vertical segment · Horizontal segment · Common canaliculus','Lacrimal fossa · Sac fundus · Medial orbital wall','Bony canal · Hasner fold · Inferior meatus'],
 ['Capsule · Septum · Lobule','Cortex · Medulla · Thymocytes','Tight junction · Macrophage · Epithelial reticular cell','Corticomedullary junction · T lymphocyte · Venule'],
 ['Trigone · Detrusor · Urinary outlet','Urothelium · Smooth muscle · Submucosa','Striated muscle · Urethral lumen · Pelvic support','Distal epithelium · Vestibule · Vaginal orifice'])
+glossary[27]=['Cardia · Oesophagus','Dome · Parietal cells','Gastric glands · Chief cells','G cells · Gastrin','Circular muscle · Duodenum']
+glossary[28]=['Ureter · Smooth muscle','Intramural ureter · Ostium','Detrusor · Urothelium','Ureteric openings · Bladder neck','Outlet · Urethra']
 const anatomyLinks=[
 [[1,0,76,20,'Cerebrum'],[16,0,78,31,'Eye'],[18,0,72,41,'Parotid'],[14,0,81,64,'Thyroid'],[4,2,90,76,'Trachea'],[4,6,67,111,'Right lung'],[8,3,72,135,'Liver'],[9,0,73,144,'Gallbladder'],[15,3,72,139,'Adrenal'],[12,0,80,162,'Lymphatics'],[20,0,32,144,'Sweat gland'],[21,0,74,181,'Uterine tube'],[22,0,82,217,'Testis'],[0,13,77,211,'Femoral artery'],[23,1,73,278,'Knee']],
 [[2,0,99,20,'Ventricles'],[13,3,91,32,'Pituitary'],[17,1,109,35,'Cochlea'],[24,3,87,41,'Tear duct'],[2,5,90,70,'Spinal CSF'],[25,0,92,90,'Thymus'],[0,10,100,115,'Heart'],[3,2,100,123,'Coronaries'],[11,1,116,136,'Spleen'],[7,2,106,136,'Stomach'],[10,1,103,144,'Pancreas'],[5,2,110,151,'Kidney'],[7,4,100,163,'Small bowel'],[7,8,109,177,'Colon'],[6,8,90,190,'Bladder'],[26,1,90,196,'Urethra'],[19,2,105,215,'Bone marrow']]]

@@ -49,7 +49,7 @@ const labs={
  parts:[[316,54,'Oesophagus','Peristalsis propels a swallowed bolus towards the stomach.'],[395,132,'Stomach','Acid, enzymes and muscular mixing turn food into chyme.'],[210,165,'Duodenum','Receives gastric contents, pancreatic secretions and bile.'],[322,320,'Small intestine','Most nutrient absorption occurs across the small intestinal mucosa.'],[139,402,'Caecum','Receives contents from the terminal ileum.'],[127,291,'Ascending colon','Travels up the right side of the abdomen.'],[313,217,'Transverse colon','Crosses from the hepatic flexure towards the splenic flexure.'],[472,296,'Descending colon','Runs down the left side of the abdomen.'],[384,433,'Sigmoid colon','Connects the descending colon to the rectum.'],[300,483,'Rectum','Stores stool before defecation.']],
  tabs:[['Upper tract',7,0,0,upper,'Start in the mouth. Swallowing moves the bolus into the oesophagus. The stomach mixes food with gastric secretions and releases chyme into the duodenum.'],['Small bowel',7,3,3,bowel,'Bile and pancreatic juice enter the duodenum. Villi increase the area for nutrient absorption. Many soluble nutrients enter portal blood, while most long-chain fats enter lymph.'],['Large bowel',7,6,4,colon,'Follow contents from the caecum towards the rectum. The colon absorbs water and electrolytes as stool forms.']]}
 }
-const key=n=>({5:'kidneys',6:'kidneys',7:'digestive',8:'liver',9:'liver'})[n]
+const key=n=>({5:'kidneys',6:'kidneys',7:'digestive',8:'liver',9:'gallbladder',10:'pancreas',11:'spleen',26:'bladder',27:'stomach',28:'bladder'})[n]
 const svg=(lab,path='',id='quiz')=>('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">'+defs+lab.art+(path?'<circle r="10" fill="#92ffe8" stroke="#0c2837" stroke-width="3"><animateMotion path="'+path+'" dur="5s" repeatCount="indefinite"/></circle>':'')+'</svg>').replace(/id="|url\(#/g,m=>m+id)
 // Landmarks on the square illustrations use independent positions from the flow diagrams.
 function illustrate(k,file,positions,more){
@@ -68,11 +68,13 @@ illustrate('digestive','plate5.png',[[337,31],[407,95],[219,149],[330,346],[124,
  [171,495,'Appendix','A narrow blind-ended structure attached to the caecum.']])
 function references(lab){return lab.refs.map(([n,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+n+' ↗</a>').join(' · ')}
 function plate(n){let lab=labs[key(n)];return [lab.name,lab.orientation+' · Patient right on your left',lab.landmarks,lab.image,600,600]}
+extraLabs.register(labs)
 const box=document.createElement('section')
 box.id='abLab';box.hidden=true
 function enter(k,nav,change,tab=0){
  const lab=labs[k]
  nav.after(box);box.hidden=false
+ if(lab.extended)return extraLabs.enter(k,box,nav,change,tab)
  nav.innerHTML='<strong>'+lab.name+' Lab</strong><div id="organSteps">'+lab.tabs.map(([label],i)=>'<button id="nt'+i+'">'+label+'</button>').join('')+'</div><div id="subBtns"><button id="anatomyDetail">Detailed view</button><button id="goIn">Dive inside</button><button id="goOut">Travel around</button></div>'
  let flow=false,labels=true
  function render(i){

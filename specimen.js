@@ -36,6 +36,17 @@ pipe(stem,.3,[0,-.12,.2],[0,-1,.02],[0,-1.67,-.23],[0,-2.22,-.31]);ball(0,-1.13,
 let q=ball(-.5,0,0,1.54,2.21,1.13,0xb5484a,-.12),p=q.geometry.attributes.position
 for(let i=0;i<p.count;i++){let x=p.getX(i);p.setX(i,x-.49*exp(-9*p.getY(i)**2)*Math.max(0,x))}q.geometry.computeVertexNormals()
 pipe(pale,.19,[.14,.1,0],[1,-.6,0],[1.27,-2.4,0]);for(let s of sides)pipe(s<0?red:blue,.17,[0,.18,s*.21],[1,.3,s*.32],[2.04,.53,s*.4])
+}else if(n===27){
+const path=new T.CatmullRomCurve3([[.82,1.96,0],[.98,1.18,0],[.79,.22,0],[.18,-.58,0],[-.65,-.89,0],[-1.53,-.7,0],[-2.12,-.9,0]].map(a=>V(...a)))
+const radii=[.06,.79,1.05,1.1,1,.86,.68,.55,.33,.25,.24]
+const profile=new T.SplineCurve(radii.map((r,i)=>new T.Vector2(i,r)))
+const geom=new T.TubeGeometry(path,100,1,56,false),v=geom.attributes.position
+for(let i=0;i<=100;i++){
+let p=path.getPointAt(i/100),r=profile.getPoint(i/100).y
+for(let l=0;l<=56;l++){let a=i*57+l;v.setXYZ(a,p.x+r*(v.getX(a)-p.x),p.y+r*(v.getY(a)-p.y),p.z+.82*r*(v.getZ(a)-p.z))}}
+geom.computeVertexNormals();add(geom,rose)
+pipe(flesh,.24,[-.26,2.54,0],[-.26,1.42,0],[.43,.84,0])
+pipe(red,.034,[-.36,1.95,.22],[-.19,1.2,.31],[.39,.76,.72],[.33,.12,.83],[-.22,-.56,.72],[-.63,-.79,.55])
 }else if(n===7){
 pipe(rose,.34,[-.8,2.8,0],[-.8,1.4,0],[.62,.62,0],[-.55,.09,0])
 ball(.2,1,0,1.1,.71,.73,rose,.38)

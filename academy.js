@@ -49,7 +49,7 @@ ${button('launchBeat','Explore the cardiac cycle　→')}<div id="continueSlot">
 <div id="aDetail"></div><small>Illustrative values in mmHg · Synthesised sounds</small></div>
 </div><div id="aChoices">
 <button id="goLung"><b>Lung Lab</b><span>Breathing · Gas exchange · Disease</span><em>↗</em></button>
-<button id="goSub"><b>Submarine explorer</b><span>27 routes · 160 stations</span><em>↗</em></button>
+<button id="goSub"><b>Submarine explorer</b><span>29 routes · 170 stations</span><em>↗</em></button>
 <button id="goCase"><b>Coronary Heart Lab</b><span>Compare plaque and clot · Patient case</span><em>↗</em></button>
 <button id="goReview"><b>Label the heart</b><span id="aScore">Anatomy labelling</span><em>↗</em></button></div></div>`
 document.querySelector('.brand').firstElementChild.outerHTML='<button id="backAcademy" aria-label="Medical Media home" title="Home">Home</button>'

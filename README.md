@@ -8,7 +8,7 @@ Select a layer on the welcome page or launch the online [3D animation by AVRcont
 
 ## Choose where to start
 
-- **[Organs](https://thefamousjc.github.io/vessel-anatomy-lab/#organs)** — Explore the brain, lungs, heart, liver, kidneys and digestive tract. Follow 27 submarine routes through 160 stations, or orbit a model to study its surface.
+- **[Organs](https://thefamousjc.github.io/vessel-anatomy-lab/#organs)** — Explore the brain, lungs, heart, liver, kidneys, digestive tract, pancreas, spleen, stomach, gallbladder and urinary bladder. Follow 29 submarine routes through 170 stations, or orbit a model to study its surface.
 - **[Systems](https://thefamousjc.github.io/vessel-anatomy-lab/#systems)** — Identify landmarks on the spine, skeleton, muscles, blood vessels, nerves, lymphatics, respiratory tract, urinary tract, endocrine glands and female and male reproductive systems. Study [skin, hair and nails](https://thefamousjc.github.io/vessel-anatomy-lab/#map-skin) and follow the [digestive system](https://thefamousjc.github.io/vessel-anatomy-lab/#map-alimentary) from mouth to rectum, including the accessory organs. Explore six regional views of the skeleton. Switch between [front](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles) and [rear](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles-rear) muscle views.
 - **[Labs](https://thefamousjc.github.io/vessel-anatomy-lab/#labs)** — Compare clinical images, investigate disease patterns and move between whole organs and microscopy.
 
@@ -17,14 +17,14 @@ Select a layer on the welcome page or launch the online [3D animation by AVRcont
 | Lab | Try it |
 | --- | --- |
 | [Radiology](https://thefamousjc.github.io/vessel-anatomy-lab/#radiology) | Compare a full-length trauma X-ray, a whole-body low-dose CT figure (skull to lower legs), CT torso renderings and a whole-body sodium MRI with anatomical references. Match landmarks on a chest X-ray, head CT and two brain MRI views with anatomical illustrations. Zoom, pan and place labels on each scan. |
-| [Pathology](https://thefamousjc.github.io/vessel-anatomy-lab/#pathology) | Compare a healthy reference with examples of coronary plaque and thrombosis, liver changes and emphysema. |
-| [Histology](https://thefamousjc.github.io/vessel-anatomy-lab/#histology) | Inspect kidney, liver and small intestine tissue. Switch between organ, tissue and cell views and zoom into the micrographs. |
+| [Pathology](https://thefamousjc.github.io/vessel-anatomy-lab/#pathology) | Compare a healthy reference with examples of coronary plaque and thrombosis, liver changes, emphysema, pancreatitis, splenic infarction, gastric ulcer, gallstones and cystitis. |
+| [Histology](https://thefamousjc.github.io/vessel-anatomy-lab/#histology) | Explore 15 topics at three scales, including cardiac muscle, alveoli, cerebral cortex, follicles, islets, gastric glands, spleen, lymph nodes, bone, marrow, gallbladder and urinary bladder. Digital enlargements do not reveal new optical detail. |
 
 Choose **Quiz me** to drag a label to a numbered target, or tap the label and then the target. Use **Back** to return to the previous view and **Home** to choose another section.
 
 ## Running offline
 
-Open the standalone HTML file (about 103 MB) in a modern browser, or keep the repository files together and open `index.html`. For still submarine views, open [study mode](https://thefamousjc.github.io/vessel-anatomy-lab/#study).
+Open the standalone HTML file (about 76 MB) in a modern browser, or keep the repository files together and open `index.html`. For still submarine views, open [study mode](https://thefamousjc.github.io/vessel-anatomy-lab/#study).
 
 ## Image credits and limitations
 

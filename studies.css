@@ -108,3 +108,15 @@
 #content #labelling:is([data-view=skin],[data-view=alimentary]) #board:has(svg){max-width:100%} @media(max-width:780px){#content #labelling:is([data-view=skin],[data-view=alimentary]) #board{max-width:100%}#content #labelling:is([data-view=skin],[data-view=alimentary]) #board .target{width:18px;height:18px;font-size:10px}}
 
 #content #labelling:is([data-view=skin],[data-view=alimentary]) #board{width:100%} #panel.practical:has([data-view=alimentary]),#panel.practical:has([data-view=skin]){width:min(1100px,96vw)}
+
+#academy:is([data-screen=pancreas],[data-screen=spleen],[data-screen=stomach],[data-screen=gallbladder],[data-screen=bladder]) #aGrid{display:none}
+.compareCut svg{width:100%;display:block;overflow:hidden;background:#061522}
+#academy[data-screen=histology] #sSubject{gap:5px;max-width:100%}
+#academy[data-screen=histology] #sSubject button{font-size:13px;min-height:34px;padding:6px 12px}
+#academy[data-screen=histology] .sTop{gap:14px}
+#academy #organSteps{flex-wrap:wrap}
+#content #labelling:is([data-view=pancreas],[data-view=spleen],[data-view=stomach],[data-view=bladder],[data-view=gallbladder]) #board{max-width:min(100%,58vh)}
+#board svg,#abFigure svg{overflow:hidden}
+@media(max-width:640px){#academy #organSteps{justify-content:center}#academy #organSteps button{font-size:12px;padding:6px 9px}#academy #sSubject{justify-content:center}}
+
+#orbitPicker{max-width:min(75vw,360px);font:inherit;color:#eefaff;background:#112b3b;border:1px solid #497189;border-radius:18px;padding:9px 16px}

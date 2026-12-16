@@ -96,7 +96,7 @@ let note=document.createElement('span');note.className='tag';note.textContent='S
 canvas.style.cursor='default'
 rig={reset(){},resize(){},update(){
 let key=selected+'-'+current
-if(key!==shown){shown=key;canvas.style.background='center / cover no-repeat url("'+(selected?window.atlasImages[selected][current]:window.stationViews[current])+'")'}
+if(key!==shown){shown=key;canvas.style.background='center / cover no-repeat url("'+(selected?(selected===27?window.atlasImages[7][2]:selected===28?window.atlasImages[6][Math.max(0,journeys[6].rows.findIndex(r=>r[0]==='Urinary bladder'))]:window.atlasImages[selected][current]):window.stationViews[current])+'")'}
 return [{x:0,y:0,z:0},{x:0,y:0,z:0}]}}
 draw();$('boot')?.remove()}
 try{
