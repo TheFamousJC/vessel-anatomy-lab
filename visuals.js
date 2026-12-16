@@ -1,5 +1,5 @@
 const visuals=(()=>{
-const files={posterior:'posterior.png',mitral:'mitral.png',coronary:'coronary.png',glomerulus:'glomerulus.png',spine:'spine.png',skeleton:'skeleton.png',muscles:'muscles.png',vessels:'vessels.png',nerves:'nerves.png',chambers:'chambers.png',airway:'airway.png',airspaces:'airspaces.png',synapse:'synapse.png',cerebral:'cerebral.png'}
+const files={...bodySystems.files,posterior:'posterior.png',mitral:'mitral.png',coronary:'coronary.png',glomerulus:'glomerulus.png',spine:'spine.png',skeleton:'skeleton.png',muscles:'muscles.png',vessels:'vessels.png',nerves:'nerves.png',chambers:'chambers.png',airway:'airway.png',airspaces:'airspaces.png',synapse:'synapse.png',cerebral:'cerebral.png'}
 const maps={
  spine:['Spine','Lateral · Anterior to the left · Regional guide only, not for counting levels','7-3-the-vertebral-column',[
  [394,47,'Atlas region','The first cervical vertebra supports the skull.'],[390,202,'Cervical spine','The neck normally has seven vertebrae.'],[555,368,'Spinous process','Posterior projection for attachment of muscles and ligaments.'],[494,484,'Thoracic spine','The thoracic region articulates with ribs.'],[493,642,'Intervertebral foramen','Opening between adjacent vertebrae for a spinal nerve.'],[431,750,'Intervertebral disc','A fibrocartilaginous joint between vertebral bodies.'],[395,855,'Vertebral body','Anterior weight-bearing portion.'],[379,1015,'Lumbar spine','Large vertebral bodies support the trunk.'],[395,1143,'Lumbosacral disc','Between the final lumbar vertebra and sacrum.'],[515,1242,'Sacrum','Fused vertebrae forming the posterior pelvis.'],[548,1448,'Coccyx','Terminal segment of the vertebral column.']]],
@@ -12,6 +12,7 @@ const maps={
  nerves:['Nervous system','Posterior · Selected nerve pathways · Branches simplified','13-4-the-peripheral-nervous-system',[
  [493,60,'Cerebrum'],[548,120,'Cerebellum'],[507,216,'Spinal cord'],[408,281,'Brachial plexus'],[572,396,'Intercostal nerves'],[501,614,'Cauda equina','Lumbar, sacral and coccygeal nerve roots below the cord.'],[795,752,'Digital nerves'],[409,856,'Sciatic nerve'],[350,1081,'Common fibular nerve'],[624,1150,'Tibial nerve']]]
 }
+Object.assign(maps,bodySystems.maps)
 const details={
  mitral:['Mitral apparatus','Illustrative ventricular view','19-1-heart-anatomy',[[300,68,'Atrial wall'],[187,157,'Mitral leaflet'],[369,244,'Chordae tendineae'],[194,360,'Papillary muscle'],[533,292,'Ventricular wall'],[282,439,'Trabeculae carneae']]],
  glomerulus:['Renal corpuscle','Schematic microanatomy · Relative diameters illustrative','25-4-microscopic-anatomy-of-the-kidney',[[205,47,'Afferent arteriole'],[389,56,'Efferent arteriole'],[91,272,'Glomerular capsule'],[299,262,'Glomerular tuft'],[302,455,'Urinary space'],[243,530,'Proximal tubule']]],
@@ -39,12 +40,15 @@ const rear=[
  [650,1252,'Soleus','Deep to gastrocnemius, visible here beside the tendon.'],
  [392,1360,'Achilles tendon','Connects the calf muscles to the calcaneus.']]
 function deck(k){
+ if(k==='skeleton')return bodySystems.skeleton(files.skeleton,maps.skeleton[3])
+ if(k==='urinary')return [['Urinary system',maps.urinary[1],abdomen.labs.kidneys.landmarks,abdomen.labs.kidneys.image,600,600]]
+ if(k==='female'||k==='male')return [[maps[k][0],maps[k][1],maps[k][3],files[k],k==='male'?703:1254,k==='male'?931:1254]]
  if(k==='muscles')return [['Front','Anterior · Patient right on your left',maps.muscles[3],files.muscles,1024,1536],['Rear','Posterior · Patient right on your right',rear,files.posterior,1024,1536]]
  const [title,caption,,points]=data[k];return [[title,caption,points,files[k],maps[k]?1024:600,maps[k]?1536:k==='airway'?300:k==='airspaces'||k==='coronary'?200:600]]}
-function link(k){return '<a target="_blank" rel="noopener" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/'+data[k][2]+'">OpenStax · Anatomy & Physiology ↗</a>'}
+function link(k){return (k==='male'?'<a href="https://commons.wikimedia.org/wiki/File:Male_reproductive_frontal_without_labels.svg" target="_blank" rel="noopener">T. Kebert ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · ':'')+'<a target="_blank" rel="noopener" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/'+data[k][2]+'">OpenStax · Anatomy & Physiology ↗</a>'}
 function home(el){
- el.insertAdjacentHTML('beforeend','<section id="mapShelf"><div class="caps">Interactive atlas</div><h2>Body maps</h2><div>'+Object.entries(maps).map(([k,[name,,,parts]])=>'<button id="map-'+k+'"><img loading="lazy" src="'+files[k]+'" alt=""><b>'+name+'</b><small>'+(k==='muscles'?'Front & rear · '+(parts.length+rear.length):parts.length)+' labels ↗</small></button>').join('')+'</div></section>')
- el.querySelector('p').insertAdjacentHTML('beforeend','<button id="jumpMaps">Body maps ↓</button>')
+ el.insertAdjacentHTML('beforeend','<section id="mapShelf"><div class="caps">Interactive atlas</div><h2>Body systems</h2><div>'+Object.entries(maps).map(([k,[name,,,parts]])=>'<button id="map-'+k+'"><img loading="lazy" src="'+(k==='urinary'?abdomen.labs.kidneys.image:files[k])+'" alt=""><b>'+name+'</b><small>'+(k==='skeleton'?'6 regions · ':k==='muscles'?'Front & rear · ':'')+deck(k).reduce((a,v)=>a+v[2].length,0)+' labels ↗</small></button>').join('')+'</div></section>')
+ el.querySelector('p').insertAdjacentHTML('beforeend','<button id="jumpMaps">Body systems ↓</button>')
  $('jumpMaps').onclick=()=>{$('mapShelf').tabIndex=-1;$('mapShelf').focus();$('mapShelf').scrollIntoView({block:'start'})}
  for(const k in maps)$('map-'+k).onclick=()=>open(k)
 }
@@ -52,7 +56,7 @@ function open(k,round=0){
  if(!Object.hasOwn(maps,k))return
  history.replaceState(history.state,'','#map-'+k)
  anatomyQuiz.start(k,round,true)
- panel.addEventListener('close',()=>{if(location.hash==='#map-'+k||(k==='muscles'&&location.hash==='#map-muscles-rear'))history.replaceState(history.state,'','#maps')},{once:true})
+ panel.addEventListener('close',()=>{if(location.hash==='#map-'+k||(k==='muscles'&&location.hash==='#map-muscles-rear'))history.replaceState(history.state,'','#systems')},{once:true})
 }
 
 // Keep the original animated models available under each illustration.

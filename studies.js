@@ -1,7 +1,7 @@
 const studies=(()=>{
-const pages=['home','organs','maps','labs','radiology','pathology','histology']
+const pages=['home','organs','systems','labs','radiology','pathology','histology']
 const routes=k=>pages.includes(k)
-const img={zones:'zones.jpg',hepatic:'hepatic.jpg',cortex:'cortex.jpg',ileum:'ileum.jpg',chest:'chest.jpg',axial:'axial.png',brainmr:'brainmr.jpg',sagittal:'sagittal.jpg',lungstages:'lungstages.png',liverstages:'liverstages.png'}
+const img={ctfig:'ctfig.png',bodyxr:'bodyxr.jpg',bodyct:'bodyct.png',bodymr:'bodymr.png',zones:'zones.jpg',hepatic:'hepatic.jpg',cortex:'cortex.jpg',ileum:'ileum.jpg',chest:'chest.jpg',axial:'axial.png',brainmr:'brainmr.jpg',sagittal:'sagittal.jpg',lungstages:'lungstages.png',liverstages:'liverstages.png'}
 const mike='Mikael Häggström'
 const credits={
  chest:['Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg',mike],
@@ -11,26 +11,35 @@ const credits={
  cortex:['Kidney_cortex_(947_22)_Human.jpg','Doc. RNDr. Josef Reischig, CSc.','by-sa/3.0'],
  zones:['Histopathology_of_liver_zones.jpg','Alexander Boyd, Owen Cain, Abhishek Chauhan & Gwilym James Webb','by/4.0'],
  hepatic:['Liver-H&E.jpg','Paulo Abrahamsohn','by-sa/4.0'],
- ileum:['Cross-section_histology_of_small_intestinal_villi_of_the_terminal_ileum.jpg',mike]}
+ ileum:['Cross-section_histology_of_small_intestinal_villi_of_the_terminal_ileum.jpg',mike],bodyxr:['Whole_body_radiograph_in_trauma.jpg','D. S. Evangelopoulos, S. Deyle, H. Zimmermann & A. K. Exadaktylos','by/2.0'],bodyct:['Volume_Rendering_and_Cinematic_Rendering_of_a_whole-body_CT_scan.png','Franz A. Fellner','by/4.0'],bodymr:['Whole-body_sodium_magnetic_resonance_images_of_female_human.png','SodiumMRI','by-sa/4.0'],ctfig:['','Pierro et al. · Life (2021), Fig. 1','by/4.0']}
 const link=(href,title)=>'<a target="_blank" rel="noopener" href="'+href+'">'+title+' ↗</a>'
 function credit(key){
  const [file,author,license]=credits[key]
- return link('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),author)+' · '+(license?link('https://creativecommons.org/licenses/'+license+'/','CC '+license.replace('/',' ').toUpperCase()):link('https://creativecommons.org/publicdomain/zero/1.0/','CC0'))
+ return link(key==='ctfig'?'https://doi.org/10.3390/life11121320':'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),author)+' · '+(license?link('https://creativecommons.org/licenses/'+license+'/','CC '+license.replace('/',' ').toUpperCase()):link('https://creativecommons.org/publicdomain/zero/1.0/','CC0'))
 }
 const topics=[
  ['organs','Organs',()=>medicalPlates[1],'Explore six organs and follow a submarine inside or around them.'],
- ['maps','Maps',()=>visuals.files.muscles,'Identify landmarks across five body systems and test your recall.'],
+ ['systems','Systems',()=>visuals.files.muscles,'Identify landmarks in 11 illustrated views and test your recall.'],
  ['labs','Labs',()=>img.brainmr,'Read scans, compare disease patterns and examine tissue.'],
  ['radiology','Radiology',()=>img.chest,'Match X-ray, CT and MRI landmarks with anatomical illustrations.'],
  ['pathology','Pathology',()=>visuals.files.coronary,'Compare healthy tissue with changes in the heart, liver and lungs.'],
  ['histology','Histology',()=>img.ileum,'Move from organs to tissue sections and cellular detail.']]
 const scans=[
- ['X-ray','chest',2,'Chest · PA projection','Face the patient. Dx marks the patient’s right and Sin marks the left. Air-filled lungs look dark against the ribs.','lung',[
+ ['Body X-ray','bodyxr','skeleton','Whole-body trauma','Frontal radiograph with fractures of both femurs. Compare the limb alignment with the illustrated skeleton.','systems',[
+ ['Skull',48,7,50,5,'Identify the cranial vault above the face.'],['Chest',51,23,50,23,'Follow the ribs around the chest.'],['Pelvis',50,45,50,42,'Locate the pelvic ring above the femoral heads.'],['Femur',63,60,60,56,'Trace the shaft from hip to knee. Look for a break in the cortex.'],['Ankle',61,90,60,89,'Follow the tibia down to the ankle.']]],
+ ['Body CT','ctfig','skeleton','Whole-body low-dose CT','A shows a positioning scout from skull to lower legs. B shows selected axial slices. C shows the spine in sagittal section. Feet are outside the image.','systems',[
+ ['Skull',18,10,50,5,'Compare the skull on the scout with the top slice in B.'],['Rib cage',18,28,50,22,'Trace the ribs on A and find their cross sections around the lungs in B.'],['Pelvis',18,52,50,42,'The hands overlap the pelvis on the scout. Look for the paired iliac bones in B.'],['Knee',25,80,60,66,'Find the junction between femur and tibia on the scout.'],['Lower leg',55,92,60,79,'In the lowest slice in B, identify the larger tibia beside the smaller fibula.'],['Lumbar spine',87,63,50,35,'Follow the vertebral bodies above the sacrum on the sagittal reconstruction in C.']]],
+ ['Torso CT','bodyct','muscles','CT · Torso only','Two renderings of one whole-body CT acquisition. The published figure covers the torso only. Compare surface contours with the full muscular reference.','systems',[
+ ['Neck',75,6,50,14,'Locate the base of the neck in the right rendering.'],['Chest',83,23,57,21,'Compare the outline of the pectoral region.'],['Abdominal wall',76,62,52,32,'Trace the midline below the sternum.'],['Groin',85,85,58,44,'Identify the transition between the abdominal wall and upper thigh.']]],
+ ['Body MRI','bodymr','skeleton','Whole-body sodium MRI','Three coronal views from a specialised research sequence. Use the centre panel for orientation. Signal differs from conventional proton MRI.','systems',[
+ ['Head',51,7,50,5,'Find the head at the top of the central image.'],['Thorax',51,25,50,24,'Use the rib cage on the right to estimate thoracic extent.'],['Pelvis',50,46,50,42,'Locate the pelvis between the trunk and thighs.'],['Knee',55,68,60,66,'Compare the joint level with the patella on the skeleton.'],['Foot',55,94,62,94,'Follow the leg to the end of the field of view.']]],
+
+ ['Chest X-ray','chest',2,'Chest · PA projection','Face the patient. Dx marks the patient’s right and Sin marks the left. Air-filled lungs look dark against the ribs.','lung',[
  ['Trachea',48.5,21,50,17,'Follow the central dark air column towards its division into the main bronchi.'],
  ['Right lung field',24,45,25,42,'On this frontal view the right lung is on the left of the image. The ribs project over it.'],
  ['Left lung field',77,41,73,39,'The cardiac silhouette partly overlaps this lung. Compare the indentation along the medial border of the illustration.'],
  ['Right lung base',27,77,24,82,'Follow the lung to the dome of the right hemidiaphragm. The diaphragm itself is omitted from the illustration.']]],
- ['CT','axial',0,'Head · Axial CT','The main image is a transverse section. The line in the sagittal locator shows its level. The bright outer ring is bone.','brain',[
+ ['Head CT','axial',0,'Head · Axial CT','The main image is a transverse section. The line in the sagittal locator shows its level. The bright outer ring is bone.','brain',[
  ['Frontal region',22,33,22,42,'The front of the head is at the top of the axial section. Find the anterior cortex just inside the skull.'],
  ['Parietal region',39,63,65,21,'Use the lateral illustration for approximate lobe position. Precise lobe boundaries are not visible on this slice.'],
  ['Cerebral surface',13,57,16,47,'Look for shallow dark grooves along the outer contour of the brain. These are sulci.']]],
@@ -68,6 +77,7 @@ const button=(id,name)=>'<button id="'+id+'">'+name+'</button>'
 const tabs=(entries,idx,id)=>'<div class="studyTabs" id="'+id+'">'+entries.map((label,j)=>'<button aria-pressed="'+(j===idx)+'">'+label+'</button>').join('')+'</div>'
 const bind=(id,fn)=>Array.from($(id).children).forEach((b,i)=>b.onclick=()=>fn(i))
 function menu(home){
+ if(home)return welcome(root,topics,go)
  const rows=topics.slice(home?0:3,home?3:6)
  root.innerHTML='<div class="hubHeading"><div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>'+(home?'Explore human anatomy':'Choose a lab')+'</h1><p>'+(home?'Start with an organ, explore a body system or study clinical images.':'Practise reading images from whole organs to individual cells.')+'</p></div><div class="hubCards">'+rows.map(([k,title,url,desc])=>'<button id="to-'+k+'"><div class="hubPic '+k+'"><img src="'+url()+'" alt=""></div><b>'+title+' <span>↗</span></b><em>'+desc+'</em></button>').join('')+'</div><div class="hubFoot">Educational use · Illustrations and labels await clinical review</div>'
  rows.forEach(([k])=>$('to-'+k).onclick=()=>go(k))
@@ -75,7 +85,7 @@ function menu(home){
 function enter(dest,change,saved){
  go=change;active=dest;root.hidden=false
  if(!root.parentNode)$('innerAcademy').append(root)
- if(dest==='maps'){root.append($('mapShelf'));$('mapShelf').hidden=false;return}
+ if(dest==='systems'){root.append($('mapShelf'));$('mapShelf').hidden=false;return}
  if($('mapShelf').parentNode===root){$('organHome').append($('mapShelf'));$('mapShelf').hidden=true}
  if(dest==='home'||dest==='labs')return menu(dest==='home')
  subject=saved?.subject??0;step=saved?.step??(dest==='pathology'?1:0);pins=true;render()
@@ -138,9 +148,9 @@ function render(){
  if(radio){
  const [label,key,ref,t,d,k,points]=items[subject]
  title=t;desc=d;organ=k;keys=points.map(v=>v[0]);info=points[step][5];note='Markers show approximate regions across different views and subjects. The reference is an AI illustration.'
- figures=frame(label,img[key])+frame('Anatomy reference',medicalPlates[ref],'ref')
+ figures=frame(label,img[key])+frame('Anatomy reference',(visuals.files[ref]||medicalPlates[ref]),'ref')
  setup=()=>[viewer('main',points.map(v=>[v[1],v[2],v[0]]),1,undefined,choose),viewer('ref',points.map(v=>[v[3],v[4],v[0]]),1,undefined,choose)]
- src=credit(key)+' · '+link(refs[Math.min(subject,2)],'RadiologyInfo')
+ src=credit(key)+' · '+link(refs[subject<4?[0,1,1,2][subject]:Math.min(subject-4,2)],'RadiologyInfo')
  }else if(path){
  const [name,file,k,t,n,url,steps]=items[subject]
  title=t;desc=n;organ=k;keys=steps.map(v=>v[0]);info=steps[step][1]+' '+steps[step][2];note='AI teaching illustrations · Selected appearances, not a clinical staging scale.'
@@ -156,7 +166,7 @@ function render(){
  src=(step?credit(key)+' · ':'')+link(refs[subject+3],'OpenStax')
  }
  const heading=topics.find(v=>v[0]===active)[1]
- root.innerHTML='<div class="sTop"><h1>'+heading+' Lab</h1>'+tabs(items.map(v=>v[0]),subject,'sSubject')+'</div><div class="sBody"><div class="sImages '+(radio||path?'sPair':'')+'">'+figures+'</div><aside><div class="caps">'+(radio?'Find a landmark':path?'Compare changes':'Explore by scale')+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+tabs(keys,step,'sStep')+'<div id="sRead" aria-live="polite"><b>'+keys[step]+'</b><p>'+info+'</p></div>'+button('sOpen','Open organ lab ↗')+'</aside><div class="sBottom">'+(path?'<label>Compare <input id="stageRange" type="range" min="0" max="2" step="1" value="'+step+'"></label>':button('sLess','−')+'<b id="sZoom">1×</b>'+button('sMore','+')+button('sReset','Fit')+button('sPins',pins?'Hide markers':'Show markers'))+'</div></div><p class="sNote">'+note+' Pending clinical review.</p><div class="sCredit">'+src+'</div>'
+ root.innerHTML='<div class="sTop"><h1>'+heading+' Lab</h1>'+tabs(items.map(v=>v[0]),subject,'sSubject')+'</div><div class="sBody"><div class="sImages '+(radio||path?'sPair':'')+'">'+figures+'</div><aside><div class="caps">'+(radio?'Find a landmark':path?'Compare changes':'Explore by scale')+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+tabs(keys,step,'sStep')+'<div id="sRead" aria-live="polite"><b>'+keys[step]+'</b><p>'+info+'</p></div>'+button('sOpen',organ==='systems'?'Open systems ↗':'Open organ lab ↗')+'</aside><div class="sBottom">'+(path?'<label>Compare <input id="stageRange" type="range" min="0" max="2" step="1" value="'+step+'"></label>':button('sLess','−')+'<b id="sZoom">1×</b>'+button('sMore','+')+button('sReset','Fit')+button('sPins',pins?'Hide markers':'Show markers'))+'</div></div><p class="sNote">'+note+' Pending clinical review.</p><div class="sCredit">'+src+'</div>'
  root.classList.toggle('sNoPins',!pins)
  bind('sSubject',i=>{subject=i;step=path?1:0;render()})
  bind('sStep',choose)
@@ -177,11 +187,11 @@ function render(){
 }
 function scanQuiz(index){
  const [label,key,,heading,,,points]=scans[index]
- const [w,h]=[[1929,2207],[646,468],[645,702],[1433,1534]][index]
- return [[heading,'Clinical image · '+label,points.map(([x,y,,,text,detail])=>[x*w/100,y*h/100,text,detail]),img[key],w,h]]
+ const [w,h]=[[1200,2675],[2989,3863],[1188,822],[2144,1564],[1929,2207],[646,468],[645,702],[1433,1534]][index]
+ return [[heading,'Clinical image · '+label,points.map(([text,x,y,,,detail])=>[x*w/100,y*h/100,text,detail]),img[key],w,h]]
 }
 function sources(){
- show('<div class="caps">Medical Media · Teaching collection</div><h2>Images and sources</h2><p>The clinical images are public teaching files from Wikimedia Commons. Select a credit to see the original and its licence. Markers, display zoom and comparisons are educational overlays. The anatomy and pathology illustrations are AI-generated and await clinical review. Use for learning only.</p>'+Object.keys(credits).map((key,i)=>'<p>'+['Chest X-ray','Head CT','Sagittal MRI','Axial MRI','Renal cortex','Liver zones','Hepatocytes','Ileal villi'][i]+' · '+credit(key)+'</p>').join('')+'<h3>Reading</h3>'+refs.map((r,i)=>link(r,['Chest radiography','Head CT','Brain MRI','Nephron','Liver','Intestines'][i])).join(' · ')+'<p>'+patterns.map(v=>link(v[5],v[3])).join(' · ')+'</p>')
+ show('<div class="caps">Medical Media · Teaching collection</div><h2>Images and sources</h2><p>The clinical images are teaching files from Wikimedia Commons and Life. Select a credit to see the original and its licence. Markers, display zoom and comparisons are educational overlays. The anatomy and pathology illustrations are AI-generated and await clinical review. Use for learning only.</p>'+Object.keys(credits).map((key,i)=>'<p>'+['Chest X-ray','Head CT','Sagittal MRI','Axial MRI','Renal cortex','Liver zones','Hepatocytes','Ileal villi'][i]+' · '+credit(key)+'</p>').join('')+'<h3>Reading</h3>'+refs.map((r,i)=>link(r,['Chest radiography','Head CT','Brain MRI','Nephron','Liver','Intestines','Trauma X-ray','CT renderings','Sodium MRI','Whole-body CT'][i])).join(' · ')+'<p>'+patterns.map(v=>link(v[5],v[3])).join(' · ')+'</p>')
 }
 return {routes,enter,leave,sources,scanQuiz,scanSource:i=>credit(scans[i][1]),snapshot:()=>({subject,step})}
 })()

@@ -268,8 +268,9 @@ document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden)stop
 document.addEventListener('keydown',e=>{if(!desk.hidden&&!panel.open&&e.target===document.body&&screen==='beat'){if(e.code==='Space'){e.preventDefault();$('aPlay').click()}if(e.code==='ArrowRight')$('aStep').click()}})
 function navigate(){
  const target=location.hash.slice(1),inside=insidePath(target)
- if(target==='map-muscles-rear'){change('maps');visuals.open('muscles',1);return}
- if(target.startsWith('map-')&&Object.hasOwn(visuals.maps,target.slice(4))){change('maps');visuals.open(target.slice(4));return}
+ if(target==='maps')return change('systems')
+ if(target==='map-muscles-rear'){change('systems');visuals.open('muscles',1);return}
+ if(target.startsWith('map-')&&Object.hasOwn(visuals.maps,target.slice(4))){change('systems');visuals.open(target.slice(4));return}
  if(inside){if(screen!=='sub'||selected!==inside[0]||station()!==inside[1])change('sub',inside);return}
  if(target==='study'){desk.hidden=true;screen='sub';return}
  change(studies.routes(target)||abdominal(target)||validOrbit(target)||['brain','lung','beat','home','sub','review','heart'].includes(target)?target:'home')

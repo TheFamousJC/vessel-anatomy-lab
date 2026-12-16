@@ -123,7 +123,7 @@ points=[[209,56,'Bronchial lumen'],[110,97,'Cilia','Coordinated beating moves mu
 }
 return [title,'Teaching section · Relative sizes exaggerated',points,'<svg viewBox="0 0 440 440">'+art+'</svg>',440,440]}
 function plates(n){
-if(/^scan[0-3]$/.test(n))return studies.scanQuiz(+n.slice(-1))
+if(/^scan[0-7]$/.test(n))return studies.scanQuiz(+n.slice(-1))
 if(Object.hasOwn(visuals.data,n))return visuals.deck(n)
 let organ=n===1||n===2?0:n===4?2:n===0||n===3?1:-1
 if(organ>=0)return sets[organ].map(([title,caption,items])=>[title,caption,items,medicalPlates[organ],600,600]).concat([organ===0?sectional(2):organ===1?chambers():micro(),tissue(organ)]).concat((organ===0?['synapse','cerebral']:organ===1?['chambers','mitral','coronary']:['airway','airspaces']).flatMap(visuals.deck))
@@ -135,16 +135,16 @@ return data}
 function shuffle(a){let b=a.slice();for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[k],b[j]]=[b[j],b[k]]}return b}
 function start(route,round=0,inspect=false,layout){
 if(route==='muscles')history.replaceState(history.state,'',round?'#map-muscles-rear':'#map-muscles')
-const scan=/^scan[0-3]$/.test(route)
+const scan=/^scan[0-7]$/.test(route)
 let deck=plates(route),[name,orientation,parts,img,w,h]=deck[round],picked=-1,placed=new Set(),errors=0,missed=new Set()
 let order=layout||shuffle(parts.map((_,i)=>i)),numbers=parts.map((_,i)=>order.indexOf(i)+1)
 let bank=shuffle(order)
 panel.classList.add('wide','practical')
-show(`<div id="labelling" class="${visuals.maps[route]?'mapPractical':''}"><div class="caps">Medical Media　 /　 ${inspect?'Anatomy atlas':'Label practical'}</div>
+show(`<div id="labelling" data-view="${route}" class="${visuals.maps[route]?'mapPractical':''}"><div class="caps">Medical Media　 /　 ${inspect?'Anatomy atlas':'Label practical'}</div>
 <h2>${route==='muscles'?'Muscles · '+name:name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
 <div class="plateGrid"><div><div id="board" style="aspect-ratio:${w}/${h}">${img.startsWith('<')?img:'<img src="'+img+'" alt="'+name+'" draggable="false">'}
 ${parts.map(([x,y],i)=>'<button class="target" data-spot="'+i+'" aria-label="Target '+numbers[i]+'" style="left:'+100*x/w+'%;top:'+100*y/h+'%">'+numbers[i]+'</button>').join('')}</div>
-<div class="plateCaption">${orientation} · ${scan?'Teaching scan':medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
+<div class="plateCaption">${orientation} · ${scan?'Teaching scan':route==='male'?'Anatomical diagram':route==='skeleton'?'AI illustration':medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
 <div class="tray"><div id="meter"></div><progress max="${parts.length}" value="0"></progress><p id="feedback" aria-live="polite"></p><div id="bank">${(inspect?order:bank).map(i=>'<button draggable="'+!inspect+'" data-word="'+i+'"><span>'+(inspect?numbers[i]:'＋')+'</span>'+parts[i][2]+'</button>').join('')}</div>
 <div id="qActions"><button id="magnify">Magnify</button><button id="qRetry">Restart</button><button id="qReveal">${inspect?'Quiz me':'Show labels'}</button><button id="qNext" hidden>Next plate →</button></div></div></div>
 <div class="plateCaption">Illustrative anatomy · Pending clinical review · ${scan?studies.scanSource(+route.slice(-1)):visuals.data[route]?visuals.link(route):abdomen.key(route)?abdomen.references(abdomen.labs[abdomen.key(route)]):`<a href="https://www.ncbi.nlm.nih.gov/books/NBK470197/" target="_blank" rel="noopener">Lung anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482375/" target="_blank" rel="noopener">Coronary anatomy ↗</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK537247/" target="_blank" rel="noopener">Cortex ↗</a>`}</div></div>`)
