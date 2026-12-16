@@ -104,3 +104,7 @@
 @media(prefers-reduced-motion:no-preference){#wholeArt img{animation:arrive .45s ease-out}@keyframes arrive{from{opacity:.15;transform:translateY(8px)}}}
 
 #academy .paths small{font-size:14px} .welcome+.hubFoot{margin-top:22px} #content #labelling[data-view=Skeleton i] #board:has(svg){max-width:min(100%,40vh)}
+
+#content #labelling:is([data-view=skin],[data-view=alimentary]) #board:has(svg){max-width:100%} @media(max-width:780px){#content #labelling:is([data-view=skin],[data-view=alimentary]) #board{max-width:100%}#content #labelling:is([data-view=skin],[data-view=alimentary]) #board .target{width:18px;height:18px;font-size:10px}}
+
+#content #labelling:is([data-view=skin],[data-view=alimentary]) #board{width:100%} #panel.practical:has([data-view=alimentary]),#panel.practical:has([data-view=skin]){width:min(1100px,96vw)}

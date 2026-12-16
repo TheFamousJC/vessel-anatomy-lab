@@ -9,7 +9,7 @@ Select a layer on the welcome page or launch the online [3D animation by AVRcont
 ## Choose where to start
 
 - **[Organs](https://thefamousjc.github.io/vessel-anatomy-lab/#organs)** — Explore the brain, lungs, heart, liver, kidneys and digestive tract. Follow 27 submarine routes through 160 stations, or orbit a model to study its surface.
-- **[Systems](https://thefamousjc.github.io/vessel-anatomy-lab/#systems)** — Identify landmarks on the spine, skeleton, muscles, blood vessels, nerves, lymphatics, respiratory tract, urinary tract, endocrine glands and female and male reproductive systems. Explore six regional views of the skeleton. Switch between [front](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles) and [rear](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles-rear) muscle views.
+- **[Systems](https://thefamousjc.github.io/vessel-anatomy-lab/#systems)** — Identify landmarks on the spine, skeleton, muscles, blood vessels, nerves, lymphatics, respiratory tract, urinary tract, endocrine glands and female and male reproductive systems. Study [skin, hair and nails](https://thefamousjc.github.io/vessel-anatomy-lab/#map-skin) and follow the [digestive system](https://thefamousjc.github.io/vessel-anatomy-lab/#map-alimentary) from mouth to rectum, including the accessory organs. Explore six regional views of the skeleton. Switch between [front](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles) and [rear](https://thefamousjc.github.io/vessel-anatomy-lab/#map-muscles-rear) muscle views.
 - **[Labs](https://thefamousjc.github.io/vessel-anatomy-lab/#labs)** — Compare clinical images, investigate disease patterns and move between whole organs and microscopy.
 
 ## Interactive labs
@@ -24,7 +24,7 @@ Choose **Quiz me** to drag a label to a numbered target, or tap the label and th
 
 ## Running offline
 
-Open the standalone HTML file (about 101 MB) in a modern browser, or keep the repository files together and open `index.html`. For still submarine views, open [study mode](https://thefamousjc.github.io/vessel-anatomy-lab/#study).
+Open the standalone HTML file (about 103 MB) in a modern browser, or keep the repository files together and open `index.html`. For still submarine views, open [study mode](https://thefamousjc.github.io/vessel-anatomy-lab/#study).
 
 ## Image credits and limitations
 

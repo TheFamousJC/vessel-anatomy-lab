@@ -19,7 +19,7 @@ function credit(key){
 }
 const topics=[
  ['organs','Organs',()=>medicalPlates[1],'Explore six organs and follow a submarine inside or around them.'],
- ['systems','Systems',()=>visuals.files.muscles,'Identify landmarks in 11 illustrated views and test your recall.'],
+ ['systems','Systems',()=>visuals.files.muscles,'Identify landmarks in 13 atlas topics and test your recall.'],
  ['labs','Labs',()=>img.brainmr,'Read scans, compare disease patterns and examine tissue.'],
  ['radiology','Radiology',()=>img.chest,'Match X-ray, CT and MRI landmarks with anatomical illustrations.'],
  ['pathology','Pathology',()=>visuals.files.coronary,'Compare healthy tissue with changes in the heart, liver and lungs.'],
