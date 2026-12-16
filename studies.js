@@ -66,9 +66,9 @@ const patterns=[
  ['Focal loss','Local destruction of alveolar walls produces enlarged air spaces alongside relatively preserved tissue.','Find the enlarged spaces near intact smaller alveoli.'],
  ['Extensive loss','Coalescing air spaces leave less surface for gas exchange. Elastic recoil is reduced.','Compare the remaining tissue partitions with the healthy field.']]]]
 const slides=[
- ['Kidney','kidneys',4,'cortex','cortex','Renal cortex','Locate the outer cortex on the cut kidney. It contains renal corpuscles and convoluted tubules.','The green-stained vessel wall stands out among tubule profiles. Find the pale lumina surrounded by epithelial cells.','Inspect the dark oval nuclei around a tubular lumen. Small red blood cells occupy nearby vessels.',[87,22],[68,32],[35,42]],
- ['Liver','liver',3,'zones','hepatic','Hepatic tissue','Blood from the portal vein and hepatic artery reaches sinusoids between plates of hepatocytes.','This reticulin stain shows the portal area and central vein. Follow the numbered zones from portal inflow to venous outflow.','This separate H&E field shows pink cytoplasm and purple nuclei. Look for the darker nucleolus within a nucleus.',[32,38],[70,81],[31,59]],
- ['Small intestine','digestive',5,'ileum','ileum','Terminal ileum','The terminal ileum connects the small bowel to the caecum. Villi increase the surface available for absorption.','Each island is a cross-section of a villus. Trace the epithelial border around its connective tissue core.','Compare the dark epithelial nuclei with the pale mucus-filled portions of goblet cells along the border.',[54,62],[46,59],[45,54]]]
+ ['Kidney','kidneys','cortex','cortex','Renal cortex','Locate the outer cortex on the cut kidney. It contains renal corpuscles and convoluted tubules.','The green-stained vessel wall stands out among tubule profiles. Find the pale lumina surrounded by epithelial cells.','Inspect the dark oval nuclei around a tubular lumen. Small red blood cells occupy nearby vessels.',[87,22],[68,32],[35,42]],
+ ['Liver','liver','zones','hepatic','Hepatic tissue','Blood from the portal vein and hepatic artery reaches sinusoids between plates of hepatocytes.','This reticulin stain shows the portal area and central vein. Follow the numbered zones from portal inflow to venous outflow.','This separate H&E field shows pink cytoplasm and purple nuclei. Look for the darker nucleolus within a nucleus.',[32,38],[70,81],[31,59]],
+ ['Small intestine','digestive','ileum','ileum','Terminal ileum','The ring shows the approximate region of the distal small bowel. The terminal ileum connects the small bowel to the caecum. Villi increase the surface available for absorption.','Each island is a cross-section of a villus. Trace the epithelial border around its connective tissue core.','Compare the dark epithelial nuclei with the pale mucus-filled portions of goblet cells along the border.',[36,68],[46,59],[45,54]]]
 const refs=['https://www.radiologyinfo.org/en/info/chestrad','https://www.radiologyinfo.org/en/info/headct','https://www.radiologyinfo.org/en/info/mri-brain','https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney','https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder','https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines']
 const root=document.createElement('section')
 root.id='studyHub';root.hidden=true
@@ -157,11 +157,11 @@ function render(){
  figures=crop(file(),0,'Healthy reference')+crop(file(),step,steps[step][0])
  src=link(url,subject===1?'NIDDK':'NHLBI')
  }else{
- const [name,k,ref,tissue,cell,t,a,b,c,...targets]=items[subject]
+ const [name,k,tissue,cell,t,a,b,c,...targets]=items[subject]
  title=t;organ=k;keys=['Whole organ','Tissue','Cells'];desc='Choose a scale, then zoom and drag to inspect the field.';info=[a,b,c][step]
  note='The organ is an AI illustration. Micrographs are separate teaching examples. Zoom is digital and does not indicate optical magnification.'
  const key=step===2?cell:tissue
- figures=frame(step===0?name:step===1?'Tissue section':'Cell detail',step===0?medicalPlates[ref]:img[key])
+ figures=frame(name+' · '+(step===0?'Whole organ':step===1?'Tissue section':'Cell detail'),step===0?abdomen.labs[k].image:img[key])
  setup=()=>[viewer('main',[[...targets[step],keys[step]]],step===2?[3,1.6,4][subject]:1,targets[step])]
  src=(step?credit(key)+' · ':'')+link(refs[subject+3],'OpenStax')
  }
