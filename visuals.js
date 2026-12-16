@@ -1,5 +1,5 @@
 const visuals=(()=>{
-const files={mitral:'mitral.png',coronary:'coronary.png',glomerulus:'glomerulus.png',spine:'spine.png',skeleton:'skeleton.png',muscles:'muscles.png',vessels:'vessels.png',nerves:'nerves.png',chambers:'chambers.png',airway:'airway.png',airspaces:'airspaces.png',synapse:'synapse.png',cerebral:'cerebral.png'}
+const files={posterior:'posterior.png',mitral:'mitral.png',coronary:'coronary.png',glomerulus:'glomerulus.png',spine:'spine.png',skeleton:'skeleton.png',muscles:'muscles.png',vessels:'vessels.png',nerves:'nerves.png',chambers:'chambers.png',airway:'airway.png',airspaces:'airspaces.png',synapse:'synapse.png',cerebral:'cerebral.png'}
 const maps={
  spine:['Spine','Lateral · Anterior to the left · Regional guide only, not for counting levels','7-3-the-vertebral-column',[
  [394,47,'Atlas region','The first cervical vertebra supports the skull.'],[390,202,'Cervical spine','The neck normally has seven vertebrae.'],[555,368,'Spinous process','Posterior projection for attachment of muscles and ligaments.'],[494,484,'Thoracic spine','The thoracic region articulates with ribs.'],[493,642,'Intervertebral foramen','Opening between adjacent vertebrae for a spinal nerve.'],[431,750,'Intervertebral disc','A fibrocartilaginous joint between vertebral bodies.'],[395,855,'Vertebral body','Anterior weight-bearing portion.'],[379,1015,'Lumbar spine','Large vertebral bodies support the trunk.'],[395,1143,'Lumbosacral disc','Between the final lumbar vertebra and sacrum.'],[515,1242,'Sacrum','Fused vertebrae forming the posterior pelvis.'],[548,1448,'Coccyx','Terminal segment of the vertebral column.']]],
@@ -24,19 +24,35 @@ const details={
  airspaces:['Alveoli','Healthy · Emphysema · Pneumonia','22-4-gas-exchange',[[88,95,'Alveolar air space'],[117,145,'Alveolar septum'],[320,97,'Enlarged air space'],[254,95,'Residual septum'],[494,136,'Inflammatory exudate']]]
 }
 const data={...maps,...details}
-function deck(k){const [title,caption,,points]=data[k];return [[title,caption,points,files[k],maps[k]?1024:600,maps[k]?1536:k==='airway'?300:k==='airspaces'||k==='coronary'?200:600]]}
+const rear=[
+ [476,246,'Trapezius','Broad superficial muscle of the neck and upper back.'],
+ [680,303,'Posterior deltoid','Posterior fibres help extend the arm at the shoulder.'],
+ [411,313,'Infraspinatus','A rotator cuff muscle that laterally rotates the arm.'],
+ [691,406,'Triceps brachii','Extends the forearm at the elbow.'],
+ [446,443,'Latissimus dorsi','Extends, adducts and medially rotates the arm.'],
+ [761,570,'Forearm extensors','Posterior forearm group acting on the wrist and digits.'],
+ [574,687,'Gluteus maximus','Extends and laterally rotates the thigh.'],
+ [392,866,'Biceps femoris','Lateral hamstring muscle that flexes the knee.'],
+ [580,842,'Semitendinosus','A medial hamstring that extends the hip and flexes the knee.'],
+ [590,1128,'Medial gastrocnemius','The inner head of the superficial calf muscle.'],
+ [370,1112,'Lateral gastrocnemius','The outer head of the superficial calf muscle.'],
+ [650,1252,'Soleus','Deep to gastrocnemius, visible here beside the tendon.'],
+ [392,1360,'Achilles tendon','Connects the calf muscles to the calcaneus.']]
+function deck(k){
+ if(k==='muscles')return [['Front','Anterior · Patient right on your left',maps.muscles[3],files.muscles,1024,1536],['Rear','Posterior · Patient right on your right',rear,files.posterior,1024,1536]]
+ const [title,caption,,points]=data[k];return [[title,caption,points,files[k],maps[k]?1024:600,maps[k]?1536:k==='airway'?300:k==='airspaces'||k==='coronary'?200:600]]}
 function link(k){return '<a target="_blank" rel="noopener" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/'+data[k][2]+'">OpenStax · Anatomy & Physiology ↗</a>'}
 function home(el){
- el.insertAdjacentHTML('beforeend','<section id="mapShelf"><div class="caps">Interactive atlas</div><h2>Body maps</h2><div>'+Object.entries(maps).map(([k,[name,,,parts]])=>'<button id="map-'+k+'"><img loading="lazy" src="'+files[k]+'" alt=""><b>'+name+'</b><small>'+parts.length+' labels ↗</small></button>').join('')+'</div></section>')
+ el.insertAdjacentHTML('beforeend','<section id="mapShelf"><div class="caps">Interactive atlas</div><h2>Body maps</h2><div>'+Object.entries(maps).map(([k,[name,,,parts]])=>'<button id="map-'+k+'"><img loading="lazy" src="'+files[k]+'" alt=""><b>'+name+'</b><small>'+(k==='muscles'?'Front & rear · '+(parts.length+rear.length):parts.length)+' labels ↗</small></button>').join('')+'</div></section>')
  el.querySelector('p').insertAdjacentHTML('beforeend','<button id="jumpMaps">Body maps ↓</button>')
  $('jumpMaps').onclick=()=>{$('mapShelf').tabIndex=-1;$('mapShelf').focus();$('mapShelf').scrollIntoView({block:'start'})}
  for(const k in maps)$('map-'+k).onclick=()=>open(k)
 }
-function open(k){
+function open(k,round=0){
  if(!Object.hasOwn(maps,k))return
  history.replaceState(history.state,'','#map-'+k)
- anatomyQuiz.start(k,0,true)
- panel.addEventListener('close',()=>{if(location.hash==='#map-'+k)history.replaceState(history.state,'','#home')},{once:true})
+ anatomyQuiz.start(k,round,true)
+ panel.addEventListener('close',()=>{if(location.hash==='#map-'+k||(k==='muscles'&&location.hash==='#map-muscles-rear'))history.replaceState(history.state,'','#home')},{once:true})
 }
 
 // Keep the original animated models available under each illustration.

@@ -133,12 +133,13 @@ if(abdomen.key(n))data.unshift(abdomen.plate(n))
 return data}
 function shuffle(a){let b=a.slice();for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[k],b[j]]=[b[j],b[k]]}return b}
 function start(route,round=0,inspect=false,layout){
+if(route==='muscles')history.replaceState(history.state,'',round?'#map-muscles-rear':'#map-muscles')
 let deck=plates(route),[name,orientation,parts,img,w,h]=deck[round],picked=-1,placed=new Set(),errors=0,missed=new Set()
 let order=layout||shuffle(parts.map((_,i)=>i)),numbers=parts.map((_,i)=>order.indexOf(i)+1)
 let bank=shuffle(order)
 panel.classList.add('wide','practical')
 show(`<div id="labelling" class="${visuals.maps[route]?'mapPractical':''}"><div class="caps">Medical Media　 /　 ${inspect?'Anatomy atlas':'Label practical'}</div>
-<h2>${name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
+<h2>${route==='muscles'?'Muscles · '+name:name}</h2><div id="plateMenu" ${deck.length===1?'hidden':''}>${deck.map(([n],i)=>'<button aria-pressed="'+(i===round)+'" data-round="'+i+'">'+n+'</button>').join('')}</div>
 <div class="plateGrid"><div><div id="board" style="aspect-ratio:${w}/${h}">${img.startsWith('<')?img:'<img src="'+img+'" alt="'+name+'" draggable="false">'}
 ${parts.map(([x,y],i)=>'<button class="target" data-spot="'+i+'" aria-label="Target '+numbers[i]+'" style="left:'+100*x/w+'%;top:'+100*y/h+'%">'+numbers[i]+'</button>').join('')}</div>
 <div class="plateCaption">${orientation} · ${medicalPlates.includes(img)?'AI illustration':'Teaching model'}</div></div>
@@ -186,9 +187,10 @@ $('board').ondragover=e=>e.preventDefault()
 $('board').ondrop=e=>{e.preventDefault();if(e.target.closest('.target'))return
 let rect=$('board').getBoundingClientRect(),d=parts.map(([x,y])=>Math.hypot(e.clientX-rect.left-x*rect.width/w,e.clientY-rect.top-y*rect.height/h))
 let m=Math.min(...d);if(m<35)place(d.indexOf(m));else say('Drop directly on a numbered target.')}
-for(let el of content.querySelectorAll('[data-round]'))el.onclick=()=>start(route,+el.dataset.round,inspect)
+for(let el of content.querySelectorAll('[data-round]'))el.onclick=()=>{if(+el.dataset.round!==round)start(route,+el.dataset.round,inspect)}
 $('qRetry').hidden=inspect;$('qRetry').onclick=()=>start(route,round)
 $('qReveal').onclick=()=>start(route,round,!inspect,order)
+if(route==='muscles')$('qNext').textContent=round?'Front view →':'Rear view →'
 $('qNext').onclick=()=>start(route,(round+1)%deck.length)
 update();say(inspect?'Select a name or a number to highlight its location.':'Drag a label onto a number, or tap the label and then the number.')
 }

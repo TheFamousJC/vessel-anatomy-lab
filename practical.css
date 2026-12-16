@@ -37,5 +37,8 @@
 #labelling #board .detailLens{position:absolute;z-index:6;pointer-events:none;width:36%;aspect-ratio:1;background-repeat:no-repeat;box-shadow:0 3px 24px #0009;border:2px solid #8dfce4;border-radius:50%;background-color:#051421}
 #content #labelling #board .target{place-content:center}
 @media(max-width:390px){#content #labelling #board .target{width:18px;height:18px}#board{max-width:min(100%,46vh)}}
+#content .mapPractical #plateMenu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto 12px;gap:8px}
+#content #labelling.mapPractical #plateMenu button{min-height:42px;font-size:16px;justify-content:center}
+
 
 
