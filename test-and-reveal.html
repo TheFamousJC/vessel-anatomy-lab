@@ -1,0 +1,549 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test and Reveal · Anatomy Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061321;color:#edf7ff;font:16px/1.45 system-ui,sans-serif;--mint:#73efce;--edge:#284359}
+main,header,footer{width:min(1160px,94%);margin:auto}
+header,nav,.row,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--edge);justify-content:space-between}
+a{color:var(--mint);text-decoration:none}button,select,input{font:inherit;color:inherit;border:1px solid var(--edge);background:#10263a;border-radius:10px;padding:10px 14px;min-width:0}
+button,select{cursor:pointer}button:hover,a:hover,button:focus-visible{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{color:#042421;background:var(--mint);font-weight:700}
+h1{font-size:clamp(32px,5vw,62px);letter-spacing:-.045em;margin:36px 0 0}h2{font-size:24px;margin:18px 0}h3{margin:0;font-size:20px}
+p,small,footer{color:#abc2d4}small{display:block;margin:6px 0}
+.grid,.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card,.figure,.answers{border-radius:18px;background:#0c2032;border:1px solid var(--edge);padding:20px}
+.card{overflow:hidden}.banner{height:150px;margin:-20px -20px 18px;background:radial-gradient(ellipse at 70%,#234765,#081727);position:relative;overflow:hidden}
+.banner img{width:56%;height:100%;object-fit:contain;position:absolute;right:0}.banner b{position:absolute;left:6%;top:28%;font-size:25px}
+.choice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--edge);color:white}.choice strong{font-size:18px}.choice span{color:var(--mint)}
+nav{margin:18px 0;justify-content:space-between}.row{margin:14px 0}.row select{flex:1;width:100%}
+.study{grid-template-columns:1.23fr 1fr;align-items:start}.figure{background:radial-gradient(ellipse,#19364b,#081a2b);position:sticky;top:6px;z-index:1;padding:12px}
+svg{display:block;width:100%;max-height:57vh;stroke-linejoin:round;stroke-linecap:round}
+.pin{cursor:pointer;outline:none}.pin circle{fill:#071725;stroke:#e7f5fc;stroke-width:1.4}.pin text{font:bold 13px system-ui;fill:white;text-anchor:middle;dominant-baseline:central}
+.pin line{stroke:white;stroke-width:1.6}.pin.active circle,.pin:focus circle,.pin:hover circle{fill:var(--mint);stroke:#062321}.pin.active text,.pin:hover text,.pin:focus text{fill:#062321}
+.answers{padding:14px}.field{display:flex;align-items:center;gap:8px;margin:7px 0;padding:2px;scroll-margin-top:30vh}.field b{width:24px;text-align:center;color:#abc2d4}.field.active b,.field.active{color:var(--mint)}input{flex:1;width:100%;background:#061624;color:white;padding:9px}
+.field i{width:20px;font-style:normal;font-weight:bold}.ok input,.ok i{color:#63ed99}.bad input,.bad i{color:#ff828a}
+input:focus{outline:1px solid var(--mint)}.score{margin-left:auto;font-weight:600}.score strong{color:var(--mint);font-size:23px}
+progress{accent-color:var(--mint);height:7px;width:100%;display:block}footer{font-size:13px;padding:26px 0}summary{cursor:pointer;color:var(--mint)}details{margin:20px 0}li{margin:5px}
+@media(max-width:760px){.grid,.study{grid-template-columns:1fr;gap:10px}header{padding:12px 0;font-size:14px}h2{font-size:20px;margin:10px 0}.card{padding:14px}.banner{height:106px}.figure{top:0;padding:4px}svg{max-height:36vh}.field{scroll-margin-top:40vh}.answers{padding:8px}.score{font-size:13px}button,select{padding:9px}.row{gap:5px}.row select{font-size:14px}.choice strong{font-size:16px}}
+.atlas{background:#081827;border:1px solid #27465a;border-radius:18px;padding:14px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools div{white-space:nowrap}.tools button{padding:4px 11px}
+.scroll{overflow:auto;max-height:74vh;overscroll-behavior-x:contain}
+.canvas{position:relative;display:grid;place-items:center;width:100%;min-height:calc(var(--rows) * 79px);background:#061522;border-radius:12px;container-type:inline-size}
+.drawing{width:54%;aspect-ratio:var(--ratio);position:relative;margin:12px 0}
+.drawing svg{height:100%;width:100%;position:absolute;inset:0;max-height:none;overflow:hidden}
+.lines{pointer-events:none}
+.leader path{vector-effect:non-scaling-stroke;stroke:#031322c9;stroke-width:4}
+.leader path+path{stroke:#f5f7ec;stroke-width:1.55}
+.leader.active path+path{stroke:#4bffda;stroke-width:3}
+.spot{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;min-width:0;padding:0;border-radius:100%;background:#061727;border:2px solid white;box-shadow:0 0 0 1px #071526,0 1px 4px black}
+.spot:before{content:"";position:absolute;inset:-6px}.spot.active{z-index:5;background:#64ffdb;box-shadow:0 0 0 3px #053135,0 0 0 7px #6affdb77}
+.drawing .field{position:absolute;width:42%;transform:translateY(-50%);margin:0;padding:0;gap:0;font-size:clamp(13px,1.36cqw,16px);line-height:1.22;cursor:pointer;background:#10293c;border-radius:8px;overflow-wrap:anywhere}
+.west{right:100%}.east{left:100%}.drawing .field span{padding:7px 9px;width:100%;border:1px solid #345165;border-radius:8px}
+.drawing .field input{border-radius:8px;font:inherit;padding:10px 21px 10px 8px;background:#0f2639}
+.field i{position:absolute;right:4px;text-align:right;pointer-events:none}
+.field.active{outline:2px solid var(--mint);z-index:6}
+.readout{min-height:26px;color:var(--mint);text-align:center}
+.canvas:has(.active) .leader:not(.active){opacity:.44}
+.canvas:has(.active) .spot:not(.active){opacity:.7}
+@media(max-width:780px){
+.atlas{padding:7px}.tools h3{font-size:15px}.tools button{padding:5px 8px}
+.canvas{min-width:680px}.drawing{width:50%;min-height:calc(var(--rows)*75px)}
+.drawing .field{width:49%;font-size:13px}
+.drawing .field input{font-size:16px}
+.scroll{max-height:65vh}
+}
+.canvas{min-width:0;min-height:0}
+.drawing{min-height:0}
+.drawing .field input{min-height:40px}
+.drawing .field span{hyphens:auto}
+@container (max-width:550px){
+.drawing .field span{font-size:11px;padding:5px 3px}
+.drawing .field input{font-size:13px;padding:7px 4px}
+.drawing .field i{font-size:10px;top:0;right:2px}
+.spot{width:8px;height:8px;border-width:1.5px}
+}
+main:has(.atlas) nav{margin:8px 0}
+main:has(.atlas) h2{margin:6px 0}
+main:has(.atlas) .row{margin:8px 0}
+.canvas{grid-template-columns:minmax(0,1fr)}.drawing{min-width:0;aspect-ratio:auto}
+.match{display:grid;grid-template-columns:clamp(190px,21vw,242px) minmax(0,1fr);gap:12px;align-items:start}
+.match aside{position:sticky;top:6px;z-index:8;background:#0c2032;border:1px solid var(--edge);border-radius:15px;padding:12px}
+.match .atlas{min-width:0}
+.bankHead{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#retry{font-size:12px;padding:5px 8px}
+.words{display:flex;flex-direction:column;gap:6px;max-height:68vh;overflow:auto}
+.words button,.drop{font-size:14px;line-height:1.2;text-align:left;padding:9px;overflow-wrap:anywhere}
+.words button[draggable],.drop[draggable=true]{cursor:grab}
+.words button.used:not([aria-pressed=true]){background:#071724;color:#aec4d1}
+.words button.right:not([aria-pressed=true]){color:#82efb2}
+.drawing .drop{width:100%;min-height:38px;font:inherit;padding:8px;border:1px dashed #638da6;color:#c1d5e0}
+.drawing .ok .drop{color:#78ffae;background:#093b2d;border:1px solid #52dd91}
+.drawing .bad .drop{color:#ff939c;background:#441c2b;border:1px solid #ff707f}
+@container(max-width:550px){.drawing .drop{font-size:11px;padding:5px 3px}}
+@media(max-width:920px){
+.match{display:block}.match aside{margin-bottom:8px;padding:8px;top:0}
+.words{flex-direction:row;overflow-x:auto}.words button{flex:none;max-width:185px;font-size:13px}
+.remaining{position:absolute;top:6px;right:105px}.modes{gap:6px}.modes button{font-size:14px}
+}
+</style>
+<header><a href="index.html#home">← Anatomy Academy</a><a href="#">Test and Reveal</a></header>
+<main></main>
+<footer>AI-assisted illustrations with schematic overlays · Not to scale · Draft anatomy and label positions require clinical review.
+<details><summary>Study sources and terminology</summary>Based on the 2026–2027 abdominal and thoracic course checklists. Each pointer represents one checklist entry, including paired structures. Some combined entries show a representative part. The checklist’s lateral umbilical fold overlies the inferior epigastric vessels. Standard spellings and common abbreviations are accepted.
+<p>Further reading at TeachMeAnatomy · <a href="https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/">Abdominal wall</a> · <a href="https://teachmeanatomy.info/abdomen/vasculature/arteries/coeliac-trunk/">Coeliac trunk</a> · <a href="https://teachmeanatomy.info/thorax/bones/ribcage/">Ribs</a> · <a href="https://teachmeanatomy.info/thorax/organs/heart/heart-valves/">Heart valves</a> · <a href="https://teachmeanatomy.info/thorax/organs/lungs/">Lungs</a> · <a href="https://teachmeanatomy.info/thorax/areas/posterior-mediastinum/">Mediastinum</a> · <a href="https://teachmeanatomy.info/thorax/muscles/diaphragm/">Diaphragm</a></p></details></footer>
+<script>
+const terms=[["External oblique muscle + aponeurosis", "Rectus abdominis muscle", "Internal oblique muscle + aponeurosis", "Tendinous intersections", "Transversus abdominis muscle + aponeurosis", "Pyramidalis muscle", "Inferior epigastric vessels", "Subcostal nerve", "Superior epigastric vessels", "Iliohypogastric nerve", "Thoraco-abdominal nerves", "Ilioinguinal nerve", "Camper fascia", "Medial umbilical ligament + fold", "Scarpa fascia", "Lateral umbilical ligament + fold", "Umbilicus", "Falciform ligament", "Linea alba", "Round ligament of liver (ligamentum teres hepatis)", "Semi-lunar line", "Rectus sheath (anterior + posterior)", "Inguinal canal", "Arcuate line (of Douglas)", "Internal (deep) inguinal ring", "Transversalis fascia", "External (superficial) inguinal ring", "Inguinal ligament (Popart)", "Femoral canal", "Median umbilical ligament + fold", "Triangle of Hasselbach", "Visceral peritoneum", "Gastro-splenic ligament", "Parietal peritoneum", "Gastro-colic ligament", "Greater sac", "Lesser omentum", "Lesser sac (omental bursa)", "Hepato-gastric ligament", "Greater omentum", "Hepato-duodenal ligament", "Gastro-phrenic ligament", "Omental foramen (Foramen of winslow)", "Mesentery"], ["Esophagus", "Duodenum", "Lower esophageal sphincter", "Superior (1st) Part", "Gastroesophageal junction", "Descending (2nd) Part", "Stomach", "Inferior (3rd) Part", "Cardia", "Ascending (4th) Part", "Fundus", "Major duodenal papilla", "Body", "Hepatopancreatic ampulla (Ampulla of Vater)", "Incisura angularis", "Sphincter of Oddi", "Pyloric antrum", "Minor duodenal papilla", "Pylorus", "Ligament of Treitz", "Greater curvature", "Lesser curvature", "Jejunum", "Mesoappendix", "Ileum", "Cecum", "Terminal ileum", "Ascending colon", "Semicircular folds", "Right (hepatic) flexure", "Mesentery of small bowel", "Transverse colon", "Ileo-cecal valve", "Transverse mesocolon", "Appendix vermiform", "Left (splenic) flexure", "Omental appendices (Epiploic appendices)", "Descending colon", "Haustra", "Sigmoid colon", "Rectum", "Sigmoid mesocolon", "Anal canal", "Taeniae coli", "Abdominal aorta", "Ileocolic artery", "Celiac trunk", "Ileal branch", "Left gastric artery", "Colic branch", "Splenic artery", "Appendiceal artery", "Short gastric vessels", "Right colic artery", "Common hepatic artery", "Middle colic artery", "Gastroduodenal artery", "Inferior mesenteric artery", "R & L Gastroepiploic (gastro-omental) artery", "Left colic artery", "Anterior/posterior superior/inferior pancreatico-doudenal arteries", "Sigmoidal arteries", "Superior rectal artery", "Hepatic artery proper", "Marginal artery (of Drummond)", "R gastric A", "Meandering mesenteric artery (Arc of Riolan)", "Superior mesenteric artery", "Superior mesentery vein", "Jejunal + ileal arteries", "Splenic V", "Arterial arcades (anastomotic loops)", "Inferior mesentery vein", "Straight arteries (arteriae rectae)", "Portal V"], ["Spleen", "Anterior coronary ligament", "Pancreas", "Posterior coronary ligament", "Head", "Gallbladder", "Uncinate process", "Fundus", "Neck", "Body", "Body", "Infundibulum", "Tail", "neck", "Main pancreatic duct (virsong)", "R & L hepatic arteries", "Accessory pancreatic duct", "Cystic artery", "Right lobe of liver", "R & L & Middle hepatic veins", "Left lobe of liver", "R & L hepatic bile ducts", "Caudate lobe of liver", "Common hepatic duct", "Quadrate lobe of liver", "Cystic duct", "Umbilical fissure", "Common bile duct", "Ligamentum venosum", "R & L domes of diaphragm", "Esophageal hiatus", "Central tendon of diaphragm", "Aortic hiatus", "R & L crura of diaphragm", "Caval opening", "Inferior phrenic artery & vein", "Abdominal aorta", "Iliacus muscle", "Inferior vena cava", "Iliopsoas muscle", "Renal A & V", "Subcostal nerve", "Gonadal A & V", "L1 spinal N (iliohypogastric N & ilioinguinal N)", "Lumbar artery", "Genitofemoral nerve", "Common iliac artery & vein", "Femoral branch", "Internal iliac artery & vein", "Genital branch", "External iliac artery & vein", "Femoral nerve", "Psoas minor muscle", "Obturator nerve", "Psoas major muscle", "Lateral cutaneous nerve of thigh", "Quadratum lumborum muscle", "Lumbosacral trunk"], ["1st-12th ribs", "Transverse process & facet", "Head of rib", "superior + inferior Articular Process", "Crest of head and Facet", "Superior Articular Facet", "Superior+ Inferior Costal Facet", "Inferior Articular Facet", "Intervertebral Joint", "Neck of rib", "Intervertebral disc", "Tubercle", "Costovertebral joint", "Costal Body (Shaft)", "Sternum", "Costal cartilage", "Body", "Costal groove", "Sternal angle", "Costal margin", "Manubrium", "Intercostal space", "Suprasternal (jugular) notch", "Thoracic vertebra (T1-T12)", "Clavicular notches", "Body of vertebrae", "Xiphoid process", "Pedicle of vertebrae", "Xiphisternal joint", "Lamina of vertebrae", "Clavicle", "Vertebral arch", "Sternoclavicular joint", "vertebral foramen", "Scapula", "Spinous process of vertebrae", "Innermost intercostal M", "Pectoralis major M", "Serratus anterior M", "Pectoralis minor M", "Transversus thoracis M", "External intercostal M & membrane", "Subclavius M", "Internal intercostal M & membrane", "Brachiocephalic Trunk", "Superior (supreme) intercostal A", "R + L common carotid A", "Subcostal A & V", "R.+ L subclavian A", "Internal thoracic A & V", "Pectoral Branch of Thoraco-acromial A", "Lateral thoracic A", "Intercostal Arteries & Veins", "Medial pectoral N", "Long thoracic N", "Lateral pectoral N", "Intercostal nerves"], ["Ascending Aorta", "Pulmonary arteries", "Arch of Aorta", "Superior and Inferior Vena Cava", "Descending Aorta", "R + L Superior pulmonary veins", "Pulmonary trunk", "R + L Inferior Pulmonary veins", "Pericardium", "Base of heart", "Apex of the heart", "Left main coronary artery", "Diagonal branch", "Left anterior descending artery", "Left marginal artery", "Circumflex branch", "Great cardiac vein", "Right coronary artery", "Middle cardiac vein", "Posterior interventricular branch (R posterior descending A)", "Small cardiac vein", "Coronary sinus", "Right atrium", "Right atrioventricular orifice", "Right auricle", "Pectinate muscles", "Opening of coronary sinus", "Sinus venarum", "Fossa ovalis", "Tricuspid valve", "Right cusp", "Anterior cusp", "Left cusp", "Posterior cusp", "Interventricular septum", "Septal cusp", "Conus arteriosus", "Chordae tendineae", "Trabeculae carneae", "Papillary muscles", "Supraventricular crest", "Pulmonary valve", "Septomarginal trabecula", "Anterior cusp", "Left auricle", "Opening of pulmonary veins", "Valve of foramen ovale", "Pectinate muscles", "Chordae tendineae", "Aortic valve", "Mitral valve", "Right cusp", "Anterior cusp", "Left cusp", "Posterior cusp", "Posterior cusp", "Papillary muscle", "Trabeculae carneae", "Aortic vestibule"], ["Main bronchus", "Costal surface", "Lobar Bronchi", "Medial surface", "Root of lung (hilum)", "Pulmonary ligament", "Base of lung", "Costomediastinal Recess", "Apex of lung", "Costodiaphragmatic Recess", "R Superior Lobe", "Horizontal fissure", "R Middle Lobe", "Cardiac impression", "R Inferior Lobe", "Groove for arch of azygos vein", "Oblique fissure", "Groove for Superior vena cava", "L Superior lobe", "Cardiac impression", "L Inferior lobe", "Groove for aortic arch", "Oblique fissure", "Cardiac notch", "lingula", "Groove for thoracic aorta", "Pulmonary artery", "Inf. Pulmonary veins", "Sup. pulmonary Veins", "Mammary glands", "Lactiferous duct", "Nipple", "Cooper\u2019s (suspensory) ligament", "Areola", "Retromammary space"], ["Superior vena cava", "Brachiocephalic trunk", "R + L Internal jugular veins", "Right subclavian artery", "R + L Subclavian veins", "Right common carotid artery", "R + L Barchiocephalic veins", "Left common Carotid artery", "Arch of the Azygos vein", "Left Subclavian artery", "Ascending Aorta", "Internal thoracic artery & vein", "Arch of Aorta", "Pericardicophrenic artery & vein", "R + L Phrenic nerve", "R + L recurrent laryngeal N", "R + L vagus nerve", "Trachea", "Esophagus", "Carina", "Ligamentum arteriosum", "Right & left main bronchus", "Subcostal M", "Thoracic aorta", "Hemiazygos vein", "Posterior intercostal arteries & veins", "Accessory hemiazygos vein", "Superior intercostal vein", "Esophageal Arteries", "Azygos vein", "Intercostal nerves", "Anterior vagal trunk", "Sympathetic trunk", "Greater splanchnic nerve (T5-T9)", "Sympathetic Ganglia", "Lesser splanchnic nerve (T10-T11)", "Esophageal plexus", "Diaphragm", "Esophageal Hiatus", "Aortic hiatus", "Caval Opening", "Cisterna chyli", "Thoracic duct"]];
+const units = [
+'תרגול 1: קיר הבטן הקדמי ופריטונאום','תרגול 2: איברי מערכת העיכול','תרגול 3: כבד, טחול, לבלב, סרעפת וקיר אחורי','תרגול 4: דימות בטן',
+'תרגול 1 – עצמות וקיר בית החזה האנטריורי','תרגול 2 – לב','תרגול 3 – ריאות ושד','תרגול 4 – המדיאסטנום וקיר בית החזה הפוסטריורי'
+].map(title=>({title,maps:[]}))
+// Each target is the checklist index and its x,y anchor on a 400 by 320 plate.
+const palette={m:'#bc5961',p:'#e89b88',b:'#efdbb6',f:'#dbb373',a:'#ee4953',v:'#4199da',n:'#ffdb6e',g:'#76c6a3',d:'#502f43',s:'#95689c',t:'#87b5be',w:'#fff0d7'}
+const draw=str=>str.trim().split('|').map(token=>{
+ const [_,c,size,path]=token.trim().match(/^([a-z])(\d*)(.*)$/)
+ if(path.startsWith('@')){
+ const [cx,cy,rx,ry]=path.slice(1).split(',')
+ return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry||rx}" fill="${palette[c]}" stroke="#422d4055" stroke-width="2"/>`
+ }
+ return `<path fill="${size?'none':palette[c]}" stroke="${size?palette[c]:'#422d4080'}" stroke-width="${size||2}" d="${path}"/>`
+}).join('')
+function plate(i,title,art,points){
+ units[i].maps.push({title,art:draw(art),pins:points.split(' ').map(item=>{
+ const [id,x,y]=item.split(',').map(Number)
+ return {word:terms[i>3?i-1:i][id],id,x,y}
+ })})
+}
+const wall='mM49 30Q200 91 351 30L318 240L200 300L82 240Z|pM135 54H265L233 282H167Z|w5M200 62V292|b4M140 105H260M146 148H254M152 191H248'
+plate(0,'Anterior wall · layered dissection',wall+'|b4M135 54Q160 220 167 282|mM182 269L198 212V275Z|d@200,166,7|fM266 61L350 34L338 113L260 128Z|sM260 128L338 113L327 184L250 202Z|b3M275 82L318 109M293 70L336 97M267 157L319 129M265 177L319 149M260 218H315M255 232H309',
+'0,302,85 2,294,157 4,284,222 1,174,81 3,175,148 5,192,257 16,200,166 18,200,119 20,156,208')
+plate(0,'Deep wall · vessels and nerves',wall+'|a6M111 253Q186 215 177 163M170 60L177 156|v4M102 249Q177 209 169 163M162 60L169 156|n4M51 67L143 103M57 105L148 140M65 142L153 178M334 106Q294 163 246 161M328 168Q289 223 240 220M323 203Q290 251 232 258',
+'6,169,205 8,169,91 10,102,123 7,301,140 9,279,210 11,270,248')
+plate(0,'Fascial layers · superficial to deep','pM45 37H355L325 58H75Z|fM75 58H325V103H75Z|w10M75 110H325|mM75 120H325V208H75Z|b@200,163,77,46|p@200,163,67,36|w7M75 219H325|g5M75 234H325|bM115 252Q200 308 285 252Q200 282 115 252',
+'12,126,79 14,183,110 21,244,126 25,128,219 23,202,278')
+plate(0,'Groin · posterior view',wall+'|b8M78 222L187 286M322 222L213 286|a5M127 245L164 130|gM138 247L173 189L180 270Z|s18M109 218L171 263|d@109,218,10|d@171,263,10|t@137,275,10|w4M200 166V290M200 166L248 267M200 166L290 232',
+'22,139,240 24,109,218 26,171,263 27,99,234 28,137,275 30,167,224 29,200,236 13,238,247 15,265,214')
+const stomach='pM182 74C195 104 217 15 279 53C360 103 293 250 168 241Q121 215 86 226L82 185Q112 174 150 187C228 177 167 127 163 85Z'
+plate(0,'Peritoneal attachments · anterior','b6M35 80Q200 -35 365 80|fM125 174H272L292 275Q212 310 110 272Z|s@333,131,30,66|gM255 82L331 99L314 172L247 155Z|gM213 67L242 29L275 77Z|mM36 55Q141 18 219 72L130 121L35 133Z|w5M133 43L144 103L104 118|gM130 120L201 84L211 194L119 194Z|b11M126 121L117 192|d@105,150,9|'+stomach+'|t18M88 256H306',
+'17,137,70 19,123,110 32,311,122 34,183,248 36,149,137 38,171,159 39,195,281 40,122,166 41,242,45 42,105,150')
+plate(0,'Peritoneal spaces · sagittal','tM50 29H350V288H50Z|dM62 41H338V276H62Z|s@233,103,67,47|p@155,106,54,57|g5M155 49A54 57 0 1 0 156 49|fM315 136L193 190L211 258Z|p@190,220,46,41|d@190,220,26,22',
+'31,103,94 33,55,161 35,107,211 37,251,101 43,262,187')
+plate(1,'Stomach · anterior','p23M172 13V88|'+stomach+'|m6M160 58H184M85 186L90 225',
+'0,172,25 2,172,58 4,172,82 6,255,140 8,200,96 10,255,50 12,275,114 14,150,187 16,122,207 18,88,203 20,238,226 21,187,147')
+const duo='p42M176 56H112Q67 56 67 108V208Q67 255 124 255H237Q283 255 283 170L341 148'
+plate(1,'Duodenal loop',duo+'|b7M281 174L227 25','1,81,237 3,135,56 5,67,142 7,179,255 9,281,212 19,254,98')
+plate(1,'Duodenal wall · duct openings','pM44 26H172V295H44Z|m12M155 30V285|g15M267 21V142L203 195|b13M357 198H200L150 214M327 197L282 102H150|f@192,199,21,25|g10M206 195L148 215|m@146,215,11|m@146,102,9',
+'11,146,215 13,194,199 15,188,179 17,146,102')
+const colon='m35M68 233V79Q68 39 108 54Q207 95 295 44Q337 21 337 70V191C337 257 215 184 212 259V292'
+plate(1,'Small bowel and ileocecal region','fM131 84L323 69L289 255L83 206Z|'+colon+'|p22M239 97C380 112 167 129 186 149S314 157 276 198S181 171 157 194L81 203|gM71 239L131 223L115 281Z|p9M69 245Q81 301 108 278|b6M88 190V214M252 86V108M264 89V111M276 92V114',
+'22,232,132 24,233,196 26,124,198 28,265,101 30,161,114 32,88,202 25,65,228 23,105,253 34,90,283')
+plate(1,'Large bowel · anterior','fM92 58H319L209 134Z|fM304 174L198 189L245 229Z|'+colon+'|b4M61 231V71Q65 38 103 46M320 93H354M320 124H354M320 155H354|f@91,133,9,16|f@92,165,9,16|d12M212 283V305',
+'27,77,173 29,81,53 31,192,71 33,211,108 35,323,43 36,91,133 37,338,180 38,337,109 39,271,219 40,212,262 41,251,193 42,212,296 43,61,108')
+plate(1,'Foregut · arterial tree','a19M205 24V290|a10M205 94L185 124L110 116L58 96L49 46M185 124Q234 146 268 124T359 115|a5M181 123L215 65L272 40M77 106L137 83M107 116L96 181Q210 254 335 153M337 150L361 115L347 60M354 96L320 71M94 159C21 184 112 305 158 243L205 201',
+'44,205,269 46,194,108 48,243,52 50,281,118 52,338,84 54,138,119 56,100,154 58,243,208 60,81,222 63,52,68 65,112,93')
+plate(1,'Midgut · branches and intestinal arcades','a13M211 23L190 136L133 223|a6M198 91L187 44H90M187 44H305M189 133L55 112M165 175L87 212L76 149M87 212L45 250M87 212L113 270M192 126L255 157M178 159L241 197M153 197L217 238Q263 245 241 197Q289 210 255 157M229 239L234 275M250 226L279 255M260 191L309 208M264 168L316 167',
+'67,200,76 45,126,193 47,102,246 49,81,181 51,59,237 53,115,121 55,141,44 69,219,182 71,262,185 73,286,201')
+plate(1,'Hindgut · collateral pathways','a12M186 21V143L243 181L206 290|a6M242 181L304 125L312 61M228 223L304 194M221 248L277 252M73 248V56Q208 90 312 50L326 252M181 65Q221 156 304 125',
+'57,213,161 59,308,98 61,265,208 62,212,275 64,93,61 66,241,124')
+plate(1,'Portal confluence','v18M84 37L183 145L147 278M183 145L355 114|v10M284 127L304 261','68,166,210 70,245,134 72,295,201 74,130,87')
+plate(2,'Pancreas and spleen',duo.replace('283 170L341 148','283 235L341 245')+'|s@345,98,36,72|fM91 121Q124 98 166 135L317 91L307 139L169 178L135 193L177 215Q86 255 91 185Z|w5M318 112L117 166L85 197M119 165L86 140',
+'0,345,87 2,195,155 4,111,184 6,146,219 8,152,151 10,229,143 12,294,112 14,255,129 16,104,153')
+plate(2,'Liver · visceral surface','mM24 144Q42 24 193 42L373 96Q344 218 214 255Q20 304 24 144Z|pM157 98H224V159H157ZM157 176H222V250H157Z|g@146,226,13,52|b6M224 99V254M70 79Q151 20 310 78M61 109Q138 64 209 86|v8M173 49L167 16M173 49L121 44M173 49L251 45',
+'1,250,61 3,118,86 18,90,171 19,168,33 20,281,156 22,188,128 24,190,210 26,224,219 28,224,126')
+plate(2,'Gallbladder and biliary tree','gM112 121C79 135 23 237 82 256Q138 270 129 162L142 134L129 116Z|g11M131 126L158 103L187 139L221 131M222 281V81L160 42M222 81L321 32|a6M264 266V74L193 22M264 74L341 64M235 52L128 87L106 134',
+'5,92,187 7,93,249 9,115,214 11,119,149 13,139,118 15,305,69 17,173,74 21,268,58 23,222,102 25,182,133 27,222,212')
+const diaphragm='mM23 179Q38 10 196 73Q352 9 377 179L248 220L226 297L200 221L168 297L150 221Z|bM86 133Q108 63 195 117Q290 62 315 136Q212 221 86 133Z|d@148,117,15|d@225,161,15|d@198,226,14|a4M196 211L109 175L58 109M199 212L285 177L341 112|v4M197 217L106 180L54 114'
+plate(2,'Diaphragm · inferior aspect',diaphragm,'29,98,76 30,225,161 31,190,134 32,198,226 33,170,256 34,148,117 35,90,158')
+const back='bM173 22H228V240H173Z|mM76 42H130L148 213L50 178Z|pM145 32Q93 153 97 259L71 301L112 307L163 161Z|mM38 178L119 219L83 293Z|mM255 32Q307 153 303 259L329 301L288 307L237 161Z|pM362 178L281 219L317 293Z'
+plate(2,'Posterior wall · vessels',back+'|v13M178 24V181L112 242L62 302M178 181L280 242L332 302M178 92H43M178 92H354M112 242L148 292M280 242L240 292|a13M219 24V177L122 234L67 293M219 177L291 234L341 293M43 77H354M122 234L159 286M291 234L251 286|a4M219 110L275 208M219 139H318|v4M297 92L282 211',
+'36,219,45 38,178,123 40,102,86 42,275,193 44,281,139 46,164,210 48,143,264 50,312,267')
+plate(2,'Posterior wall · lumbar plexus',back+'|b6M158 66L131 220|n5M149 54L48 89M142 94L42 142M142 94L60 163M261 76L281 193L306 269M281 193L250 275M131 109L89 262M157 141L176 273M116 133L43 223M238 170L221 257',
+'37,63,210 39,94,289 41,84,77 43,76,126 45,275,158 47,298,245 49,261,246 51,104,209 52,144,147 53,170,235 54,128,176 55,76,182 56,101,97 57,228,221')
+const ribs=Array.from({length:10},(_,i)=>'b8M183 '+(57+i*18)+'Q'+(65-i*6)+' '+(2+i*22)+' 55 '+(89+i*19)+'M217 '+(57+i*18)+'Q'+(335+i*6)+' '+(2+i*22)+' 345 '+(89+i*19)).join('|')
+plate(4,'Chest wall · anterior',ribs+'|t9M53 239L179 196V55M347 239L221 196V55M221 121L293 113|bM170 37L189 43Q200 57 211 43L230 37L219 91L213 225L201 258L187 225L181 91Z|d3M181 91H219M187 225H214|b13M44 37Q111 12 170 47M230 47Q289 12 356 37',
+'0,89,141 14,205,175 15,221,122 16,200,137 18,200,91 19,109,220 20,200,66 21,119,158 22,200,49 24,223,43 26,201,243 28,201,225 30,95,28 32,170,47')
+plate(4,'Typical rib · medial detail','bM33 113L73 83L97 110L148 121Q178 75 201 124Q342 129 365 269L336 277Q275 159 169 163L89 146L43 157Z|tM33 113L73 83L79 143L43 157Z|d4M36 127L78 114M193 155Q290 163 344 267',
+'2,78,136 4,55,121 5,57,105 7,56,140 9,117,132 11,173,113 13,281,166 17,302,208')
+plate(4,'Thoracic vertebra · superior','bM124 97Q201 8 276 97L268 158L358 179L355 207L270 193L218 231L202 302L179 232L125 193L40 207L38 180L132 158Z|d@200,173,49,38|t@137,177,18,22|t@267,176,18,22|t@346,184,14|t@267,114,12',
+'23,166,111 25,211,91 27,147,143 29,242,203 31,165,218 33,200,171 35,200,262 1,343,184 3,267,176 6,267,114')
+plate(4,'Vertebral joints · lateral','bM59 42H192V143H59ZM59 171H192V272H59Z|tM59 143H192V171H59Z|b35M190 118L289 133L352 189M190 243L276 261|t@205,139,21|b18M207 145L337 80',
+'8,175,153 10,110,157 12,206,139')
+plate(4,'Pectoral region · layered',ribs+'|bM273 52L375 28L329 202Z|mM37 43Q120 83 193 48V203Q71 171 37 43Z|pM308 64L230 127L256 173Z|mM210 208L270 154L239 212Z|m10M244 38L313 30M302 187L362 163M303 210L360 187M303 233L359 211',
+'34,342,84 37,137,116 38,334,198 39,269,118 40,237,192 42,273,34')
+plate(4,'Intercostal space · cross section','b@108,58,64,37|b@108,265,64,37|mM49 95H87V229H49Z|pM90 95H127V229H90Z|mM158 95H189V229H158Z|v@143,106,10|a@143,128,9|n@143,150,7|b12M253 79L365 53M253 138L365 112M253 197L365 171|pM264 78L291 72L351 174L325 181Z',
+'41,69,149 43,109,188 36,172,198 52,143,128 56,143,150')
+const arch='a20M164 255V139C164 64 264 64 264 139V285|a10M188 96L143 49V14M143 49L49 68M213 87V19M238 94L326 47'
+plate(4,'Thoracic supply · anterior',arch+'|a6M86 62L108 270M81 60L43 207M76 68L102 127M112 53L145 102M108 266L46 281|v4M114 57L115 273L50 287|n5M351 68L336 256M308 65L273 156M294 74L311 126',
+'44,168,75 45,137,89 46,212,43 47,73,277 48,96,58 49,109,189 50,91,102 51,51,173 53,284,128 54,343,189 55,304,103')
+const heart='mM87 143C118 91 170 103 197 122C250 73 341 168 304 293C223 298 49 249 87 143Z'
+plate(5,'Heart · great vessels','pM60 128Q188 35 322 124Q371 221 317 307Q23 303 60 128Z|'+arch+'|v24M103 43V254M65 71H331M192 168L223 71|a13M272 124H357M272 153H357|'+heart+'|a18M264 129V183|v24M192 168L223 71',
+'0,164,118 1,293,71 2,197,88 3,103,64 4,264,161 5,340,124 6,204,130 7,340,153 8,69,183 9,221,114 10,302,287')
+plate(5,'Coronary circulation · anterior',heart+'|a8M194 120L228 154L294 281M228 154L291 127M260 139L306 229M242 178L303 201M163 111Q72 174 129 238|v5M279 280L218 159L275 125M142 242Q102 204 116 175',
+'11,211,137 12,278,191 13,258,214 14,299,216 15,260,139 16,241,206 17,111,180 20,122,217')
+plate(5,'Coronary circulation · posterior','mM90 289Q36 91 188 116Q338 73 318 212Q254 271 90 289Z|v16M87 149Q191 199 286 158|a7M303 147L224 191L108 278|v7M95 270L204 178',
+'18,149,224 19,190,217 21,188,178')
+plate(5,'Right atrium · opened','v40M124 22V296|m@196,160,124,113|p@146,138,65,84|mM226 69L344 45L297 119Z|d@254,211,44,29|d@159,217,15|b@197,135,31,41|p@197,136,25,35|b5M253 96L296 144M244 110L281 153M243 128L271 164',
+'22,221,181 23,253,210 24,302,76 25,266,131 26,159,217 27,121,119 28,198,135')
+plate(5,'Left atrium · opened','m@197,159,124,117|pM262 76L357 49L311 141Z|d@125,118,15|d@125,175,15|d@248,118,15|d@248,175,15|bM170 106Q232 152 163 200Q196 151 170 106Z|b5M278 78L308 117M293 72L314 99M312 67L327 90',
+'44,333,71 45,124,119 46,188,151 47,300,104')
+const vent='mM57 63H337L289 294Q77 280 57 63Z|dM87 90H303L272 264Q117 242 87 90Z|pM151 238L149 159L185 245M244 258L239 158L270 261Z|b3M149 164L115 114M149 164L145 119M149 164L179 104M239 162L178 106M239 162L217 106|wM85 86L139 132L163 89L199 115L229 88Z|p6M179 247L212 212L219 251L194 232L187 252'
+plate(5,'Right ventricle · opened',vent+'|v26M274 90V26|p14M164 191L287 205M222 85L241 120',
+'34,312,174 36,274,65 37,134,142 38,205,233 39,158,201 40,231,103 42,223,199')
+plate(5,'Left ventricle · opened',vent+'|a27M272 89V30',
+'48,224,137 56,246,208 57,209,232 58,270,100')
+const valve='m@200,160,134|b@200,160,114|p@200,160,101'
+const tri=valve+'|d5M200 160Q144 170 110 110M200 160Q256 170 290 110M200 160V261'
+plate(5,'Right atrioventricular valve · septum at right',tri.replace('M200 160V261','M200 160L132 236'),'29,200,45 31,200,96 33,127,171 35,256,194')
+plate(5,'Pulmonary outlet · anterior above',tri,'41,101,212 43,200,93 30,146,197 32,257,196')
+plate(5,'Left atrioventricular valve · anterior above',valve+'|d6M99 160Q190 230 301 160','50,200,45 52,200,116 54,200,226')
+plate(5,'Aortic outlet · anterior above',valve+'|d5M200 58V160Q160 188 112 211M200 160Q240 188 288 211','49,200,45 51,145,124 53,256,124 55,200,224')
+const lung='pM35 266Q32 81 122 39Q184 21 180 259Q111 232 35 266Z|pM220 165Q222 12 273 39Q366 93 365 266Q289 233 222 259L224 225Q268 226 220 165Z'
+plate(6,'Lungs · anterior',lung+'|m@159,198,16,33|d4M42 167H132M173 99L66 253M345 129L239 253',
+'10,111,105 11,82,167 12,74,200 13,162,196 14,141,219 16,121,174 18,281,115 20,329,213 22,292,191 23,240,199 24,239,234')
+plate(6,'Pleura and airways','tM21 295Q17 38 125 23Q204 33 192 289Q111 248 21 295Z|'+lung+'|b20M200 28V98L128 145M200 98L279 150|b9M130 142L103 87M129 143L79 174M129 143L104 221|g@128,145,15,18|gM125 161L146 160L139 233Z',
+'0,165,121 1,319,151 2,97,163 4,128,145 5,137,202 6,301,245 7,186,228 8,128,39 9,38,276')
+plate(6,'Medial surfaces · right and left',lung+'|d8M76 86L81 158Q77 89 149 109M252 125Q280 68 317 130L339 235|m@275,187,33,49|m@108,200,30,36|v@135,138,13|a@108,159,10|a@139,180,10|v@282,122,12|a@268,149,10|a@296,157,10',
+'3,139,220 15,117,105 17,78,133 19,276,199 21,286,101 25,330,191 26,135,138 27,139,180 28,108,159')
+plate(6,'Breast · sagittal section','mM68 32H108V288H68Z|tM108 43H136V278H108Z|fM136 43Q285 98 310 160Q290 265 136 278Z|p@296,165,16,36|m@316,165,15,11|p@185,123,39,27|p@201,190,48,28|p@177,226,28,19|b4M140 79L259 116M143 161L262 234M135 201L227 249|w5M178 123L272 164H313M188 197L272 164M172 227L272 164',
+'29,177,186 30,257,158 31,319,165 32,220,102 33,295,143 34,122,165')
+plate(7,'Superior mediastinum · arteries',arch+'|a5M71 64L101 266M319 51L282 272|v5M80 62L109 266M327 49L290 272',
+'1,168,73 3,93,59 5,143,27 7,213,43 9,289,66 10,164,200 11,89,168 12,232,91 13,301,185')
+plate(7,'Superior mediastinum · veins','v20M115 23V99L138 151V282M115 99L30 79M138 151L292 95V25M292 95L370 77|v12M138 202Q68 148 63 269',
+'0,138,246 2,292,48 4,66,87 6,222,120 8,87,192')
+plate(7,'Airways and nerve courses','p32M240 27V292|t32M193 26V164L96 250M193 164L313 250|a16M43 67H115M220 130Q267 50 324 138|b9M270 91L270 220|n5M46 28L56 285M91 21Q162 146 146 290M109 63Q119 142 159 44M328 19L303 287M313 119Q237 195 227 36M367 48L350 294',
+'14,54,188 15,151,65 16,142,209 17,193,82 18,240,247 19,193,164 20,270,161 21,118,230')
+plate(7,'Posterior mediastinum · vessels','p24M204 32V286|a16M248 27V285|v10M151 33V290M300 76V153L151 165M300 278V201L151 190M151 76L69 46V105|a4M249 110H356M249 134H356M249 245H355M248 233L204 263M248 82L204 56|v4M300 116H355M300 140H355M300 252H355|mM309 181L348 181L374 269L349 269Z',
+'22,344,223 23,248,49 24,299,226 25,330,113 26,300,93 27,68,79 28,226,248 29,151,124')
+plate(7,'Posterior mediastinum · nerves and lymph','p37M198 30V290|g7M163 283L172 175L267 79V22|g@162,275,10,21|n5M93 24V278M93 65H26M93 122H25M93 180H27M93 122L151 245M93 205L117 279M178 24L218 147L183 189L194 284M217 29L180 143L215 189L194 226|n@93,65,9|n@93,122,9|n@93,180,9|n@93,205,9',
+'30,49,122 31,193,248 32,93,94 33,133,204 34,93,65 35,106,241 36,199,165 41,162,275 42,250,95')
+plate(7,'Diaphragmatic openings',diaphragm,'37,315,89 38,225,161 39,198,226 40,148,117')
+units[3].maps=units.slice(0,3).flatMap(unit=>unit.maps)
+units[3].maps.unshift({title:'Axial orientation · anterior above, patient right at left',art:draw('b@200,159,187,130|d@200,159,172,116|m@200,251,39,24|b@200,237,25,25|m@151,232,19,28|m@249,232,19,28|mM32 152Q54 44 192 47L212 82L98 194Z|s@332,181,28,48|p@263,99,56,38|d@262,97,45,27|fM122 163L296 142L287 162L125 186Z|a@218,195,12|v@178,192,13'),pins:[[2,18,91,114],[2,0,333,179],[1,6,263,99],[2,2,154,171],[2,36,218,195],[2,38,178,192],[2,54,249,232]].map(([i,id,x,y])=>({word:terms[i][id],x,y}))})
+
+// Source pixel coordinates, measured against each original atlas sheet.
+// Each plate uses its own crop and the original checklist order.
+function atlas(i,j,sheet,box,coords,detail=''){
+ const map=units[i].maps[j]
+ const [x,y,w,h]=box
+ const points=coords.split(' ').map(pair=>pair.split(',').map(Number))
+ if(points.length!==map.pins.length)throw Error(map.title)
+ map.pins.forEach((p,k)=>{[p.x,p.y]=points[k]})
+ map.box=box
+ map.art='<image href="atlas-'+sheet+'.png" width="'+(sheet===6?1536:1254)+'" height="'+(sheet===6?1024:1254)+'"/>'+detail
+}
+const red='#d73b2a',blue='#2b79bb',gold='#ffcf79',cream='#ffdfba'
+function trace(color,width,d){
+ return '<path fill="none" stroke="#260a19" opacity=".48" stroke-width="'+(width+2)+'" d="'+d+'"/><path fill="none" stroke="'+color+'" stroke-width="'+width+'" d="'+d+'"/><path fill="none" stroke="white" opacity=".36" stroke-width="'+width*.22+'" d="'+d+'" transform="translate(-.6,-.7)"/>'
+}
+function tissue(d,fill,opacity=.68){return '<path d="'+d+'" fill="'+fill+'" opacity="'+opacity+'" stroke="#ffdfbc" stroke-width="1.4"/>'}
+atlas(0,0,6,[0,0,512,510],'393,112 365,270 362,378 178,202 169,151 208,461 234,292 235,100 128,313',
+ tissue('M173 492Q205 447 227 395L226 495Z','#bf5338')+trace('#f4b799',1,'M182 490L222 415M194 492L224 426M206 491L225 437M217 491L226 454'))
+atlas(0,1,6,[515,0,507,510],'764,401 778,89 710,183 823,137 817,325 817,433')
+atlas(0,2,6,[1026,0,510,510],'1140,169 1209,208 1261,310 1379,356 1204,399',trace(cream,4,'M1131 410Q1198 407 1262 378'))
+atlas(0,3,6,[0,514,1018,509],'786,740 697,642 873,823 662,689 675,931 762,817 255,809 315,783 155,690',
+ tissue('M700 785L818 838L707 850Z','#c08e6a',.42))
+atlas(0,4,2,[0,0,419,411],'223,55 235,100 346,138 251,244 177,133 207,149 200,359 121,173 299,83 151,191',trace(cream,3,'M222 49Q242 95 232 122')+tissue('M141 191q12 -10 19 0q-8 9 -19 0','#351320',.96))
+atlas(0,5,2,[423,0,407,411],'640,176 474,219 505,389 623,197 656,267')
+atlas(1,0,1,[0,0,417,405],'226,34 232,83 247,105 300,218 268,121 321,56 344,164 167,256 141,308 100,278 239,381 228,194')
+atlas(1,1,1,[420,0,412,405],'499,291 574,84 465,206 589,338 710,278 751,186')
+atlas(1,2,1,[839,0,415,405],'995,269 1031,262 1011,253 1009,167',trace('#dfa37f',4,'M1006 250Q1016 256 1015 276'))
+atlas(1,3,1,[0,408,417,410],'349,532 273,737 133,663 360,584 198,545 99,669 49,688 139,725 121,762',
+ tissue('M99 701L174 697L123 750Z','#dfaa5d')+trace(cream,2,'M339 566Q361 568 370 584M337 575Q356 579 363 592M334 584Q349 590 355 601')+tissue('M81 663Q98 647 115 667Q95 686 81 663','#a54b39'))
+atlas(1,4,1,[419,408,413,410],'465,558 498,440 629,450 610,508 752,431 689,504 757,603 775,541 695,705 604,751 653,666 609,800 475,550',
+ tissue('M517 483Q605 524 735 478L606 566Z','#e2af66',.5)+tissue('M616 645L709 620L680 683Z','#d79e56',.52))
+atlas(1,5,1,[834,408,420,409],'986,772 980,603 1029,535 1113,625 1187,555 933,579 912,670 1085,665 924,748 934,524 967,549',
+ trace(red,3,'M939 579Q948 545 989 549M921 646Q984 639 1052 658T1157 604M917 687Q902 763 975 744M1170 602L1199 541M1179 575L1211 556'))
+atlas(1,6,1,[0,823,421,431],'204,882 138,1010 135,1060 98,1049 79,1114 99,989 267,943 241,991 295,1066 344,1070',
+ trace(red,3,'M105 1054L79 1114M137 1011L135 1060M119 1020L98 1049M167 962L99 989'))
+atlas(1,7,1,[424,823,401,431],'503,960 580,934 601,1025 482,1147 692,975 620,907')
+atlas(1,8,1,[827,823,427,431],'958,1156 1092,1016 1083,1081 961,969',trace(blue,6,'M1055 1031Q1080 1056 1086 1100'))
+atlas(2,0,2,[836,0,418,410],'1214,139 1052,221 940,263 981,282 983,206 1095,180 1164,160 1022,199 935,249',tissue('M957 259Q973 295 1004 275Q995 304 948 295Z','#d49447'))
+atlas(2,1,2,[0,416,417,395],'89,472 188,492 75,565 202,488 333,640 239,555 203,666 258,691 261,547',
+ trace(blue,5,'M229 503L190 479M229 503L228 477M229 503L267 475'))
+atlas(2,2,2,[419,415,412,398],'519,666 481,738 547,623 582,566 613,529 742,534 604,569 644,488 697,562 665,585 702,692',
+ trace(red,5,'M699 608L715 548L770 522M715 548L677 508'))
+atlas(2,3,2,[834,415,420,398],'920,549 1064,596 1048,528 1042,665 1008,737 1009,547 1147,620',
+ trace(red,3,'M1068 684Q1121 615 1196 620M1021 680L927 617')+trace(blue,3,'M1074 687Q1127 621 1198 626'))
+atlas(2,4,2,[0,813,414,441],'227,1012 177,980 284,943 298,1039 205,1047 269,1136 246,1180 130,1204',
+ trace(red,4,'M265 1133L236 1196M226 1043L182 1051M235 996Q293 1017 301 1117')+trace(blue,4,'M246 1151L221 1195M280 962L311 1114'))
+atlas(2,5,2,[424,813,389,441],'710,1082 578,1210 685,851 654,916 568,1045 592,1169 555,1177 629,1069 544,970 495,1108 555,1012 699,990 696,922 478,1060',
+ trace(gold,3,'M581 958L563 1110L602 1191M563 1110L550 1194M508 1030L487 1164M483 1025L471 1119')+trace(cream,5,'M562 880L531 1025'))
+atlas(3,0,2,[815,815,439,439],'908,978 1202,1012 1105,948 1077,1022 1050,1053 1000,1059 1103,1145')
+atlas(4,0,3,[0,0,408,409],'78,192 209,212 158,226 208,157 209,117 124,313 209,87 106,207 211,66 232,71 210,255 210,239 109,48 180,69')
+atlas(4,1,3,[415,0,414,409],'455,155 442,150 438,129 436,174 489,149 524,124 646,170 702,208')
+atlas(4,2,3,[833,0,421,409],'1038,114 1041,63 978,132 1086,222 1011,226 1040,177 1041,320 1203,209 1117,185 970,116',tissue('M960 101Q980 97 982 119L961 133Z','#a6b4be'))
+atlas(4,3,3,[0,415,411,392],'177,602 97,608 190,667')
+atlas(4,4,3,[416,415,417,392],'776,508 532,586 770,675 707,614 661,688 731,493',tissue('M646 631L689 722L671 726L649 706Z','#90372b')+trace('#b45143',7,'M678 696L646 688M671 677L649 662M693 715L655 706'))
+atlas(4,5,3,[835,415,419,392],'1046,534 1079,589 1101,623 1021,683 1118,669')
+atlas(4,6,3,[0,812,410,442],'203,887 124,895 207,843 98,1208 312,854 177,1020 100,927 48,1019 304,907 372,1017 327,896',
+ trace(red,4,'M140 854L116 920M132 858L83 958M48 864Q62 953 44 1057M46 1221L139 1198')+trace(gold,3,'M360 871L372 1060M290 861L317 931M307 859L339 921'))
+atlas(5,0,3,[416,809,411,445],'571,927 704,911 640,864 527,888 568,1214 742,926 640,940 746,951 491,1112 555,966 685,1227',
+ trace('#f4d9b5',3,'M463 1047Q479 1195 673 1237'))
+atlas(5,1,3,[832,809,422,445],'1073,936 1112,996 1077,1045 1193,1035 1137,923 1053,997 934,967 890,1022',trace(red,4,'M1153 927Q1201 957 1193 1090'))
+atlas(5,2,4,[0,0,413,412],'212,303 229,262 229,191')
+atlas(5,3,4,[417,0,415,412],'628,138 672,311 742,71 770,192 565,298 538,124 580,193',tissue('M551 299q14 -21 29 0q-17 19 -29 0','#471f21',.94))
+atlas(5,4,4,[835,0,419,412],'1199,82 912,178 984,241 1176,135',tissue('M972 208Q1015 234 963 280Q984 247 972 208','#e1af97'))
+atlas(5,5,4,[0,415,413,419],'336,577 288,511 86,610 150,740 105,679 236,516 237,688')
+atlas(5,6,4,[415,415,419,419],'537,591 545,672 624,752 695,531')
+atlas(5,7,4,[836,415,418,419],'856,562 1018,726 959,536 1141,555')
+atlas(5,8,4,[0,836,417,418],'36,969 210,967 109,1105 301,1102')
+atlas(5,9,4,[419,836,415,418],'449,972 615,990 623,1168')
+atlas(5,10,4,[837,836,417,418],'873,1097 957,985 1135,994 1047,1149')
+atlas(6,0,5,[0,0,409,376],'124,105 104,155 113,215 192,263 131,334 72,246 302,143 362,305 341,282 268,246 276,305')
+atlas(6,1,5,[418,0,410,376],'593,162 765,217 547,196 563,183 594,268 727,338 641,246 564,40 451,360',tissue('M579 188L609 211L597 321Z','#ddd4c4',.38))
+atlas(6,2,5,[833,0,421,376],'917,309 960,110 936,148 1091,246 1130,99 1194,223 1127,140 1138,208 1135,170',
+ trace('#924937',6,'M937 164Q927 107 972 108M1091 130Q1119 70 1162 125L1216 291')+trace(red,6,'M1146 205L1123 200'))
+atlas(6,3,6,[1024,512,512,512],'1261,702 1418,784 1505,780 1192,681 1468,741 1137,679',
+ tissue('M1440 715Q1475 725 1489 757L1512 764L1515 794L1491 801Q1475 834 1440 844Q1501 783 1440 715','#9d523c',.89)+trace('#eed2ac',3,'M1145 668Q1255 705 1283 564'))
+atlas(7,0,5,[0,378,413,383],'157,551 82,517 129,454 232,493 313,514 136,686 64,627 205,608 321,682',
+ trace(red,5,'M77 520L58 704M287 530L334 731')+trace(blue,4,'M83 520L64 704M294 530L341 731'))
+atlas(7,1,5,[418,378,410,383],'574,653 693,444 490,487 652,527 643,612')
+atlas(7,2,5,[837,378,417,383],'969,547 1043,533 1125,564 1015,503 1075,419 1014,604 1104,626 1092,652',trace(cream,4,'M1095 594L1111 646'))
+atlas(7,3,5,[0,766,411,474],'65,1156 240,877 263,1096 98,936 265,950 161,820 216,1001 153,1035',
+ tissue('M40 1094L64 1103L104 1203L77 1200Z','#994737')+trace(blue,5,'M264 1187L264 1086L156 1059M266 852L266 955L157 982')+trace(red,3,'M234 993L201 1007'))
+atlas(7,4,5,[422,766,391,474],'482,936 611,1082 518,843 559,1008 710,871 567,1117 628,962 597,1157 627,893',
+ tissue('M584 820Q592 941 577 1114L632 1130L600 818Z','#ab6345',.62)+trace(gold,2,'M595 828L636 992L600 1049L621 1123M625 833L586 980L617 1040L609 1089M524 1066L580 1130'))
+atlas(7,5,5,[819,766,435,474],'1148,927 1051,957 1030,1047 995,911')
+
+// Place the fields in the margins of the illustration. Swap crossed
+// leader pairs when the shorter assignment stays on the same side.
+function layout(map){
+ const [x,y,w,h]=map.box
+ const nodes=map.pins.map((p,i)=>({i,x:(p.x-x)/w,y:(p.y-y)/h})).sort((a,b)=>a.x-b.x)
+ const left=nodes.slice(0,Math.ceil(nodes.length/2)),right=nodes.slice(left.length)
+ for(const [side,list] of [left,right].entries()){
+  list.sort((a,b)=>a.y-b.y)
+  list.forEach((p,k)=>{p.side=side;p.row=(k+.5)/list.length})
+  const cost=(p,r)=>Math.hypot(p.x-side,p.y-r)
+  for(let pass=0;pass<list.length;pass++)for(const a of list)for(const b of list){
+   if(cost(a,a.row)+cost(b,b.row)>cost(a,b.row)+cost(b,a.row)+.0001)[a.row,b.row]=[b.row,a.row]
+  }
+ }
+ return nodes.sort((a,b)=>a.i-b.i)
+}
+function illustration(map,show,drag){
+ const nodes=layout(map)
+ const lines=nodes.map(p=>{
+ const d='M'+(p.side*1000)+' '+p.row*1000+'L'+p.x*1000+' '+p.y*1000
+ return '<g class="leader"><path d="'+d+'"/><path d="'+d+'"/></g>'
+ }).join('')
+ const labels=nodes.map(p=>{
+ const name=map.pins[p.i].word
+ return '<button type="button" class="spot" aria-label="Locate structure" style="left:'+p.x*100+'%;top:'+p.y*100+'%"></button><label style="top:'+p.row*100+'%" class="field '+(p.side?'east':'west')+'">'+(show?'<span>'+name+'</span>':drag?'<button class="drop">Drop here</button>':'<input aria-label="Anatomical label" placeholder="Type label" spellcheck="false" autocomplete="off"><i role="status"></i>')+'</label>'
+ }).join('')
+ return '<section class="atlas"><div class="tools"><h3>'+map.title+'</h3><div><button id="less" aria-label="Zoom out">−</button> <button id="fit">Fit</button> <button id="more" aria-label="Zoom in">+</button></div></div><small>'+(show?'Select a label to trace its pointer. Your test score is unchanged.':drag?'Drag a word or select it and tap a label. Select a placed label to remove it.':'Type an English label directly on the plate. Select a dot to focus its answer.')+' · Draft illustration awaiting clinical review</small><div class="scroll"><div class="canvas" style="--rows:'+Math.ceil(nodes.length/2)+';--ratio:'+map.box[2]/map.box[3]+'"><div class="drawing"><svg class="art" viewBox="'+map.box.join(' ')+'" preserveAspectRatio="none">'+map.art+'</svg><svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+lines+'</svg>'+labels+'</div></div></div><div class="readout" aria-live="polite"></div></section>'
+}
+let resizePlate
+function zoomControls(){
+ resizePlate?.disconnect()
+ const drawing=$('.drawing'),art=$('.art')
+ const entries=[...main.querySelectorAll('.spot')].map((p,k)=>({
+  p,y:parseFloat(p.style.top)/100,f:main.querySelectorAll('.field')[k],
+  lines:main.querySelectorAll('.leader')[k].querySelectorAll('path')
+ }))
+ function arrange(){
+  const height=drawing.clientWidth/Number(drawing.parentNode.style.getPropertyValue('--ratio'))
+  let needed=height
+  for(const side of ['east','west']){
+   const list=entries.map(e=>e.f).filter(f=>f.classList.contains(side)).sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top))
+   for(const [i,f] of list.entries()){
+    const prev=list[i-1],y=parseFloat(f.style.top)/100
+    needed=Math.max(needed,(f.offsetHeight+7)/2/Math.min(y,1-y))
+    if(prev)needed=Math.max(needed,((prev.offsetHeight+f.offsetHeight)/2+8)/(y-parseFloat(prev.style.top)/100))
+   }
+  }
+  drawing.style.height=needed+'px'
+  art.style.height=height+'px'
+  art.style.top=(needed-height)/2+'px'
+  for(const {p,y,f,lines} of entries){
+   const point=.5+(y-.5)*height/needed
+   p.style.top=point*100+'%'
+   const d='M'+(f.classList.contains('east')?1000:0)+' '+parseFloat(f.style.top)*10+'L'+parseFloat(p.style.left)*10+' '+point*1000
+   lines.forEach(path=>path.setAttribute('d',d))
+  }
+ }
+ resizePlate=new ResizeObserver(arrange)
+ resizePlate.observe($('.canvas'))
+ entries.forEach(({f})=>resizePlate.observe(f))
+ arrange()
+ let zoom=1
+ function set(z){
+ const pane=$('.scroll'),c=$('.canvas')
+ const mid=(pane.scrollLeft+pane.clientWidth/2)/c.offsetWidth
+ zoom=Math.max(1,Math.min(3,z))
+ c.style.width=zoom*100+'%'
+ pane.scrollLeft=mid*c.offsetWidth-pane.clientWidth/2
+ $('#less').disabled=zoom===1;$('#more').disabled=zoom===3
+ $('#fit').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%'
+ }
+ $('#more').onclick=()=>set(zoom+.5)
+ $('#less').onclick=()=>set(zoom-.5)
+ $('#fit').onclick=()=>set(1)
+ set(1)
+}
+
+
+function wordPractice(map,placements,fields,pins,focus,score){
+ const bank=$('.words'),words=map.pins.map(p=>p.word)
+ const order=words.map((_,i)=>i)
+ for(let i=order.length-1;i>0;i--){
+  const k=Math.floor(Math.random()*(i+1))
+  ;[order[i],order[k]]=[order[k],order[i]]
+ }
+ let selected=null,dragging=null
+ const chips=[]
+ const targets=fields.map(f=>f.querySelector('button'))
+ function choose(id){
+  selected=id
+  chips.forEach((chip,k)=>chip.setAttribute('aria-pressed',k===id))
+ }
+ function refresh(){
+  chips.forEach((chip,k)=>{
+   const pos=placements.indexOf(k)
+   chip.classList.toggle('used',pos>=0)
+   chip.classList.toggle('right',pos>=0&&words[pos]===words[k])
+  })
+  targets.forEach((button,i)=>{
+   const value=words[placements[i]],ok=value===words[i]
+   fields[i].classList.toggle('ok',ok)
+   fields[i].classList.toggle('bad',!!value&&!ok)
+   button.textContent=value?(ok?'✓ ':'✕ ')+value:'Drop here'
+   button.draggable=!!value
+   button.setAttribute('aria-label',value?(ok?'Correct. ':'Incorrect. ')+value+'. Select to remove.':'Place selected word')
+  })
+  $('.remaining').textContent=placements.filter((id,i)=>words[id]===words[i]).length+' / '+words.length+' correct'
+  score()
+ }
+ function place(i,id){
+  if(id===null&&placements[i]===null){focus(i);return}
+  const old=placements.indexOf(id)
+  if(id!==null&&old>=0)placements[old]=null
+  placements[i]=id
+  choose(null);refresh();focus(i)
+  $('.readout').textContent=id===null?'Label removed':(words[id]===words[i]?'Correct · ':'Incorrect · ')+words[id]
+ }
+ function source(el,getId){
+  el.ondragstart=e=>{
+   dragging=getId()
+   if(dragging===null){e.preventDefault();return}
+   e.dataTransfer.setData('text/plain',words[dragging])
+   e.dataTransfer.effectAllowed='move'
+   choose(dragging)
+  }
+  el.ondragend=()=>{dragging=null;choose(null)}
+ }
+ order.forEach(id=>{
+  const b=document.createElement('button')
+  b.textContent=words[id];b.draggable=true
+  b.onclick=()=>choose(selected===id?null:id)
+  source(b,()=>id)
+  chips[id]=b;bank.append(b)
+ })
+ targets.forEach((button,i)=>{
+  source(button,()=>placements[i])
+  button.onclick=pins[i].onclick=()=>place(i,selected)
+  for(const el of [button,pins[i]]){
+   el.onpointerenter=el.onfocus=()=>focus(i)
+   el.ondragover=e=>{if(dragging!==null){e.preventDefault();focus(i)}}
+   el.ondrop=e=>{
+    if(dragging===null)return
+    e.preventDefault();place(i,dragging);dragging=null
+   }
+  }
+ })
+ $('#retry').onclick=()=>{placements.fill(null);choose(null);refresh();$('.readout').textContent='Map cleared'}
+ choose(null);refresh()
+}
+
+const main=document.querySelector('main')
+const $=s=>main.querySelector(s)
+const normal=str=>str.toLowerCase().replace(/[.’']/g,'').replace(/[+&/()-]/g,' ')
+ .replace(/\b(and|of|the)\b/g,' ').replace(/\b(a|v|m|n|r|l|inf|sup)\b/g,c=>({a:'artery',v:'vein',m:'muscle',n:'nerve',r:'right',l:'left',inf:'inferior',sup:'superior'})[c])
+ .replace(/arteries/g,'artery').replace(/(muscle|nerve|vein|vessel)s\b/g,'$1')
+ .replace(/mesentery vein/g,'mesenteric vein').replace(/hasselbach/g,'hesselbach').replace(/barchio/g,'brachio').replace(/doudenal/g,'duodenal').replace(/coeliac/g,'celiac').replace(/oesoph/g,'esoph').replace(/[^a-z0-9]/g,'')
+const aliases={
+'lateralumbilicalligamentfold':['lateral umbilical fold'], 'medianumbilicalligamentfold':['median umbilical fold','median umbilical ligament'],
+'medialumbilicalligamentfold':['medial umbilical fold','medial umbilical ligament'],
+'leftanteriordescendingartery':['LAD','anterior interventricular artery'],
+'rightcoronaryartery':['RCA'], 'superiormesentericartery':['SMA'],'inferiormesentericartery':['IMA'],
+'inferiorvenacava':['IVC'],'superiorvenacava':['SVC'],'commonbileduct':['CBD'],
+'archaorta':['aortic arch'],'ligamenttreitz':['suspensory muscle of duodenum'],'fossaovalis':['oval fossa'],
+'trianglehesselbach':['Hesselbach’s triangle'],'mainpancreaticduct':['duct of Wirsung'],
+'semilunarline':['linea semilunaris'],'transversalisfascia':['endoabdominal fascia'],
+'appendixvermiform':['vermiform appendix','appendix'],'innermostintercostalmuscle':['innermost intercostal'],
+'1st12thribs':['ribs','ribs 1-12'],'thoracicvertebra':['thoracic vertebrae'],
+'rightleftgastroepiploicartery':['gastroepiploic artery','gastro-omental artery']
+}
+function correct(word,value){
+ const short=word.replace(/\s*\([^)]*\)/g,'').trim()
+ const forms=[word,short,short.replace(/ \+ aponeurosis| & membrane/,''),
+ word.replace(/[()]/g,'').replace(/internal deep/gi,'deep').replace(/external superficial/gi,'superficial'),
+ ...(aliases[normal(short)]||[])]
+ const alt=word.match(/\(([^)]+)\)/)?.[1]
+ if(alt&&alt.length>5&&!/anterior|iliohypogastric|superficial|supreme|deep|gastro-omental/i.test(alt))forms.push(alt)
+ return !/[א-ת]/.test(value)&&!!normal(value)&&forms.some(x=>normal(x)===normal(value)||normal(x).replace(/muscle$/,'')===normal(value))
+}
+const state=units.map(u=>({page:0,reveal:false,drag:false,placed:u.maps.map(m=>m.pins.map(()=>null)),values:u.maps.map(m=>m.pins.map(()=>''))}))
+function menu(){ resizePlate?.disconnect()
+ main.innerHTML='<h1>Test and Reveal</h1><p>Choose an exercise. Type a label, drag a word onto the image or reveal the answer key.</p><div class="grid">'+[0,4].map(k=>
+ '<section class="card"><div class="banner"><img alt="" src="'+(k?'chambers':'pancreas')+'.png"><b>'+(k?'Thorax':'Abdomen')+'<small lang="he">'+(k?'בית חזה':'בטן')+'</small></b></div>'+
+ units.slice(k,k+4).map((u,j)=>'<a class="choice" href="#exercise-'+(k+j+1)+'"><span>↗</span><div dir="rtl" lang="he"><strong>'+u.title+'</strong><small dir="ltr" style="text-align:right">'+u.maps.length+' maps · '+u.maps.flatMap(m=>m.pins).length+' labels</small></div></a>').join('')+'</section>').join('')+'</div>'
+}
+function render(){
+ const index=Number(location.hash.split('-')[1])-1,u=units[index]
+ if(!u)return menu()
+ const s=state[index],j=s.page,map=u.maps[j],show=s.reveal,drag=s.drag&&!show
+ main.innerHTML='<nav><a href="#">← Exercises</a><small>'+(index<4?'Abdomen':'Thorax')+' / '+(index%4+1)+'</small></nav><h2 dir="rtl" lang="he">'+u.title+'</h2>'+
+ (index===3?'<p>Imaging review · Start with a schematic axial section, then revisit all three abdominal checklists. No clinical scans are included.</p>':'')+
+ '<div class="modes"><button id="test" aria-pressed="'+(!show&&!drag)+'">Test</button><button id="key" aria-pressed="'+show+'">Reveal</button><button id="drag" aria-pressed="'+drag+'">Drag and Drop</button><div class="score" aria-live="polite"></div></div><progress></progress>'+
+ '<div class="row"><button id="prev" aria-label="Previous map" '+(!j?'disabled':'')+'>←</button><select aria-label="Map">'+u.maps.map((m,k)=>'<option '+(j===k?'selected':'')+' value="'+k+'">'+(k+1)+' / '+u.maps.length+' · '+m.title+'</option>').join('')+'</select><button id="next" aria-label="Next map" '+(j===u.maps.length-1?'disabled':'')+'>→</button></div>'+
+ (drag?'<div class="match"><aside><div class="bankHead"><b>Word bank</b><button id="retry">Reset map</button></div><small class="remaining"></small><div class="words"></div></aside>':'')+
+ illustration(map,show,drag)+(drag?'</div>':'')+
+ (show?'<details><summary>Complete exercise answer key</summary>'+u.maps.map((m,k)=>'<h4><button data-map="'+k+'">'+m.title+' ↗</button></h4><ul>'+m.pins.map(p=>'<li>'+p.word+'</li>').join('')+'</ul>').join('')+'</details>':'')
+ function move(k){s.page=k;render();$('.row').scrollIntoView({block:'nearest'})}
+ $('#prev').onclick=()=>move(j-1);$('#next').onclick=()=>move(j+1)
+ $('select').onchange=e=>move(+e.target.value)
+ main.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{move(+b.dataset.map);window.scrollTo(0,0)})
+ $('#test').onclick=()=>{s.reveal=false;s.drag=false;render()}
+ $('#key').onclick=()=>{s.reveal=true;render()}
+ $('#drag').onclick=()=>{s.reveal=false;s.drag=true;render()}
+ zoomControls()
+ const fields=[...main.querySelectorAll('.field')],pins=[...main.querySelectorAll('.spot')]
+ const leaders=[...main.querySelectorAll('.leader')]
+ function focus(i){
+ $('.readout').textContent=show?map.pins[i].word:drag?(map.pins[s.placed[j][i]]?.word||''):s.values[j][i]
+ leaders.forEach((l,k)=>l.classList.toggle('active',k===i))
+ leaders[i].parentNode.append(leaders[i])
+ fields.forEach((f,k)=>{f.classList.toggle('active',k===i);pins[k].classList.toggle('active',k===i)})}
+ function score(){
+ let count=0,total=0
+ u.maps.forEach((m,k)=>m.pins.forEach((pin,i)=>{total++;if(s.drag?m.pins[s.placed[k][i]]?.word===pin.word:correct(pin.word,s.values[k][i]))count++}))
+ $('.score').innerHTML='<strong>'+Math.round(count/total*100)+'%</strong> · '+count+' / '+total+' correct'
+ $('progress').max=total;$('progress').value=count
+ }
+ if(drag)return wordPractice(map,s.placed[j],fields,pins,focus,score)
+ fields.forEach((f,i)=>{
+ const input=f.querySelector('input')
+ pins[i].onclick=()=>{focus(i);input?.focus();f.scrollIntoView({block:'nearest',inline:'nearest'})}
+ pins[i].onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pins[i].onclick()}}
+ f.onclick=()=>focus(i);f.onpointerenter=()=>focus(i);pins[i].onpointerenter=()=>focus(i)
+ if(!input)return
+ input.value=s.values[j][i]
+ input.onfocus=()=>focus(i)
+ input.onkeydown=e=>{if(e.key==='Enter')fields[i+1]?.querySelector('input').focus()}
+ function check(){
+ const v=s.values[j][i]=input.value,ok=correct(map.pins[i].word,v)
+ f.classList.toggle('ok',ok);f.classList.toggle('bad',!!v.trim()&&!ok)
+ const status=f.querySelector('i')
+ status.textContent=ok?'✓':v.trim()?'✕':''
+ status.setAttribute('aria-label',ok?'Correct':v.trim()?'Incorrect':'Blank')
+ }
+ check();input.oninput=()=>{check();score();focus(i)}
+ })
+ score()
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
+render()
+
+
+</script></html>

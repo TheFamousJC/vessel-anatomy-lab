@@ -80,7 +80,7 @@ const bind=(id,fn)=>Array.from($(id).children).forEach((b,i)=>b.onclick=()=>fn(i
 function menu(home){
  if(home)return welcome(root,topics,go)
  const rows=topics.slice(home?0:3,home?3:6)
- root.innerHTML='<div class="hubHeading"><div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>'+(home?'Explore human anatomy':'Choose a lab')+'</h1><p>'+(home?'Start with an organ, explore a body system or study clinical images.':'Practise reading images from whole organs to individual cells.')+'</p></div><div class="hubCards">'+rows.map(([k,title,url,desc])=>'<button id="to-'+k+'"><div class="hubPic '+k+'"><img src="'+url()+'" alt=""></div><b>'+title+' <span>↗</span></b><em>'+desc+'</em></button>').join('')+'</div><div class="hubFoot">Educational use · Illustrations and labels await clinical review</div>'
+ root.innerHTML='<div class="hubHeading"><div class="caps">Medical Media　 /　 Anatomy Academy</div><h1>'+(home?'Explore human anatomy':'Choose a lab')+'</h1><p>'+(home?'Start with an organ, explore a body system or study clinical images.':'Practise reading images from whole organs to individual cells.')+'</p></div><div class="hubCards">'+rows.map(([k,title,url,desc])=>'<button id="to-'+k+'"><div class="hubPic '+k+'"><img src="'+url()+'" alt=""></div><b>'+title+' <span>↗</span></b><em>'+desc+'</em></button>').join('')+'</div><div style="text-align:center;margin:14px"><button onclick="location.href=\'test-and-reveal.html\'">Test and Reveal ↗</button></div><div class="hubFoot">Educational use · Illustrations and labels await clinical review</div>'
  rows.forEach(([k])=>$('to-'+k).onclick=()=>go(k))
 }
 function enter(dest,change,saved){
