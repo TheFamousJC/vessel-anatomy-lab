@@ -71,7 +71,7 @@ main:has(.atlas) .row{margin:8px 0}
 .match aside{position:sticky;top:6px;z-index:8;background:#0c2032;border:1px solid var(--edge);border-radius:15px;padding:12px}
 .match .atlas{min-width:0}
 .bankHead{display:flex;align-items:center;justify-content:space-between;gap:5px}
-#retry{font-size:12px;padding:5px 8px}
+#retry{display:block;margin:0 auto 4px;min-width:120px;min-height:44px;font-size:15px;font-weight:600}
 .words{display:flex;flex-direction:column;gap:6px;max-height:68vh;overflow:auto}
 .words button,.drop{font-size:14px;line-height:1.2;text-align:left;padding:9px;overflow-wrap:anywhere}
 .words button[draggable],.drop[draggable=true]{cursor:grab}
@@ -84,8 +84,11 @@ main:has(.atlas) .row{margin:8px 0}
 @media(max-width:920px){
 .match{display:block}.match aside{margin-bottom:8px;padding:8px;top:0}
 .words{flex-direction:row;overflow-x:auto}.words button{flex:none;max-width:185px;font-size:13px}
-.remaining{position:absolute;top:6px;right:105px}.modes{gap:6px}.modes button{font-size:14px}
+.remaining{position:absolute;top:6px;right:10px}.modes{gap:6px}.modes button{font-size:14px}
 }
+.reviewNote{background:#102539;border-radius:12px;padding:16px;margin-top:14px}.reviewNote p{margin:8px 0}
+
+.related{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.related button{font-size:13px;text-align:left}.drawing svg.art{overflow:hidden}.art:has(image[href^="reference/"]){background:white}
 </style>
 <header><a href="index.html#home">← Anatomy Academy</a><a href="#">Test and Reveal</a></header>
 <main></main>
@@ -305,6 +308,227 @@ atlas(7,4,5,[422,766,391,474],'482,936 611,1082 518,843 559,1008 710,871 567,111
  tissue('M584 820Q592 941 577 1114L632 1130L600 818Z','#ab6345',.62)+trace(gold,2,'M595 828L636 992L600 1049L621 1123M625 833L586 980L617 1040L609 1089M524 1066L580 1130'))
 atlas(7,5,5,[819,766,435,474],'1148,927 1051,957 1030,1047 995,911')
 
+// Pin numbers are zero-based in each original plate. The abdominal review
+// intentionally shares its map objects with the first three exercises.
+const audit=[]
+function review(i,j,refs,note,hold=[],names={},move={},diagram){
+ const m=units[i].maps[j]
+ // Remove drawn-in features that have no support in the underlying view.
+ const remove=['0.2','0.3','0.4','1.2','1.3','1.4','1.5','2.0','2.1','2.2','2.3','2.4','4.2','4.4','4.6','5.0','5.1','5.3','5.4','6.1','6.3','7.0','7.2','7.4']
+ if(remove.includes(i+'.'+j))m.art=m.art.slice(0,m.art.indexOf('/>')+2)
+ if(i===1&&j===3)m.art+=tissue('M107 708L156 702L124 742Z','#dfaa5d')
+ if(i===6&&j===0)m.title='Lungs · anterior'
+ m.note=note;m.refs=refs;m.held=[]
+ if(diagram){
+  const [title,art,points]=diagram
+  m.title=title+' · schematic';m.box=[0,0,400,320];m.art=draw(art)
+  points.split(' ').forEach((pair,k)=>{if(pair!=='-')move[k]=pair.split(',').map(Number)})
+ }
+ const rows=m.pins.map((p,k)=>{
+  const original=p.word,from=[p.x,p.y]
+  if(names[k])p.word=names[k]
+  if(move[k])[p.x,p.y]=move[k]
+  const excluded=hold.includes(k)
+  if(excluded)m.held.push(original)
+  const action=excluded?'Withheld':diagram?'Redrawn':move[k]?'Repositioned':names[k]?'Relabelled':'Retained'
+  return {original,from,word:p.word,x:p.x,y:p.y,action}
+ })
+ m.pins=m.pins.filter((_,k)=>!hold.includes(k))
+ audit.push({i,j,title:m.title,note,refs,rows,box:m.box,art:m.art})
+}
+review(0,0,[32],'Use the depth of the three cut layers. The middle cutout repeats the superficial fibre direction and cannot reliably demonstrate the internal oblique. The triangular muscle is a location overlay.',[1],{0:'External oblique muscle',2:'Transversus abdominis muscle',8:'Linea semilunaris'},{8:[134,316]})
+review(0,1,[32,44],'The red and blue columns represent paired vessels. Segmental nerves can be seen, but the level and distal course needed to distinguish individual nerves are missing.',[3,4,5],{2:'Thoracoabdominal nerves'},{2:[685,178]})
+review(0,2,[32],'The arcuate line is a transition along the posterior sheath. A single block section cannot establish its level. The deeper fascial planes are indistinct.',[3,4],{0:"Camper fascia",1:"Scarpa fascia",2:'Rectus sheath'},{2:[1190,304]})
+review(0,3,[32,51],'Left panel shows the folds. The lateral fold overlies the inferior epigastric vessels. The rings are presented as a separate oblique cutaway. The right panel lacks the vascular and fascial boundaries needed to identify the femoral canal or inguinal triangle.',[4,5],{3:'Inguinal ligament',6:'Median umbilical fold',7:'Medial umbilical fold',8:'Lateral umbilical fold'},{8:[114,763]})
+review(0,4,[2,41,12],'The epiploic foramen is behind the free margin of the lesser omentum. The painted opening on the stomach was removed. The remaining fine reflections cannot be separated reliably.',[1,2,8,9],{3:'Gastrocolic ligament',5:'Hepatogastric ligament',7:'Hepatoduodenal ligament'},{3:[244,231],7:[124,179]})
+review(0,5,[2,41],'Read the spaces between surfaces, with the lesser sac posterior to the stomach. The wall lining cannot be separated from adjacent layers.',[1],{},{2:[474,366],4:[640,278]})
+review(1,0,[3],'The lower esophageal sphincter is a functional zone. Its boundaries are not visible on this external view. The whole organ is the context for the regional labels.',[1,3],{6:'Body of stomach'},{7:[154,249],11:[236,178]})
+review(1,1,[4],'Trace the C-shaped loop from proximal to distal. The depicted suspensory band is a teaching approximation at the duodenojejunal flexure.',[],{1:'Superior part of duodenum',2:'Descending part of duodenum',3:'Horizontal part of duodenum',4:'Ascending part of duodenum'})
+review(1,2,[4,11],'The major papilla is inferior to the minor papilla. The duct junction is visible, but the sphincter muscle cannot be distinguished from the duct walls.',[2],{},{1:[1022,263]})
+review(1,3,[4,5],'External loops do not establish a jejunum–ileum boundary or expose mucosal folds and the ileocecal valve. The terminal segment enters the cecum. The mesoappendix is represented by a translucent fold.',[0,1,3,5],{8:'Vermiform appendix'},{2:[142,663],4:[199,564]})
+review(1,4,[6],'The mesocolon lies behind the bowel. The rectum is the terminal midline segment. The pelvic floor and anal canal are not resolved.',[3,10,11],{},{0:[478,592],5:[688,506],7:[765,562]})
+review(1,5,[7,11],'Trace the three principal branches of the celiac trunk. The small gastric and pancreatic arcades and the gastroduodenal origin are not reliably continuous.',[4,6,7,8,10],{9:'Proper hepatic artery'},{1:[987,602],5:[948,587],2:[1019,548]})
+review(1,6,[8],'Anterior branching plan. Patient right is on the left. Follow the ileocolic trunk to its ileal and colic branches and compare an arcade with its straight end vessels.',[],{7:'Jejunal and ileal arteries',9:'Vasa recta (straight arteries)'},{},[
+'Midgut · arterial branches',
+'p22M55 224V69Q55 46 92 46H339|p18M332 98Q376 164 342 225Q308 290 156 280|p10M51 231L66 271|a12M201 19Q206 187 107 230|a6M200 99L237 65M139 65H270M190 135L89 130M156 184L95 213L85 164M95 213L140 260M95 213L61 219L66 258M196 110L285 103M187 141L297 163M171 165L264 225M145 198L206 252|a4M285 103Q333 129 297 163Q325 215 264 225Q261 263 206 252M302 116L329 105M309 135L341 131M302 158L349 155M305 180L349 180M301 204L343 209M280 222L325 241M246 249L268 269',
+'201,43 126,199 118,237 89,184 64,244 128,132 221,80 242,152 304,188 329,180'])
+review(1,7,[9,45],'The marginal artery runs near the colon. The more central connection between middle and left colic territories is a variable collateral, shown here for comparison.',[],{5:'Arc of Riolan'},{},[
+'Hindgut · arterial collaterals',
+'p21M71 40H323Q351 40 351 69V210C357 263 223 216 220 290|a13M166 15V206|a7M166 120L223 154L210 296M223 154L304 97L304 63M222 163L290 194M218 195L285 220M166 73L116 67|a5M87 65H314Q329 65 329 90V204Q328 224 286 220L236 233M304 97L329 97M291 194L328 193M129 67Q210 113 304 97',
+'193,136 269,122 256,179 213,258 329,142 216,98'])
+review(1,8,[36,11],'The splenic and superior mesenteric veins unite behind the pancreatic neck. The inferior mesenteric vein is drawn entering the splenic vein, one drainage pattern.',[],{0:'Superior mesenteric vein',1:'Splenic vein',2:'Inferior mesenteric vein',3:'Portal vein'},{2:[1080,1074]})
+review(2,0,[11],'The uncinate process must pass posterior to the superior mesenteric vessels. The former overlay placed it in front. The accessory duct is not independently visible.',[3,8],{2:'Head of pancreas',4:'Neck of pancreas',5:'Body of pancreas',6:'Tail of pancreas',7:'Main pancreatic duct (duct of Wirsung)'},{4:[986,218],7:[1011,200]})
+review(2,1,[12],'The caudate and quadrate lobes lie on opposite sides of the porta hepatis. The coronary reflections and hepatic venous drainage cannot be distinguished in this inferior view.',[0,1,3],{7:'Fissure for ligamentum teres',8:'Fissure for ligamentum venosum'},{8:[259,553]})
+review(2,2,[13,12],'Identify the hepatic duct above the cystic duct junction and the common bile duct below it. The added hepatic arterial fork was not anatomically connected.',[5],{1:'Fundus of gallbladder',2:'Body of gallbladder',3:'Infundibulum of gallbladder',4:'Neck of gallbladder',7:'Right hepatic duct'},{7:[659,490],6:[631,560]})
+review(2,3,[14],'The caval opening is in the tendon, the esophageal hiatus in muscle and the aortic hiatus between the crura. The drawn vessel pair lacked a traceable origin.',[6],{0:'Right dome of diaphragm',4:'Right crus of diaphragm'},{0:[905,594],2:[1027,517]})
+review(2,4,[15],'Patient right is on the left. The extra vessel strokes did not establish lumbar, gonadal or internal iliac branches. The distal bifurcations are not sufficiently defined.',[3,4,6,7],{2:'Left renal artery',5:'Left common iliac artery'},{2:[280,936],5:[257,1125]})
+review(2,5,[16,44,47],'Anterior view of the left posterior wall. The femoral nerve lies lateral to psoas major. The obturator nerve emerges medially. The genitofemoral nerve descends on the anterior surface. Psoas minor is variable.',[],{3:'First lumbar nerve (L1)',5:'Femoral branch of genitofemoral nerve',6:'Genital branch of genitofemoral nerve',11:'Lateral femoral cutaneous nerve'},{},[
+'Lumbar plexus · left side',
+'bM31 18H91V247H31Z|mM176 39H289L316 167L177 180Z|pM184 166L355 153Q334 262 233 300L158 278Z|mM102 29Q207 55 181 152L224 293L167 303Q103 212 102 29Z|b6M115 45L140 171L168 224|n4M96 29L329 65M96 58L205 78L304 117M205 78L297 145M153 110L174 212L216 275M174 212L158 282M180 113L232 277M180 139L322 218M116 168L89 266M103 193L55 251',
+'285,232 213,289 263,55 190,75 164,164 203,255 164,256 216,227 130,121 97,237 149,90 278,194 244,62 70,233'])
+review(3,0,[11,12,15,47],'Axial orientation only. The original psoas dot lay too far posteriorly. The muscle margins beside the vertebral body are indistinct in this illustration.',[6],{},{0:[890,977],3:[1066,1023]})
+review(4,0,[33,17],'Pointers identify representative parts. The illustration is unsuitable for counting twelve ribs or classifying floating ribs.',[],{0:'Rib',3:'Body of sternum',9:'Clavicular notch'},{4:[209,118],5:[135,305],9:[226,76]})
+review(4,1,[33],'The two head facets are separated by a crest. The groove runs along the internal surface near the inferior margin of the shaft.',[],{1:'Crest of head of rib',5:'Tubercle of rib',6:'Shaft of rib'},{7:[686,197]})
+review(4,2,[18],'The vertebral body is anterior. The superior articular process is visible from above. A painted patch cannot demonstrate both costal demifacets.',[9],{0:'Thoracic vertebra',7:'Transverse costal facet',8:'Superior articular process'},{2:[977,139],4:[1020,228]})
+review(4,3,[18,33],'A typical rib head articulates at adjacent vertebral bodies and the intervening disc. The rendering instead attaches the head to the middle of a single body.',[],{0:'Interbody joint',2:'Joint of head of rib'},{},[
+'Rib head and adjacent vertebral bodies · lateral',
+'bM40 30H180V140H40ZM40 174H180V284H40Z|tM40 140H180V174H40Z|b32M170 69L277 75L353 132M170 218L277 224L353 281|t9M180 121V194|bM187 114L233 136L361 159L350 205L232 176L188 198Z|w4M188 157L213 157',
+'153,141 90,158 181,130'])
+review(4,4,[19,34],'The scapular landmark is the coracoid process. Transversus thoracis is on the inner chest wall and cannot be seen through this anterior dissection.',[4],{0:'Coracoid process of scapula',1:'Pectoralis major',2:'Serratus anterior',3:'Pectoralis minor',5:'Subclavius'},{0:[786,501],5:[720,504]})
+review(4,5,[34,20],'Superficial to deep runs left to right. The main vein, artery and nerve run in that order from superior to inferior beneath the upper rib, between internal and innermost intercostals.',[],{0:'External intercostal muscle',1:'Internal intercostal muscle',2:'Innermost intercostal muscle',3:'Intercostal artery',4:'Intercostal nerve'},{},[
+'Intercostal space · transverse tissue layers',
+'bM68 59Q70 14 169 14H251Q319 13 319 53L298 108Q280 59 240 84L140 103Q67 107 68 59Z|mM92 94L150 101V255H92Z|pM154 101L221 86V255H154Z|mM281 106L310 88V255H281Z|fM225 89L259 79L279 105V259H225Z|v@252,99,17,11|a@252,126,13|n@252,150,9|bM76 267Q75 239 168 239H263Q319 239 320 276Q315 309 238 311H137Q78 311 76 267Z|t4M331 101V255',
+'120,179 186,155 296,177 252,126 252,150'])
+review(4,6,[19,27,30,49],'The illustration mixes an anterior arterial tree with the posterior thoracic wall. Only proximal branches with identifiable origins are retained.',[1,3,5,6,7,8,9,10],{2:'Right common carotid artery',4:'Left subclavian artery'},{2:[181,840],4:[302,850],0:[207,881]})
+review(5,0,[21,23,30],'The base is predominantly posterior and the pericardium is absent. The red and blue stumps at the lung roots are inconsistent. Only continuous large vessels are labelled.',[4,5,7,8,9],{1:'Left pulmonary artery',3:'Superior vena cava'},{1:[693,911],10:[690,1223]})
+review(5,1,[22],'Trace the anterior interventricular artery toward the apex. The small cardiac vein is the blue channel alongside the right coronary distribution. The proximal left main and marginal branch are indistinct.',[0,3],{4:'Circumflex artery'},{6:[928,941],7:[881,998],2:[1069,1049]})
+review(5,2,[22],'The middle cardiac vein ascends beside the posterior interventricular artery to enter the coronary sinus. Dominance cannot be inferred from this image.',[],{1:'Posterior interventricular artery'},{0:[212,279],1:[227,252]})
+review(5,3,[23],'The smooth venous portion lies between the caval openings. A synthetic dark spot is not sufficient evidence of the coronary sinus ostium.',[4],{},{1:[684,330],5:[532,152]})
+review(5,4,[23],'Four pulmonary venous ostia are shown. The interatrial septal flap cannot be inferred from a stroke on the posterior wall.',[2],{1:'Pulmonary vein opening'},{})
+review(5,5,[23],'The moderator band crosses the ventricular cavity. The septal and free-wall boundaries are uncertain in this isolated cutaway.',[0,5],{6:'Moderator band (septomarginal trabecula)'},{2:[94,611],4:[104,688]})
+review(5,6,[23],'Follow the thin chords to their papillary muscle and the smooth outflow toward the aortic valve.',[],{},{3:[705,531]})
+review(5,7,[24,37],'Right atrial perspective. Anterior is at the top and the septum at the right. This is the classical three-leaflet arrangement. Actual leaflet number varies.',[],{1:'Anterior leaflet',2:'Posterior leaflet',3:'Septal leaflet'},{},[
+'Tricuspid valve · anterior above, septum at right',
+'m@193,157,169,141|b@193,157,148,119|d@193,157,136,107|pM60 143Q77 48 187 51Q244 50 275 76L198 163Q104 150 60 143Z|fM60 150L193 168L238 255Q96 294 60 150Z|bM282 80Q372 191 245 253L204 164Z|d4M359 58V268',
+'198,165 166,101 145,211 276,166'])
+review(5,8,[24,39],'Viewed with anterior above and patient right at image left. Orientation is assigned by convention. There are no coronary ostia in this valve.',[],{},{0:[208,1063]})
+review(5,9,[24],'The broad anterior leaflet is at the top of this oriented view. The posterior leaflet is below.',[],{1:'Anterior leaflet',2:'Posterior leaflet'},{0:[601,1102]})
+review(5,10,[24,43],'Patient right is on the left. The paired coronary ostia identify the two coronary sinuses. The posterior cusp has no ostium.',[],{1:'Right coronary cusp',2:'Left coronary cusp',3:'Noncoronary cusp (posterior cusp)'},{0:[1042,1025]})
+review(6,0,[25,48],'Patient right is on the left. The horizontal fissure meets the right oblique fissure. The right cardiac impression is tested on the medial view.',[3],{5:'Right oblique fissure',8:'Left oblique fissure'},{},[
+'Lobes and fissures · anterior',
+'pM25 284Q12 111 112 37Q170 3 178 100L174 264Q106 242 25 284Z|mM29 159L123 252Q83 250 25 284Z|sM31 158L177 171L174 264L123 252Z|d4M30 157L177 171M30 157L123 252|pM224 164L225 88Q235 13 283 36Q383 106 375 284Q314 254 222 262L222 228Q278 230 224 164Z|mM372 155Q379 205 375 284Q322 260 273 258Z|d4M372 155L273 258',
+'115,103 107,164 136,201 - 49,233 75,203 290,128 344,232 316,213 248,205 240,245'])
+review(6,1,[25,46],'The root contains structures passing through the hilum. The pleural recesses are potential spaces between parietal layers. This isolated bronchial tree does not show those reflections.',[3,4,6,8],{0:'Right main bronchus',2:'Right superior lobar bronchus'},{2:[545,159],1:[783,241],5:[732,343]})
+review(6,2,[25,35,48],'Right lung on the left, anterior edge of each lung faces outward. On the right the pulmonary artery is anterior to the bronchus. On the left it is superior. The inferior vein is lowest.',[],{3:'Left cardiac impression',6:'Left pulmonary artery',7:'Left inferior pulmonary vein',8:'Left superior pulmonary vein'},{},[
+'Medial surfaces · right and left lungs',
+'pM29 280Q9 103 95 30Q174 2 186 260Z|pM213 260Q219 8 302 28Q393 99 371 280Z|m@322,206,39,42|m@75,212,26,24|d9M79 136Q87 70 150 102M77 126L75 174M253 115Q276 54 324 122M253 115L243 239|b@139,115,13|d@139,115,8|b@139,151,13|d@139,151,8|v@101,136,14|a@88,171,12|a@131,192,12|b@278,148,17|d@278,148,9|v@280,112,14|a@310,146,12|a@278,194,12',
+'149,220 111,93 76,152 324,209 289,87 247,192 280,112 278,194 310,146'])
+review(6,3,[26],'The mammary ducts converge anteriorly. The internal teaching model does not resolve the external skin landmarks or the retromammary plane. The artificial surface cap was removed.',[2,3,4,5],{0:'Mammary gland'},{1:[1411,789]})
+review(7,0,[27,30,49],'Trace the brachiocephalic trunk to the patient’s right. The arch alone does not establish which paired vessels descend along the pericardium.',[6,8],{},{2:[136,474],3:[219,501]})
+review(7,1,[27,28],'Internal jugular and subclavian veins meet to form brachiocephalic veins. The azygos arch cannot be traced over a right lung root here.',[4],{1:'Left internal jugular vein',2:'Right subclavian vein',3:'Left brachiocephalic vein'},{})
+review(7,2,[27,40],'The external tracheal bifurcation can be seen. The carina is an internal ridge. The drawing does not show the pulmonary artery attachment or a continuous recurrent loop.',[0,1,2,5,6],{7:'Left main bronchus'},{})
+review(7,3,[28,31],'Anterior view of the posterior wall. The upper and lower left longitudinal veins cross separately to the right azygos. The left superior intercostal vein is shown draining cranially. The crossing veins pass behind the aorta.',[],{0:'Subcostal muscle',3:'Posterior intercostal artery',5:'Left superior intercostal vein',6:'Esophageal artery'},{},[
+'Azygos system and descending aorta',
+'bM156 15H235V301H156Z|b8M35 46H364M34 97H365M34 148H365M34 199H365M34 250H365|mM47 150L76 150L104 248L76 248Z|a21M225 20L213 295|a4M222 113H359M223 64H360M216 216H361M216 268H357M220 175L185 211|v12M136 300V66Q133 25 91 29|v8M287 84L286 136L136 156M285 293L285 225L136 192M136 86H41M135 136H46M135 186H40M135 237H41M287 90H362M285 130H366M285 239H362M285 289H360M350 32L307 32V74H353M307 32V11|a21M220 137L219 158M217 198L215 217',
+'76,198 221,91 285,263 337,113 287,112 307,53 202,194 136,115'])
+review(7,4,[28,38,42],'The sympathetic chain is lateral to the vertebral column. The thoracic duct rises between the aorta and azygos vein. Individual splanchnic levels and the anterior vagal trunk are not established.',[1,3,5,6],{0:'Intercostal nerve',4:'Sympathetic ganglion'},{2:[521,838],8:[612,1013]})
+review(7,5,[14],'The caval opening is in the tendon, the esophageal hiatus in muscle and the aortic passage posterior between the crura.',[],{},{0:[1175,953]})
+
+// Reassign the right cardiac impression to the view that shows it.
+{
+ const a=audit.find(v=>v.i===6&&v.j===0), b=audit.find(v=>v.i===6&&v.j===2)
+ const [impression]=a.rows.splice(3,1)
+ units[6].maps[0].held=[]
+ const p={word:'Right cardiac impression',x:75,y:212,id:13}
+ units[6].maps[2].pins.push(p)
+ b.rows.push({...impression,...p,action:'Redrawn',original:'Cardiac impression (from right anterior lung view)'})
+}
+
+const sourceData={"Gray395.png":{"size":[483,600],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray395.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 395 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray823.png":{"size":[960,1134],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray823.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 823 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray822.png":{"size":[960,962],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray822.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 822 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray399.png":{"size":[960,359],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray399.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 399 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray398.png":{"size":[550,397],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray398.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 398 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray546.png":{"size":[960,739],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray546.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 546 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray1036.png":{"size":[960,858],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1036.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1036 ↗</a> · Public domain · Viewport, label covers and pointers added."},"SketchOfLiver.jpg":{"size":[960,599],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:SketchOfLiver.jpg\">Hughes · A Manual of Practical Anatomy ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray1039.png":{"size":[960,675],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1039.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1039 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray1040.png":{"size":[960,1214],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1040.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1040 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2403.jpg":{"size":[826,589],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2403_The_PeritoneumN.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2403 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"OS2412.jpg":{"size":[619,824],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2412_The_Esophagus.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2412 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray1035.png":{"size":[960,867],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1035.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1035 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Hepato-biliary.jpg":{"size":[960,534],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Hepato-biliary.jpg\">Drriad · Hepato-biliary system ↗</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a> · Viewport, label covers and pointers added. Adapted plate also CC BY-SA 4.0."},"OS2417.jpg":{"size":[839,552],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2417_Small_IntestineN.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2417 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"OS2418.jpg":{"size":[2231,1644],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2418_Histology_Small_IntestinesN.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2418 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray1075.png":{"size":[960,632],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1075.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1075 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2420.jpg":{"size":[633,427],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2420_Large_Intestine.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2420 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray533.png":{"size":[960,1022],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray533.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 533 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray532.png":{"size":[960,988],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray532.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 532 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray1100.png":{"size":[960,683],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1100.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1100 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Volume_rendering_of_hepatic_veins,_annotated.svg.png":{"size":[960,865],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Volume_rendering_of_hepatic_veins,_annotated.svg\">Mikael Häggström · Hepatic veins ↗</a> · <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a> · Viewport, label covers and pointers added."},"Gray531.png":{"size":[960,1029],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray531.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 531 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2124.jpg":{"size":[1800,1700],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2124_Thoracic_Abdominal_Arteries.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2124 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray90.png":{"size":[960,734],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray90.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 90 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray390.png":{"size":[960,1537],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray390.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 390 ↗</a> · Public domain · Viewport, label covers and pointers added."},"fanselow.jpg":{"size":[443,670],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8616708/\">Nicholas R. Fanselow et al. · Fig. 1 ↗</a> · CC BY (see article) · Viewport, label covers and pointers added."},"Gray522.png":{"size":[960,1500],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray522.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 522 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray523.png":{"size":[960,843],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray523.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 523 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray807.png":{"size":[960,818],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray807.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 807 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray530.png":{"size":[960,1333],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray530.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 530 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray491.png":{"size":[960,841],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray491.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 491 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray489.png":{"size":[960,1150],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray489.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 489 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2014ab.jpg":{"size":[2283,2096],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2014ab_Coronary_Blood_Vessels.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2014ab ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray493.png":{"size":[600,436],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray493.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 493 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray496.png":{"size":[960,939],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray496.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 496 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2008.jpg":{"size":[1656,1159],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2008_Internal_Anatomy_of_the_HeartN.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2008 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Supraventricular_crest.png":{"size":[960,1261],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Supraventricular_crest.png\">xranatomy.com · 3D Heart Anatomy ↗</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a> · Viewport, label covers and pointers added. Adapted plate also CC BY-SA 4.0."},"Gray972.png":{"size":[960,983],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray972.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 972 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray1216.png":{"size":[960,910],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1216.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1216 ↗</a> · Public domain · Viewport, label covers and pointers added."},"chen.jpg":{"size":[644,450],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11584448/\">Jiazhen Chen et al. · Fig. 1 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"uematsu.jpg":{"size":[708,434],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11272726/\">Takayoshi Uematsu · Fig. 1 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Gray1032.png":{"size":[960,1073],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray1032.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 1032 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray806.png":{"size":[960,1233],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray806.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 806 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray793.png":{"size":[960,2222],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray793.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 793 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray963.png":{"size":[960,480],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray963.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 963 ↗</a> · Public domain · Viewport, label covers and pointers added."},"OS2005.jpg":{"size":[2233,2100],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media/2005_Surface_Anatomy_of_the_Heart.jpg\">OpenStax · Rice University · Anatomy and Physiology · 2005 ↗</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> · Viewport, label covers and pointers added."},"Anatomy_of_Anterior_Vagus_Nerve_Diagram.jpg":{"size":[960,961],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Anatomy_of_Anterior_Vagus_Nerve_Diagram.jpg\">Dr. Swapnil Banerjee · Anterior vagus nerve ↗</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a> · Viewport, label covers and pointers added. Adapted plate also CC BY-SA 4.0."},"Gray845.png":{"size":[960,1435],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray845.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 845 ↗</a> · Public domain · Viewport, label covers and pointers added."},"Gray838.png":{"size":[960,1527],"credit":"<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Gray838.png\">Gray’s Anatomy · 20th ed. (1918) · Fig. 838 ↗</a> · Public domain · Viewport, label covers and pointers added."}};
+// Coordinates use a 400 × 400 normalised source frame. Crop and label
+// occlusion are presentation layers. Original image bytes are preserved.
+const restored=[]
+function plateSource(file,title,points,mask='',crop=[0,0,400,400],note=''){
+ restored.push({file:typeof file==='number'?'Gray'+file+'.png':file,title,points,mask,crop,note})
+}
+plateSource(395,'Lateral abdominal wall · second layer',[[1,204,148,'Internal oblique muscle']],'150,175,134,12',[73,8,328,355],'The marker is on muscle fibres. The aponeurosis continues medially.')
+plateSource(823,'Posterior wall · segmental nerves',[[2,300,77,'Subcostal nerve']],'259,48,67,9,35',[209,12,174,230],'Follow the T12 branch over quadratus lumborum. The iliohypogastric and ilioinguinal nerves run below it.')
+plateSource(822,'Upper lumbar plexus · L1 branches',[[3,164,74,'Iliohypogastric nerve'],[4,158,86,'Ilioinguinal nerve']],'44,72,94,34',[31,0,350,188])
+plateSource(399,'Abdominal wall · cross section',[[5,181,89,'Transversalis fascia']],'72,270,126,43',[0,12,400,321],'The fascia is immediately superficial to the extraperitoneal tissue and parietal peritoneum.')
+plateSource(398,'Posterior rectus sheath · inferior margin',[[6,167,123,'Arcuate line of Douglas']],'140,0,66,43',[34,0,327,354],'The historical term linea semicircularis refers to the curved lower edge of the posterior sheath.')
+plateSource(546,'Subinguinal space · femoral sheath',[[7,267,215,'Femoral canal']],'277,158,58,23',[127,77,243,211],'The point marks the proximal opening of the canal, the femoral ring, medial to the femoral vein.')
+plateSource(1036,'Anterior abdominal wall · internal aspect',[[8,240,185,'Hesselbach triangle']],'301,272,98,111',[54,49,291,275],'The medial inguinal fossa lies medial to the inferior epigastric vessels. The inguinal ligament forms the inferior boundary of the triangle.')
+plateSource('SketchOfLiver.jpg','Liver · obliterated umbilical vein',[[9,139,301,'Round ligament of liver (ligamentum teres hepatis)']],'130,334,73,28',[0,0,400,400],'The cord ascends from the umbilicus in the free margin of the falciform ligament.')
+plateSource(1039,'Upper abdomen · peritoneal reflections',[[10,96,219,'Gastrosplenic ligament'],[12,213,173,'Omental foramen (foramen of Winslow)']],'0,48,73,46 344,155,56,47',[17,19,369,365],'The gastric and splenic surfaces are linked by a double layer. The omental foramen connects the two sacs behind the free margin of the lesser omentum.')
+plateSource(1040,'Upper peritoneal attachments',[[11,213,101,'Gastrophrenic ligament']],'319,94,81,17',[68,28,271,165],'This is an attachment map after removal of the viscera. Identify the upper attachment at the diaphragm.')
+plateSource('OS2403.jpg','Abdominal cavity · serous membranes',[[13,253,327,'Parietal peritoneum']],'286,373,114,27',[32,77,340,290],'The target follows the body wall.')
+plateSource('OS2412.jpg','Distal esophagus · functional junction',[[14,252,381,'Lower esophageal sphincter']],'279,270,121,44',[144,187,249,213],'This is a functional high-pressure zone. The marker follows the distal esophageal landmark in the source diagram.')
+plateSource(1035,'Upper gastrointestinal tract · sagittal section',[[15,163,163,'Stomach']],'0,149,90,24',[40,23,290,253])
+plateSource('Hepato-biliary.jpg','Terminal bile duct · sphincter complex',[[16,57,350,'Sphincter of Oddi']],'185,306,151,33',[16,180,353,220],'The point represents the sphincter region at the duct outlet. Individual muscle components are not delineated.')
+plateSource('OS2417.jpg','Small intestine · regional distribution',[[17,211,149,'Jejunum'],[18,228,267,'Ileum']],'0,128,79,100',[110,18,235,344],'Regions are colour-coded. The transition is gradual in life.')
+plateSource('OS2418.jpg','Small bowel · luminal relief',[[19,93,76,'Circular folds (plicae circulares)']],'109,75,40,27',[0,14,148,138],'Identify the large mucosal and submucosal ridges, not individual villi.')
+plateSource(1075,'Cecum · opened lumen',[[20,194,157,'Ileocecal valve']],'0,80,99,185',[88,12,287,368],'The marker is at the ileal orifice between the upper and lower lips.')
+plateSource(1040,'Posterior wall · mesocolon roots',[[21,222,167,'Transverse mesocolon'],[22,201,283,'Sigmoid mesocolon']],'319,158,81,19 319,280,81,23',[91,112,228,218],'Identify the attachments on the posterior wall. These are roots, not the overlying bowel segments.')
+plateSource('OS2420.jpg','Distal large bowel · terminal segment',[[23,205,371,'Anal canal']],'28,348,114,45',[64,112,260,288])
+plateSource(533,'Stomach and pancreas · reflected stomach',[[24,335,225,'Short gastric arteries'],[25,92,248,'Gastroduodenal artery'],[27,83,304,'Superior pancreaticoduodenal artery']],'277,220,31,20 ',[25,102,364,270],'Each marker identifies a representative artery. Follow the gastroduodenal branch down to the duodenal loop. The checklist groups both pancreaticoduodenal arcades.')
+plateSource(532,'Gastric curvatures · arterial supply',[[26,163,327,'Right gastroepiploic artery'],[28,152,224,'Right gastric artery']],'87,302,68,18,29 243,330,94,11,-15',[74,117,317,264],'The right gastroepiploic artery runs along the greater curvature. The right gastric artery follows the lesser curvature from the pyloric side.')
+plateSource(1100,'Pancreatic head · ductal anatomy',[[29,149,306,'Uncinate process'],[30,128.5,196,'Accessory pancreatic duct']],'171,59,113,26',[23,48,253,345],'The accessory duct opens above the main duct. The hook of pancreatic tissue extends behind the mesenteric vessels.')
+plateSource(1035,'Bare area of liver · peritoneal boundaries',[[31,201,52,'Superior layer of coronary ligament'],[32,215,82,'Inferior layer of coronary ligament']],'312,22,88,94',[80,23,228,119],'The superior and inferior reflections, also termed anterior and posterior, border the bare area.')
+plateSource('Volume_rendering_of_hepatic_veins,_annotated.svg.png','Liver · venous drainage',[[33,172,190,'Hepatic veins']],'',[0,0,400,284],'The white arrows indicate hepatic veins on a volume rendering. The target is a representative hepatic vein.')
+plateSource(532,'Porta hepatis · arterial division',[[34,103,142,'Right hepatic artery']],'0,102,66,30',[13,40,220,182],'Trace the branch behind the hepatic duct toward the right lobe. The cystic artery branches from it in this illustration.')
+plateSource(531,'Diaphragm · inferior arterial supply',[[35,277,64,'Inferior phrenic artery']],'247,0,153,30',[42,15,318,160],'One arterial branch is marked on the abdominal surface of the diaphragm.')
+plateSource('OS2124.jpg','Aortic branches · anterior view',[[36,192,270,'Gonadal artery'],[37,190,296,'Lumbar artery'],[38,169,356,'Internal iliac artery'],[39,234,360,'External iliac artery']],'0,247,85,68 0,341,112,39 305,344,95,34',[117,196,169,204],'These targets show arterial examples from the grouped vessel entries. The internal branch enters the pelvis and the external branch continues to the limb.')
+plateSource(823,'Posterior abdominal wall · muscle identification',[[40,280,179,'Psoas major muscle']],'244,102,25,79,-9',[79,0,300,323],'This anterior view places the muscle beside the lumbar vertebrae. Relate it to the paired muscles on an axial section.')
+plateSource(90,'Typical thoracic vertebra · lateral aspect',[[41,283,93,'Superior costal demifacet']],'246,11,154,46 239,205,161,38',[52,0,348,279],'The superior facet is marked on the vertebral body. Compare the smaller inferior facet directly below it.')
+plateSource(390,'Sternum and ribs · deep surface',[[42,138,182,'Transversus thoracis muscle']],'148,133,44,155',[30,13,300,321])
+plateSource('fanselow.jpg','Posterior thoracic wall · segmental supply',[[43,259,65,'Supreme intercostal artery'],[44,261,359,'Subcostal artery']],'334,26,66,22 325,364,75,23',[71,0,329,400],'The highest intercostal artery descends to supply the upper spaces. The subcostal artery lies below rib 12. The blue bands here are ribs. Veins are not shown.')
+plateSource(522,'Parasternal arteries · internal view',[[45,225,106,'Internal thoracic artery']],'260,46,140,20',[82,0,242,225],'The older label internal mammary artery denotes the same vessel.')
+plateSource(523,'Axillary artery · pectoral branches',[[46,231,117,'Pectoral branch of thoracoacromial artery'],[47,251,274,'Lateral thoracic artery']],'',[76,37,281,322],'The upper marker is on the thoracoacromial trunk. Its pectoral branch descends between the pectoral muscles and is not individually resolved here. The lower marker identifies the lateral thoracic artery.')
+plateSource(807,'Brachial plexus · pectoral nerves',[[48,132,227,'Medial pectoral nerve'],[49,283,164,'Long thoracic nerve'],[50,121,173,'Lateral pectoral nerve']],'6,140,76,45 313,151,87,37 185,283,40,117',[68,50,258,239],'The historical terms medial and lateral anterior thoracic nerves correspond to the pectoral nerves.')
+plateSource(530,'Left mediastinum · aortic course',[[51,205,281,'Descending thoracic aorta']],'',[74,71,218,261],'Follow the aorta posterior to the left lung root.')
+plateSource(491,'Heart · posterior surface',[[52,147,79,'Left superior pulmonary vein'],[53,146,125,'Left inferior pulmonary vein'],[55,210,160,'Base of heart']],'0,108,119,48 316,116,84,69',[62,13,287,324],'The left pair is marked. The base of the heart is formed predominantly by the left atrium.')
+plateSource(489,'Serous reflections · heart removed',[[54,180,305,'Pericardium']],'245,130,155,37',[65,39,292,323],'Identify the lining of the sac between the venous reflections.')
+plateSource('OS2014ab.jpg','Coronary arteries · anterior dissection',[[56,121,83,'Left main coronary artery']],'174,26,78,33',[42,0,163,201],'Trace the short trunk between the aortic root and the division into circumflex and anterior interventricular branches.')
+plateSource('OS2014ab.jpg','Left ventricular margin · posterior view',[[57,297,258,'Left marginal artery']],'210,231,56,40',[214,201,186,176])
+plateSource(493,'Right atrial wall · venous openings',[[58,167,223,'Opening of coronary sinus']],'0,200,91,40 71,352,151,35',[65,95,180,260],'Look between the inferior caval opening and the tricuspid orifice.')
+plateSource(496,'Left atrium · septal surface',[[59,287,184,'Valve of foramen ovale']],'',[141,57,243,234],'The crescentic flap is on the left atrial aspect of the interatrial septum.')
+plateSource('OS2008.jpg','Ventricular chambers · frontal section',[[60,217,270,'Interventricular septum']],'301,252,99,33',[89,89,216,255])
+plateSource('Supraventricular_crest.png','Right ventricular outflow · internal model',[[61,210,116,'Supraventricular crest']],'0,28,216,36 48,293,336,51',[65,65,335,230],'The muscular ridge separates the right ventricular inlet from the smooth outflow tract.')
+plateSource(972,'Right lung · mediastinal aspect',[[62,201,172,'Hilum of lung'],[63,252,306,'Pulmonary ligament']],'326,279,74,49',[53,8,291,392],'The hilum is the gateway traversed by the root. The pleural fold extends inferiorly from it.')
+plateSource(1216,'Pleural reflections · surface projection',[[64,231,205,'Costomediastinal recess'],[65,291,286,'Costodiaphragmatic recess']],'',[44,28,320,312],'Blue marks the pleural extent beyond the lung margin. Identify the left anterior and inferior recesses.')
+plateSource('chen.jpg','Mammary gland · sagittal section',[[66,174,184,'Nipple'],[67,94,276,'Suspensory ligament of Cooper'],[68,156,161,'Areola']],'188,149,58,85 130,291,113,32',[5,37,242,308],'The diagram distinguishes the projecting nipple from the surrounding areola. Fine septa extend through the fat.')
+plateSource('uematsu.jpg','Breast · sonographic tissue planes',[[69,281,174,'Retromammary space']],'',[0,20,375,230],'The original study identifies retromammary fat deep to the glandular layer and superficial to pectoral muscle. The target is within this plane.')
+plateSource(390,'Anterior chest wall · paired vessels',[[70,204,95,'Internal thoracic artery and veins']],'226,102,79,24',[111,11,226,188],'Trace the vessels just lateral to the sternum.')
+plateSource(530,'Pericardial surface · neurovascular bundle',[[71,163,160,'Pericardiacophrenic artery']],'',[57,75,184,217],'The arterial component is red. It follows the phrenic nerve anterior to the lung root.')
+plateSource(1032,'Right lung root · posterior view',[[72,234,218,'Arch of azygos vein']],'286,219,114,33 0,336,101,28',[88,74,215,257])
+plateSource(806,'Thoracic inlet · nerves',[[73,154,195,'Right phrenic nerve'],[75,170,92,'Right vagus nerve']],'62,30,62,22 53,109,57,25 256,23,63,29 305,105,72,42',[99,0,204,279],'The patient’s right side is marked. Follow the phrenic nerve anterior to the lung root.')
+plateSource(793,'Cervical loop · right side',[[74,125,163,'Right recurrent laryngeal nerve']],'153,161,165,35',[9,59,232,209],'The right nerve turns beneath the right subclavian artery. The left nerve loops at the aortic arch.')
+plateSource(963,'Tracheal bifurcation · endoluminal ridge',[[76,181,215,'Carina of trachea']],'',[0,44,400,356])
+plateSource('OS2005.jpg','Aortic arch · anterior view',[[77,223,46,'Ligamentum arteriosum']],'295,31,105,20',[159,0,148,124],'Identify the short connection from the aortic arch to the pulmonary artery.')
+plateSource('Anatomy_of_Anterior_Vagus_Nerve_Diagram.jpg','Gastric surface · vagal distribution',[[78,146,110,'Anterior vagal trunk']],'113,336,243,48',[33,27,329,303],'The trunk gives off hepatic and anterior gastric branches.')
+plateSource(845,'Thoracic sympathetic trunk · splanchnic nerves',[[79,178,278,'Greater splanchnic nerve'],[80,182,303,'Lesser splanchnic nerve']],'0,271,86,41',[47,107,243,259],'Trace each nerve to its origin on the thoracic sympathetic trunk. The greater splanchnic nerve usually receives more superior contributions.')
+plateSource(838,'Thoracic vagal pathways · esophageal surface',[[81,193,172,'Esophageal plexus']],'288,160,112,31',[83,95,216,211],'The vagal branches form a network on the esophagus before collecting into trunks.')
+
+
+{
+ const records=audit.flatMap((a,k)=>a.rows.filter(r=>r.action==='Withheld').map(row=>({row,k,base:units[a.i].maps[a.j]})))
+ if(records.length!==81)throw Error('Review inventory changed')
+ for(const p of restored){
+  const {base,k}=records[p.points[0][0]-1]
+  const {credit,size:[w,h]}=sourceData[p.file]
+  const [x,y,width,height]=p.crop
+  const pins=p.points.map(([id,a,b,word])=>{
+   const rec=records[id-1]
+   if(rec.base!==base||rec.row.target||a<=x||a>=x+width||b<=y||b>=y+height)throw Error('Check source target '+id)
+   rec.row.target={word,view:p.title}
+   return {word,x:a*w/400,y:b*h/400,original:rec.row.original,ref:id}
+  })
+  const covers=p.mask.trim().split(/\s+/).filter(Boolean).map(s=>{
+   const [a,b,c,d,t=0]=s.split(',').map(Number)
+   return '<rect fill="white" x="'+a+'" y="'+b+'" width="'+c+'" height="'+d+'" transform="rotate('+t+' '+(a+c/2)+' '+(b+d/2)+')"/>'
+  }).join('')
+  const art='<rect width="'+w+'" height="'+h+'" fill="white"/><image href="reference/'+encodeURIComponent(p.file)+'" width="'+w+'" height="'+h+'"/>'
+  const overlay='<g transform="scale('+w/400+' '+h/400+')">'+covers+'</g>'
+  const detail={title:p.title,art,overlay,box:[x*w/400,y*h/400,width*w/400,height*h/400],pins,credit,held:[],note:p.note,auditIndex:k,base,
+   prompt:({46:'Upper marker — name the branch of this trunk that descends between the pectoral muscles. Lower marker — identify the artery directly.',7:'Name the canal whose entrance is marked.',11:'Identify the ligament by its attachment.',21:'Identify each mesocolon by its root.',16:'Name the sphincter at this outlet.',14:'Identify the functional zone at the marked junction.',69:'Name the tissue plane at the marker.'})[pins[0].ref]}
+  base.details??=[]
+  base.details.push(detail)
+  base.held=[]
+ }
+ units.forEach(u=>{
+  u.maps=u.maps.flatMap(m=>[m,...(m.details||[])])
+  const pool=u.maps.flatMap(m=>m.pins.map(v=>v.word))
+  for(const m of u.maps)if(m.credit&&m.pins.length<3&&!m.distractors){
+   const options=pool.filter(word=>!m.pins.some(p=>p.word===word))
+   m.distractors=[...new Set(options)].slice(0,3-m.pins.length)
+  }
+ })
+ for(const {row,k,base} of records){
+  const a=audit[k],page=units[a.i].maps.findIndex(m=>m.title===row.target.view)
+  if(page<0)throw Error(row.original)
+  row.target.href='test-and-reveal.html#exercise-'+(a.i+1)+'-map-'+(page+1)
+ }
+}
 // Place the fields in the margins of the illustration. Swap crossed
 // leader pairs when the shorter assignment stays on the same side.
 function layout(map){
@@ -331,7 +555,7 @@ function illustration(map,show,drag){
  const name=map.pins[p.i].word
  return '<button type="button" class="spot" aria-label="Locate structure" style="left:'+p.x*100+'%;top:'+p.y*100+'%"></button><label style="top:'+p.row*100+'%" class="field '+(p.side?'east':'west')+'">'+(show?'<span>'+name+'</span>':drag?'<button class="drop">Drop here</button>':'<input aria-label="Anatomical label" placeholder="Type label" spellcheck="false" autocomplete="off"><i role="status"></i>')+'</label>'
  }).join('')
- return '<section class="atlas"><div class="tools"><h3>'+map.title+'</h3><div><button id="less" aria-label="Zoom out">−</button> <button id="fit">Fit</button> <button id="more" aria-label="Zoom in">+</button></div></div><small>'+(show?'Select a label to trace its pointer. Your test score is unchanged.':drag?'Drag a word or select it and tap a label. Select a placed label to remove it.':'Type an English label directly on the plate. Select a dot to focus its answer.')+' · Draft illustration awaiting clinical review</small><div class="scroll"><div class="canvas" style="--rows:'+Math.ceil(nodes.length/2)+';--ratio:'+map.box[2]/map.box[3]+'"><div class="drawing"><svg class="art" viewBox="'+map.box.join(' ')+'" preserveAspectRatio="none">'+map.art+'</svg><svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+lines+'</svg>'+labels+'</div></div></div><div class="readout" aria-live="polite"></div></section>'
+ return '<section class="atlas"><div class="tools"><h3>'+map.title+'</h3><div><button id="less" aria-label="Zoom out">−</button> <button id="fit">Fit</button> <button id="more" aria-label="Zoom in">+</button></div></div><small>'+(show?'Select a label to trace its pointer. Your test score is unchanged.':drag?'Drag a word or select it and tap a label. Select a placed label to remove it.':'Type an English label directly on the plate. Select a dot to focus its answer.')+' · '+(map.credit?'Reference view':'Teaching illustration')+' · Instructor review pending</small><div class="scroll"><div class="canvas" style="--rows:'+Math.ceil(nodes.length/2)+';--ratio:'+map.box[2]/map.box[3]+'"><div class="drawing"><svg class="art" viewBox="'+map.box.join(' ')+'" preserveAspectRatio="none">'+map.art+(show?'':map.overlay||'')+'</svg><svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+lines+'</svg>'+labels+'</div></div></div><div class="readout" aria-live="polite"></div>'+(show?'':'<button type="button" id="retry" title="Clear answers on this picture">Clear</button>')+'</section>'
 }
 let resizePlate
 function zoomControls(){
@@ -384,7 +608,7 @@ function zoomControls(){
 
 
 function wordPractice(map,placements,fields,pins,focus,score){
- const bank=$('.words'),words=map.pins.map(p=>p.word)
+ const bank=$('.words'),words=map.pins.map(p=>p.word).concat(map.distractors||[])
  const order=words.map((_,i)=>i)
  for(let i=order.length-1;i>0;i--){
   const k=Math.floor(Math.random()*(i+1))
@@ -411,7 +635,7 @@ function wordPractice(map,placements,fields,pins,focus,score){
    button.draggable=!!value
    button.setAttribute('aria-label',value?(ok?'Correct. ':'Incorrect. ')+value+'. Select to remove.':'Place selected word')
   })
-  $('.remaining').textContent=placements.filter((id,i)=>words[id]===words[i]).length+' / '+words.length+' correct'
+  $('.remaining').textContent=placements.filter((id,i)=>words[id]===words[i]).length+' / '+placements.length+' correct'
   score()
  }
  function place(i,id){
@@ -451,8 +675,8 @@ function wordPractice(map,placements,fields,pins,focus,score){
    }
   }
  })
- $('#retry').onclick=()=>{placements.fill(null);choose(null);refresh();$('.readout').textContent='Map cleared'}
  choose(null);refresh()
+ return ()=>{placements.fill(null);choose(null);refresh()}
 }
 
 const main=document.querySelector('main')
@@ -462,6 +686,17 @@ const normal=str=>str.toLowerCase().replace(/[.’']/g,'').replace(/[+&/()-]/g,'
  .replace(/arteries/g,'artery').replace(/(muscle|nerve|vein|vessel)s\b/g,'$1')
  .replace(/mesentery vein/g,'mesenteric vein').replace(/hasselbach/g,'hesselbach').replace(/barchio/g,'brachio').replace(/doudenal/g,'duodenal').replace(/coeliac/g,'celiac').replace(/oesoph/g,'esoph').replace(/[^a-z0-9]/g,'')
 const aliases={
+ 'arcuatelinedouglas':['arcuate line','linea semicircularis'],
+ 'hesselbachtriangle':['Triangle of Hesselbach','inguinal triangle'],
+ 'internalthoracicarteryvein':['internal thoracic vessels'],'superiorcostaldemifacet':['superior costal facet'],'loweresophagealsphincter':['LES'],'accessorypancreaticduct':['duct of Santorini'],
+ 'superiorlayercoronaryligament':['anterior coronary ligament'],'inferiorlayercoronaryligament':['posterior coronary ligament'],
+ 'rightgastroepiploicartery':['right gastro-omental artery'],
+ 'supremeintercostalartery':['highest intercostal artery','superior intercostal artery'],
+ 'descendingthoracicaorta':['descending aorta','thoracic aorta'],
+ 'leftmaincoronaryartery':['left coronary artery','LMCA'],
+ 'suspensoryligamentcooper':['Cooper’s ligament','suspensory ligament of breast'],
+ 'carinatrachea':['carina'],'hilumlung':['pulmonary hilum','lung hilum'],
+ 'pericardiacophrenicartery':['pericardicophrenic artery'],
 'lateralumbilicalligamentfold':['lateral umbilical fold'], 'medianumbilicalligamentfold':['median umbilical fold','median umbilical ligament'],
 'medialumbilicalligamentfold':['medial umbilical fold','medial umbilical ligament'],
 'leftanteriordescendingartery':['LAD','anterior interventricular artery'],
@@ -469,23 +704,30 @@ const aliases={
 'inferiorvenacava':['IVC'],'superiorvenacava':['SVC'],'commonbileduct':['CBD'],
 'archaorta':['aortic arch'],'ligamenttreitz':['suspensory muscle of duodenum'],'fossaovalis':['oval fossa'],
 'trianglehesselbach':['Hesselbach’s triangle'],'mainpancreaticduct':['duct of Wirsung'],
-'semilunarline':['linea semilunaris'],'transversalisfascia':['endoabdominal fascia'],
+'lineasemilunaris':['semilunar line'],
 'appendixvermiform':['vermiform appendix','appendix'],'innermostintercostalmuscle':['innermost intercostal'],
 '1st12thribs':['ribs','ribs 1-12'],'thoracicvertebra':['thoracic vertebrae'],
 'rightleftgastroepiploicartery':['gastroepiploic artery','gastro-omental artery']
 }
+const originalNames=new Map()
+for(const r of audit.flatMap(a=>a.rows)){
+ if(r.action==='Withheld'||r.original===r.word||/R & L|R \+ L|Superior and Inferior|artery & vein|A & V|ligament \+ fold|from right anterior|costal facet|Barchiocephalic|Intercostal Arteries|1st-12th|Articular Process|root of lung/i.test(r.original))continue
+ originalNames.set(r.word,[r.original])
+}
 function correct(word,value){
  const short=word.replace(/\s*\([^)]*\)/g,'').trim()
- const forms=[word,short,short.replace(/ \+ aponeurosis| & membrane/,''),
+ const forms=[word,short,
+ ...(originalNames.get(word)||[]),
  word.replace(/[()]/g,'').replace(/internal deep/gi,'deep').replace(/external superficial/gi,'superficial'),
  ...(aliases[normal(short)]||[])]
+ if(/^(body|neck|head|tail|fundus|infundibulum) of /i.test(word))forms.push(word.split(' ')[0])
  const alt=word.match(/\(([^)]+)\)/)?.[1]
  if(alt&&alt.length>5&&!/anterior|iliohypogastric|superficial|supreme|deep|gastro-omental/i.test(alt))forms.push(alt)
  return !/[א-ת]/.test(value)&&!!normal(value)&&forms.some(x=>normal(x)===normal(value)||normal(x).replace(/muscle$/,'')===normal(value))
 }
 const state=units.map(u=>({page:0,reveal:false,drag:false,placed:u.maps.map(m=>m.pins.map(()=>null)),values:u.maps.map(m=>m.pins.map(()=>''))}))
 function menu(){ resizePlate?.disconnect()
- main.innerHTML='<h1>Test and Reveal</h1><p>Choose an exercise. Type a label, drag a word onto the image or reveal the answer key.</p><div class="grid">'+[0,4].map(k=>
+ main.innerHTML='<h1>Test and Reveal</h1><p>Choose an exercise. Type a label, drag a word onto the image or reveal the answer key. All 81 previously withheld entries now have reference views. Grouped entries may test a single example. Instructor review is pending. <a href="anatomy-review.html">Review changes ↗</a></p><div class="grid">'+[0,4].map(k=>
  '<section class="card"><div class="banner"><img alt="" src="'+(k?'chambers':'pancreas')+'.png"><b>'+(k?'Thorax':'Abdomen')+'<small lang="he">'+(k?'בית חזה':'בטן')+'</small></b></div>'+
  units.slice(k,k+4).map((u,j)=>'<a class="choice" href="#exercise-'+(k+j+1)+'"><span>↗</span><div dir="rtl" lang="he"><strong>'+u.title+'</strong><small dir="ltr" style="text-align:right">'+u.maps.length+' maps · '+u.maps.flatMap(m=>m.pins).length+' labels</small></div></a>').join('')+'</section>').join('')+'</div>'
 }
@@ -494,13 +736,17 @@ function render(){
  if(!u)return menu()
  const s=state[index],j=s.page,map=u.maps[j],show=s.reveal,drag=s.drag&&!show
  main.innerHTML='<nav><a href="#">← Exercises</a><small>'+(index<4?'Abdomen':'Thorax')+' / '+(index%4+1)+'</small></nav><h2 dir="rtl" lang="he">'+u.title+'</h2>'+
- (index===3?'<p>Imaging review · Start with a schematic axial section, then revisit all three abdominal checklists. No clinical scans are included.</p>':'')+
+ (index===3?'<p>Imaging review · Start with a schematic axial section, then revisit all three abdominal checklists. The reference views use several orientations.</p>':'')+
  '<div class="modes"><button id="test" aria-pressed="'+(!show&&!drag)+'">Test</button><button id="key" aria-pressed="'+show+'">Reveal</button><button id="drag" aria-pressed="'+drag+'">Drag and Drop</button><div class="score" aria-live="polite"></div></div><progress></progress>'+
  '<div class="row"><button id="prev" aria-label="Previous map" '+(!j?'disabled':'')+'>←</button><select aria-label="Map">'+u.maps.map((m,k)=>'<option '+(j===k?'selected':'')+' value="'+k+'">'+(k+1)+' / '+u.maps.length+' · '+m.title+'</option>').join('')+'</select><button id="next" aria-label="Next map" '+(j===u.maps.length-1?'disabled':'')+'>→</button></div>'+
- (drag?'<div class="match"><aside><div class="bankHead"><b>Word bank</b><button id="retry">Reset map</button></div><small class="remaining"></small><div class="words"></div></aside>':'')+
+ (map.prompt&&!show?'<p>'+map.prompt+'</p>':'')+
+ (drag?'<div class="match"><aside><div class="bankHead"><b>Word bank</b></div><small class="remaining"></small><div class="words"></div></aside>':'')+
  illustration(map,show,drag)+(drag?'</div>':'')+
+ (map.credit?'<details '+(show?'open':'')+'><summary>Image credit and licence</summary><small>'+map.credit+'</small></details>':'')+
+ (map.details||map.base?'<div class="related">'+(map.base?[map.base]:map.details).map(m=>'<button data-map="'+u.maps.indexOf(m)+'">'+(map.base?'← Overview':'Reference view')+' · '+m.title+'</button>').join('')+'</div>':'')+
+ (show?'<section class="reviewNote"><h3>Reading this view</h3><p>'+map.note+'</p>'+(map.credit?'<p><b>Original checklist wording</b><br>'+map.pins.map(p=>p.original).join(' · ')+'<br><small>Each point tests the named example or landmark. Grouped entries may include additional structures.</small>'+'</p>':'')+'<a href="anatomy-review.html#view-'+(map.auditIndex??audit.findIndex(a=>a.title===map.title))+'">View audit and sources ↗</a></section>':'')+
  (show?'<details><summary>Complete exercise answer key</summary>'+u.maps.map((m,k)=>'<h4><button data-map="'+k+'">'+m.title+' ↗</button></h4><ul>'+m.pins.map(p=>'<li>'+p.word+'</li>').join('')+'</ul>').join('')+'</details>':'')
- function move(k){s.page=k;render();$('.row').scrollIntoView({block:'nearest'})}
+ function move(k){s.page=k;history.replaceState(null,'','#exercise-'+(index+1)+'-map-'+(k+1));render();$('.row').scrollIntoView({block:'nearest'})}
  $('#prev').onclick=()=>move(j-1);$('#next').onclick=()=>move(j+1)
  $('select').onchange=e=>move(+e.target.value)
  main.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{move(+b.dataset.map);window.scrollTo(0,0)})
@@ -521,7 +767,17 @@ function render(){
  $('.score').innerHTML='<strong>'+Math.round(count/total*100)+'%</strong> · '+count+' / '+total+' correct'
  $('progress').max=total;$('progress').value=count
  }
- if(drag)return wordPractice(map,s.placed[j],fields,pins,focus,score)
+ const resets=[]
+ if(!show)$('#retry').onclick=()=>{
+  resets.forEach(reset=>reset())
+  main.querySelectorAll('.atlas .active').forEach(el=>el.classList.remove('active'))
+  $('.readout').textContent='Map cleared'
+  if(!drag)score()
+ }
+ if(drag){
+  resets.push(wordPractice(map,s.placed[j],fields,pins,focus,score))
+  return
+ }
  fields.forEach((f,i)=>{
  const input=f.querySelector('input')
  pins[i].onclick=()=>{focus(i);input?.focus();f.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -538,12 +794,19 @@ function render(){
  status.textContent=ok?'✓':v.trim()?'✕':''
  status.setAttribute('aria-label',ok?'Correct':v.trim()?'Incorrect':'Blank')
  }
+ resets.push(()=>{input.value='';check()})
  check();input.oninput=()=>{check();score();focus(i)}
  })
  score()
 }
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
-render()
+function openExercise(){
+ const [,i,,j]=location.hash.split('-')
+ if(units[i-1]?.maps[j-1])state[i-1].page=j-1
+ render()
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',openExercise)
+openExercise()
 
 
 </script></html>
